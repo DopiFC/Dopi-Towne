@@ -29,90 +29,90 @@ export const NPC_STOCKS: NpcStockDef[] = [
     name: 'Tập đoàn Nông Sản DOPI',
     sector: 'Nông nghiệp cốt lõi',
     emoji: '🌾',
-    currency: 'gold',
+    currency: 'coins',
     risk: 'low',
-    basePrice: 180,
-    minPrice: 110,
-    maxPrice: 320,
+    basePrice: 16,
+    minPrice: 9,
+    maxPrice: 30,
     volatility: 0.045,
-    dividendDailyPct: 2.2,
+    dividendDailyPct: 2.4,
     basePE: 12.4,
     revenueBase: 485_000,
     profitMarginPct: 18.5,
     description:
-      'Doanh nghiệp nông sản đầu ngành cung cấp lúa mì, ngô và thực phẩm thiết yếu. Biến động thấp, cổ tức tiền mặt ổn định.',
+      'Doanh nghiệp nông sản đầu ngành cung cấp lúa mì, ngô và thực phẩm thiết yếu. Giao dịch bằng Xu DOPI, biến động thấp, cổ tức ổn định.',
   },
   {
     code: 'COFF',
     name: 'VinaCoffee Tech',
     sector: 'Cà phê & Chế biến',
     emoji: '☕',
-    currency: 'gold',
+    currency: 'coins',
     risk: 'medium',
-    basePrice: 420,
-    minPrice: 220,
-    maxPrice: 780,
+    basePrice: 28,
+    minPrice: 15,
+    maxPrice: 54,
     volatility: 0.085,
-    dividendDailyPct: 1.6,
+    dividendDailyPct: 1.8,
     basePE: 17.8,
     revenueBase: 820_000,
     profitMarginPct: 22.0,
     description:
-      'Chuỗi rang xay công nghệ cao của DOPI Towne. Giá cổ phiếu phản ứng mạnh theo xu hướng tiêu thụ và sự kiện tăng giá cà phê.',
+      'Chuỗi rang xay công nghệ cao của DOPI Towne niêm yết bằng Xu DOPI. Giá cổ phiếu phản ứng mạnh theo xu hướng tiêu thụ và sự kiện tăng giá cà phê.',
   },
   {
     code: 'DLOG',
     name: 'DOPI Logistics & Xe Tải',
     sector: 'Vận tải & Hậu cần',
     emoji: '🚚',
-    currency: 'gold',
+    currency: 'coins',
     risk: 'medium',
-    basePrice: 650,
-    minPrice: 380,
-    maxPrice: 1150,
+    basePrice: 42,
+    minPrice: 24,
+    maxPrice: 76,
     volatility: 0.065,
-    dividendDailyPct: 1.9,
+    dividendDailyPct: 2.0,
     basePE: 15.2,
     revenueBase: 1_240_000,
     profitMarginPct: 16.8,
     description:
-      'Đội xe vận chuyển nông sản liên vùng và kho lạnh. Tăng trưởng doanh thu đều đặn khi thị trường đơn hàng sôi động.',
+      'Đội xe vận chuyển nông sản liên vùng và kho lạnh niêm yết bằng Xu DOPI. Tăng trưởng doanh thu đều đặn khi thị trường đơn hàng sôi động.',
   },
   {
     code: 'WARE',
     name: 'Bất Động Sản Kho Bãi',
     sector: 'Hạ tầng & Cho thuê kho',
     emoji: '🏭',
-    currency: 'gold',
+    currency: 'coins',
     risk: 'low',
-    basePrice: 920,
-    minPrice: 620,
-    maxPrice: 1480,
+    basePrice: 60,
+    minPrice: 38,
+    maxPrice: 96,
     volatility: 0.038,
-    dividendDailyPct: 3.1,
+    dividendDailyPct: 3.2,
     basePE: 11.6,
     revenueBase: 960_000,
     profitMarginPct: 34.5,
     description:
-      'Sở hữu mạng lưới kho chứa nông sản quy mô lớn. Rủi ro thấp, biên lợi nhuận cao và tỷ suất cổ tức hấp dẫn nhất sàn.',
+      'Sở hữu mạng lưới kho chứa nông sản quy mô lớn, giao dịch bằng Xu DOPI. Rủi ro thấp, biên lợi nhuận cao và tỷ suất cổ tức Xu DOPI hấp dẫn nhất sàn.',
   },
   {
     code: 'BIOF',
     name: 'Công Nghệ Phân Bón Sinh Học',
     sector: 'Công nghệ sinh học',
     emoji: '🧪',
-    currency: 'gold',
+    currency: 'coins',
     risk: 'high',
-    basePrice: 1350,
-    minPrice: 600,
-    maxPrice: 2750,
+    basePrice: 85,
+    minPrice: 40,
+    maxPrice: 165,
     volatility: 0.145,
-    dividendDailyPct: 0.9,
+    dividendDailyPct: 1.2,
     basePE: 26.5,
     revenueBase: 610_000,
     profitMarginPct: 28.0,
     description:
-      'Nghiên cứu thuốc đột biến và phân bón siêu tốc thế hệ mới. Biên độ dao động giá mạnh, cơ hội lướt sóng sinh lời lớn.',
+      'Nghiên cứu thuốc đột biến và phân bón siêu tốc thế hệ mới giao dịch bằng Xu DOPI. Biên độ dao động giá mạnh, cơ hội lướt sóng sinh lời lớn.',
   },
   {
     code: 'LUXD',
@@ -121,11 +121,11 @@ export const NPC_STOCKS: NpcStockDef[] = [
     emoji: '💎',
     currency: 'coins',
     risk: 'very_high',
-    basePrice: 45,
-    minPrice: 18,
-    maxPrice: 110,
+    basePrice: 120,
+    minPrice: 55,
+    maxPrice: 240,
     volatility: 0.175,
-    dividendDailyPct: 1.4,
+    dividendDailyPct: 1.5,
     basePE: 31.2,
     revenueBase: 3_400_000,
     profitMarginPct: 41.0,
@@ -357,7 +357,7 @@ export function createDefaultP2PCompanies(nowMs: number = Date.now()): P2PCompan
       employeeCount: 12,
       vehicleCount: 5,
       recentOrders: 68,
-      sharePrice: 1410,
+      sharePrice: 95,
       totalShares: 1000,
       availableShares: 210,
       dividendRate: 9,
@@ -375,7 +375,7 @@ export function createDefaultP2PCompanies(nowMs: number = Date.now()): P2PCompan
       employeeCount: 9,
       vehicleCount: 4,
       recentOrders: 44,
-      sharePrice: 1105,
+      sharePrice: 74,
       totalShares: 1000,
       availableShares: 275,
       dividendRate: 8,
@@ -393,7 +393,7 @@ export function createDefaultP2PCompanies(nowMs: number = Date.now()): P2PCompan
       employeeCount: 6,
       vehicleCount: 3,
       recentOrders: 29,
-      sharePrice: 800,
+      sharePrice: 54,
       totalShares: 1000,
       availableShares: 330,
       dividendRate: 7,
@@ -663,22 +663,22 @@ export function calculateP2PCompanyValuation(params: {
   const inactiveDays = Math.floor(inactiveMs / 86_400_000);
   const inactivityPenalized = inactiveDays > P2P_INACTIVITY_PENALTY_DAYS;
 
-  // Deterministic anti-cheat share price formula from wealthScore, level & recentOrders
+  // Deterministic anti-cheat share price formula denominated in Xu DOPI (from wealthScore, level & recentOrders)
   const baseSharePrice = Math.max(
-    50,
+    12,
     Math.round(
-      60 +
-        safeLevel * 14 +
-        Math.sqrt(safeWealth) * 1.15 +
-        Math.min(500, safeOrders) * 4.5
+      14 +
+        safeLevel * 1.15 +
+        Math.sqrt(safeWealth) * 0.08 +
+        Math.min(500, safeOrders) * 0.35
     )
   );
 
   let sharePrice = baseSharePrice;
   if (inactiveDays > 14) {
-    sharePrice = Math.max(30, Math.round(baseSharePrice * 0.45));
+    sharePrice = Math.max(8, Math.round(baseSharePrice * 0.45));
   } else if (inactiveDays > P2P_INACTIVITY_PENALTY_DAYS) {
-    sharePrice = Math.max(40, Math.round(baseSharePrice * 0.65));
+    sharePrice = Math.max(10, Math.round(baseSharePrice * 0.65));
   }
 
   // Composite credit score (0..100+)
@@ -940,8 +940,9 @@ export function calculatePortfolioSummary(
     const livePrice = comp
       ? getEffectiveP2PCompanyState(comp, nowMs).sharePrice
       : holding.avgBuyPrice;
-    goldValue += livePrice * holding.shares;
-    goldCost += Math.round(holding.avgBuyPrice * holding.shares);
+    // Cổ phần doanh nghiệp P2P niêm yết và giao dịch bằng Xu DOPI
+    coinValue += livePrice * holding.shares;
+    coinCost += Math.round(holding.avgBuyPrice * holding.shares);
   }
 
   const goldPnl = goldValue - goldCost;

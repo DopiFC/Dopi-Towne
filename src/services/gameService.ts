@@ -32,7 +32,9 @@ import {
 } from '../game/constants';
 import {
   calculateMarketTax,
+  calculatePlotCoinCost,
   calculatePlotCost,
+  calculateStorageUpgradeCoinCost,
   calculateStorageUpgradeCost,
   calculateVipLevel,
   calculateWealthScore,
@@ -437,7 +439,7 @@ export async function txRedeemCode(
  */
 export async function txBuyNewPlot(
   uid: string
-): Promise<{ cost: number; totalPlots: number }> {
+): Promise<{ cost: number; coinCost: number; totalPlots: number }> {
   const firestore = requireDb();
   const userRef = doc(firestore, 'users', uid);
   await flushPendingUserSave();
@@ -454,8 +456,9 @@ export async function txBuyNewPlot(
         throw new Error('Bạn đã mở khóa tối đa 30 ô đất.');
       }
       const cost = calculatePlotCost(user.farmPlots.length);
-      if (user.gold < cost) {
-        throw new Error(`Cần ${cost} Vàng để mở ô đất mới.`);
+      const coinCost = calculatePlotCoinCost(user.farmPlots.length);
+      if (user.gold < cost || user.dopiCoins < coinCost) {
+        throw new Error(`Cần ${cost} Vàng và ${coinCost} Xu DOPI để mở ô đất mới.`);
       }
       const nextPlots = [
         ...user.farmPlots,
@@ -473,11 +476,12 @@ export async function txBuyNewPlot(
       const updatedUser = normalizeUserData({
         ...user,
         gold: user.gold - cost,
+        dopiCoins: user.dopiCoins - coinCost,
         farmPlots: nextPlots,
         updatedAt: Date.now(),
       });
       tx.set(userRef, sanitizeForFirestore(updatedUser));
-      return { cost, totalPlots: nextPlots.length };
+      return { cost, coinCost, totalPlots: nextPlots.length };
     });
   } catch (error) {
     if (error instanceof Error && !error.message.includes('permission')) {
@@ -492,7 +496,7 @@ export async function txBuyNewPlot(
  */
 export async function txExpandStorage(
   uid: string
-): Promise<{ cost: number; newCapacity: number }> {
+): Promise<{ cost: number; coinCost: number; newCapacity: number }> {
   const firestore = requireDb();
   const userRef = doc(firestore, 'users', uid);
   await flushPendingUserSave();
@@ -509,18 +513,20 @@ export async function txExpandStorage(
         throw new Error('Kho đã đạt sức chứa tối đa.');
       }
       const cost = calculateStorageUpgradeCost(user.storageCapacity);
-      if (user.gold < cost) {
-        throw new Error(`Cần ${cost} Vàng để mở rộng kho.`);
+      const coinCost = calculateStorageUpgradeCoinCost(user.storageCapacity);
+      if (user.gold < cost || user.dopiCoins < coinCost) {
+        throw new Error(`Cần ${cost} Vàng và ${coinCost} Xu DOPI để mở rộng kho.`);
       }
       const newCapacity = user.storageCapacity + STORAGE_UPGRADE_STEP;
       const updatedUser = normalizeUserData({
         ...user,
         gold: user.gold - cost,
+        dopiCoins: user.dopiCoins - coinCost,
         storageCapacity: newCapacity,
         updatedAt: Date.now(),
       });
       tx.set(userRef, sanitizeForFirestore(updatedUser));
-      return { cost, newCapacity };
+      return { cost, coinCost, newCapacity };
     });
   } catch (error) {
     if (error instanceof Error && !error.message.includes('permission')) {
@@ -536,7 +542,7 @@ export async function txExpandStorage(
 export async function txUnlockFactory(
   uid: string,
   factoryId: FactoryId
-): Promise<{ cost: number }> {
+): Promise<{ cost: number; coinCost: number }> {
   const firestore = requireDb();
   const userRef = doc(firestore, 'users', uid);
   const factoryDef = FACTORIES.find((f) => f.id === factoryId);
@@ -560,8 +566,9 @@ export async function txUnlockFactory(
       if (existingFactory?.unlocked) {
         throw new Error('Nhà máy này đã được mở khóa.');
       }
-      if (user.gold < factoryDef.unlockCostGold) {
-        throw new Error(`Cần ${factoryDef.unlockCostGold} Vàng để xây dựng.`);
+      const coinCost = factoryDef.unlockCostCoins || 0;
+      if (user.gold < factoryDef.unlockCostGold || user.dopiCoins < coinCost) {
+        throw new Error(`Cần ${factoryDef.unlockCostGold} Vàng và ${coinCost} Xu DOPI để xây dựng.`);
       }
       const nextFactories = user.factories.map((f) =>
         f.id === factoryId ? { ...f, unlocked: true } : f
@@ -569,11 +576,12 @@ export async function txUnlockFactory(
       const updatedUser = normalizeUserData({
         ...user,
         gold: user.gold - factoryDef.unlockCostGold,
+        dopiCoins: user.dopiCoins - coinCost,
         factories: nextFactories,
         updatedAt: Date.now(),
       });
       tx.set(userRef, sanitizeForFirestore(updatedUser));
-      return { cost: factoryDef.unlockCostGold };
+      return { cost: factoryDef.unlockCostGold, coinCost };
     });
   } catch (error) {
     if (error instanceof Error && !error.message.includes('permission')) {
@@ -1910,9 +1918,9 @@ export async function txBuyP2PShares(
         buyer.vipLevel
       );
 
-      if (buyer.gold < trade.totalCost) {
+      if (buyer.dopiCoins < trade.totalCost) {
         throw new Error(
-          `Không đủ Vàng (cần ${trade.totalCost.toLocaleString('vi-VN')} Vàng gồm phí sàn ${trade.feePct}%).`
+          `Không đủ Xu DOPI (cần ${trade.totalCost.toLocaleString('vi-VN')} Xu DOPI gồm phí sàn ${trade.feePct}%).`
         );
       }
 
@@ -1950,17 +1958,17 @@ export async function txBuyP2PShares(
 
       const updatedBuyer = normalizeUserData({
         ...buyer,
-        gold: buyer.gold - trade.totalCost,
+        dopiCoins: buyer.dopiCoins - trade.totalCost,
         investments: nextInvestments,
         updatedAt: now,
       });
 
       tx.set(buyerRef, sanitizeForFirestore(updatedBuyer));
 
-      // Chuyển vốn IPO trực tiếp cho chủ doanh nghiệp nếu là tài khoản người chơi thực
+      // Chuyển vốn IPO trực tiếp bằng Xu DOPI cho chủ doanh nghiệp nếu là tài khoản người chơi thực
       if (ownerSnap.exists()) {
         tx.update(ownerRef, {
-          gold: increment(trade.gross),
+          dopiCoins: increment(trade.gross),
           updatedAt: now,
         });
       }
@@ -2078,7 +2086,7 @@ export async function txSellP2PShares(
 
       const updatedSeller = normalizeUserData({
         ...seller,
-        gold: seller.gold + trade.netProceeds,
+        dopiCoins: seller.dopiCoins + trade.netProceeds,
         investments: nextInvestments,
         updatedAt: now,
       });

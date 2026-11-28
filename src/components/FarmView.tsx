@@ -11,6 +11,7 @@ import {
 import { BOOSTERS, CROPS, MAX_PLOTS } from '../game/constants';
 import {
   calculateGrowthDurationMs,
+  calculatePlotCoinCost,
   calculatePlotCost,
   formatNumber,
   formatTimeRemaining,
@@ -202,6 +203,7 @@ export const FarmView: React.FC<FarmViewProps> = ({
   const bonuses = getBusinessBonuses(user);
   const autoSprinklerActive = (user.autoWaterUntil || 0) > nowMs;
   const nextPlotCost = calculatePlotCost(user.farmPlots.length);
+  const nextPlotCoinCost = calculatePlotCoinCost(user.farmPlots.length);
   const canBuyMorePlots = user.farmPlots.length < MAX_PLOTS;
 
   const readyPlotsCount = user.farmPlots.filter(
@@ -336,7 +338,11 @@ export const FarmView: React.FC<FarmViewProps> = ({
           {canBuyMorePlots && (
             <button
               type="button"
-              disabled={buyingPlot || user.gold < nextPlotCost}
+              disabled={
+                buyingPlot ||
+                user.gold < nextPlotCost ||
+                user.dopiCoins < nextPlotCoinCost
+              }
               onClick={async () => {
                 setBuyingPlot(true);
                 try {
@@ -350,7 +356,9 @@ export const FarmView: React.FC<FarmViewProps> = ({
               <Plus className="w-4 h-4" />
               <span>
                 Mở ô đất #{user.farmPlots.length + 1} ·{' '}
-                <span className="font-mono-num">{formatNumber(nextPlotCost)} V</span>
+                <span className="font-mono-num">
+                  {formatNumber(nextPlotCost)}V + {formatNumber(nextPlotCoinCost)} Xu
+                </span>
               </span>
             </button>
           )}

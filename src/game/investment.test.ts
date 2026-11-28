@@ -28,11 +28,11 @@ test('Deterministic 15-minute stock engine returns identical 24-session history 
   assert.deepEqual(snapA.history, snapB.history);
   assert.equal(snapA.news.headline, snapB.news.headline);
 
-  // All 6 stocks exist and stay strictly within defined min/max bounds
+  // All 6 stocks exist, use Xu DOPI ('coins'), and stay strictly within defined min/max bounds
   const all = getAllStockSnapshots(alignedStart + 5_000);
   assert.equal(all.length, 6);
-  assert.equal(NPC_STOCKS.find((s) => s.code === 'LUXD')?.currency, 'coins');
   for (const s of all) {
+    assert.equal(s.def.currency, 'coins');
     assert.ok(s.currentPrice >= s.def.minPrice && s.currentPrice <= s.def.maxPrice);
     assert.equal(s.history.length, 24);
   }
@@ -105,7 +105,7 @@ test('Portfolio PnL and combined NPC + P2P dividend calculations work accurately
     employeeCount: 8,
     vehicleCount: 5,
     recentOrders: 50,
-    sharePrice: 1200,
+    sharePrice: 95,
     totalShares: 1000,
     availableShares: 200,
     dividendRate: 8,
@@ -118,15 +118,15 @@ test('Portfolio PnL and combined NPC + P2P dividend calculations work accurately
   const investments = {
     ...createEmptyInvestments(),
     npcHoldings: {
-      DAGR: { shares: 10, avgBuyPrice: 150, lockedUntil: now - 1000 },
-      LUXD: { shares: 5, avgBuyPrice: 40, lockedUntil: now - 1000 },
+      DAGR: { shares: 10, avgBuyPrice: 15, lockedUntil: now - 1000 },
+      LUXD: { shares: 5, avgBuyPrice: 110, lockedUntil: now - 1000 },
     },
     p2pHoldings: {
       top_tycoon_01: {
         ownerUid: 'top_tycoon_01',
         businessName: p2pCompany.businessName,
         shares: 20,
-        avgBuyPrice: 1000,
+        avgBuyPrice: 80,
         lockedUntil: now - 1000,
       },
     },
@@ -135,19 +135,18 @@ test('Portfolio PnL and combined NPC + P2P dividend calculations work accurately
 
   const summary = calculatePortfolioSummary(investments, snapMap, [p2pCompany], now);
   assert.equal(summary.totalPositions, 3);
-  assert.ok(summary.goldValue > 0);
   assert.ok(summary.coinValue > 0);
+  assert.ok(summary.coinCost > 0);
 
   const div = calculateClaimableDividends(investments, snapMap, [p2pCompany], now);
   assert.equal(div.canClaim, true);
-  assert.ok(div.npcGoldDividend >= 1);
   assert.ok(div.npcCoinDividend >= 1);
   // 20 / 400 = 5% of 4000 = 200 Gold from P2P dividendPool
   assert.equal(div.p2pGoldDividend, 200);
   assert.equal(div.totalGold, div.npcGoldDividend + 200);
 });
 
-test('INVESTMENT_LOCKUP_MS is 0 (T+0 instant trading) and default P2P companies seed 3 valid enterprises', async () => {
+test('INVESTMENT_LOCKUP_MS is 0 (T+0 instant trading) and default P2P companies seed 3 valid enterprises in Xu DOPI', async () => {
   const { INVESTMENT_LOCKUP_MS, createDefaultP2PCompanies, normalizeUserInvestments } = await import('./investment');
   assert.equal(INVESTMENT_LOCKUP_MS, 0);
   const seeded = createDefaultP2PCompanies(1_760_000_000_000);
@@ -155,10 +154,10 @@ test('INVESTMENT_LOCKUP_MS is 0 (T+0 instant trading) and default P2P companies 
   for (const c of seeded) {
     assert.equal(c.isListed, true);
     assert.ok(c.availableShares > 0);
-    assert.ok(c.sharePrice >= 120);
+    assert.ok(c.sharePrice >= 20);
   }
   const norm = normalizeUserInvestments({
-    npcHoldings: { DAGR: { shares: 3, avgBuyPrice: 180, lockedUntil: 9999999999999 } },
+    npcHoldings: { DAGR: { shares: 3, avgBuyPrice: 15, lockedUntil: 9999999999999 } },
   });
   assert.equal(norm.npcHoldings.DAGR?.lockedUntil, 0);
 });

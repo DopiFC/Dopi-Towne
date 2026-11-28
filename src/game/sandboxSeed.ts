@@ -46,10 +46,10 @@ export function createSandboxBundle(isAdminPreview: boolean): {
     businessName: 'Trang Trại Nắng Mai',
     level: 10,
     exp: 140,
-    gold: 28500,
-    dopiCoins: 420,
-    totalRechargedCoins: 1650,
-    vipLevel: 4,
+    gold: 38500,
+    dopiCoins: 2800,
+    totalRechargedCoins: 2800,
+    vipLevel: 5,
     farmPlots: [
       { id: 0, cropId: 'wheat', plantedAt: now - 40_000, readyAt: now - 5_000, wateredBy: null, wateredAt: null },
       { id: 1, cropId: 'tomato', plantedAt: now - 90_000, readyAt: now - 2_000, wateredBy: null, wateredAt: null, yieldBoosted: true },
@@ -142,12 +142,12 @@ export function createSandboxBundle(isAdminPreview: boolean): {
       npcHoldings: {
         DAGR: {
           shares: 15,
-          avgBuyPrice: 172,
+          avgBuyPrice: 15,
           lockedUntil: now - 600_000, // Đã mở khóa để test bán nhanh
         },
         WARE: {
-          shares: 4,
-          avgBuyPrice: 905,
+          shares: 6,
+          avgBuyPrice: 58,
           lockedUntil: now - 300_000,
         },
       },
@@ -156,12 +156,12 @@ export function createSandboxBundle(isAdminPreview: boolean): {
           ownerUid: 'top_tycoon_01',
           businessName: 'Tập Đoàn Nông Sản Hoàng Kim',
           shares: 10,
-          avgBuyPrice: 1750,
+          avgBuyPrice: 88,
           lockedUntil: now - 600_000,
         },
       },
-      totalInvested: 23700,
-      realizedProfit: 1450,
+      totalInvested: 1450,
+      realizedProfit: 320,
       lastDividendClaimAt: 0,
     },
     enterprise: {

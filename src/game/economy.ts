@@ -1,5 +1,7 @@
 import {
+  BASE_PLOT_COIN_COST,
   BASE_PLOT_COST,
+  BASE_STORAGE_UPGRADE_COIN_COST,
   BASE_STORAGE_UPGRADE_COST,
   CROPS,
   EMPLOYEES,
@@ -65,6 +67,11 @@ export function calculatePlotCost(currentPlotCount: number): number {
   return Math.round(BASE_PLOT_COST * Math.pow(EXPONENTIAL_GROWTH_BASE, purchasedCount));
 }
 
+export function calculatePlotCoinCost(currentPlotCount: number): number {
+  const purchasedCount = Math.max(0, currentPlotCount - INITIAL_PLOTS);
+  return Math.max(8, Math.round(BASE_PLOT_COIN_COST * Math.pow(1.35, purchasedCount)));
+}
+
 export function calculateStorageUpgradeCost(currentCapacity: number): number {
   const upgradeCount = Math.max(
     0,
@@ -73,6 +80,14 @@ export function calculateStorageUpgradeCost(currentCapacity: number): number {
   return Math.round(
     BASE_STORAGE_UPGRADE_COST * Math.pow(EXPONENTIAL_GROWTH_BASE, upgradeCount)
   );
+}
+
+export function calculateStorageUpgradeCoinCost(currentCapacity: number): number {
+  const upgradeCount = Math.max(
+    0,
+    Math.floor((currentCapacity - INITIAL_STORAGE_CAPACITY) / STORAGE_UPGRADE_STEP)
+  );
+  return Math.max(10, Math.round(BASE_STORAGE_UPGRADE_COIN_COST * Math.pow(1.35, upgradeCount)));
 }
 
 export function calculateEmployeeUpgradeCost(
@@ -85,11 +100,11 @@ export function calculateEmployeeUpgradeCost(
   const gold = Math.round(
     def.baseHireGold * Math.pow(EMPLOYEE_UPGRADE_EXP_BASE, safeLevel)
   );
-  // Từ cấp 4 trở lên yêu cầu kết hợp cả Vàng lẫn Xu DOPI
-  const coins =
-    safeLevel >= 3
-      ? Math.round(def.baseUpgradeCoins * Math.pow(1.6, safeLevel - 3))
-      : 0;
+  // Mọi cấp thuê & nâng cấp nhân sự đều yêu cầu Xu DOPI để tránh khan hiếm Vàng
+  const coins = Math.max(
+    5,
+    Math.round(def.baseUpgradeCoins * Math.pow(1.42, safeLevel))
+  );
   return { gold, coins };
 }
 
@@ -108,19 +123,22 @@ export function calculateSpecialistHireOrUpgradeCost(
   specialistId: EnterpriseSpecialistId,
   currentLevel: number,
   headhuntDiscountPct: number = 0
-): { rawCost: number; finalCost: number; discountSaved: number } {
+): { rawCost: number; finalCost: number; discountSaved: number; coinCost: number } {
   const def = ENTERPRISE_SPECIALISTS.find((s) => s.id === specialistId);
   if (!def) {
-    return { rawCost: 999_999, finalCost: 999_999, discountSaved: 0 };
+    return { rawCost: 999_999, finalCost: 999_999, discountSaved: 0, coinCost: 999 };
   }
   const safeLevel = Math.max(0, Math.floor(currentLevel || 0));
-  const rawCost = Math.round(def.baseHireFundCost * Math.pow(1.62, safeLevel));
+  const rawCost = Math.round(def.baseHireFundCost * Math.pow(1.52, safeLevel));
   const safeDiscount = Math.max(0, Math.min(35, Math.floor(headhuntDiscountPct || 0)));
   const finalCost = Math.max(100, Math.round(rawCost * (1 - safeDiscount / 100)));
+  const rawCoinCost = Math.round((def.baseHireCoins || 25) * Math.pow(1.45, safeLevel));
+  const coinCost = Math.max(8, Math.round(rawCoinCost * (1 - safeDiscount / 100)));
   return {
     rawCost,
     finalCost,
     discountSaved: Math.max(0, rawCost - finalCost),
+    coinCost,
   };
 }
 
@@ -129,9 +147,19 @@ export function calculateDepartmentUpgradeCost(
   cfoDiscountPct: number = 0
 ): number {
   const safeLv = Math.max(1, Math.floor(currentLevel));
-  const baseCost = Math.round(3200 * Math.pow(1.55, safeLv - 1));
+  const baseCost = Math.round(2000 * Math.pow(1.48, safeLv - 1));
   const safeDisc = Math.max(0, Math.min(35, Math.floor(cfoDiscountPct || 0)));
-  return Math.max(500, Math.round(baseCost * (1 - safeDisc / 100)));
+  return Math.max(400, Math.round(baseCost * (1 - safeDisc / 100)));
+}
+
+export function calculateDepartmentUpgradeCoinCost(
+  currentLevel: number,
+  cfoDiscountPct: number = 0
+): number {
+  const safeLv = Math.max(1, Math.floor(currentLevel));
+  const baseCoins = Math.round(20 * Math.pow(1.4, safeLv - 1));
+  const safeDisc = Math.max(0, Math.min(35, Math.floor(cfoDiscountPct || 0)));
+  return Math.max(10, Math.round(baseCoins * (1 - safeDisc / 100)));
 }
 
 export function calculateMonthlyPayroll(
@@ -1074,8 +1102,8 @@ export function normalizeUserData(
     businessName: safeBusinessName,
     level: rolledExp.level,
     exp: rolledExp.exp,
-    gold: Math.max(0, Math.floor(Number(raw.gold ?? 450))),
-    dopiCoins: Math.max(0, Math.floor(Number(raw.dopiCoins ?? 15))),
+    gold: Math.max(0, Math.floor(Number(raw.gold ?? 800))),
+    dopiCoins: Math.max(0, Math.floor(Number(raw.dopiCoins ?? 60))),
     totalRechargedCoins: totalRecharged,
     vipLevel: Math.max(rawVip, computedVip),
     farmPlots: normalizeFarmPlots(raw.farmPlots, nowMs),
@@ -1169,8 +1197,8 @@ export function createInitialUserData(
     businessName,
     level: 1,
     exp: 0,
-    gold: 450,
-    dopiCoins: 15,
+    gold: 800,
+    dopiCoins: 60,
     totalRechargedCoins: 0,
     vipLevel: 0,
     farmPlots: Array.from({ length: INITIAL_PLOTS }, (_, idx) => ({

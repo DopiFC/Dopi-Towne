@@ -23,6 +23,7 @@ import {
   TREASURES,
 } from '../game/constants';
 import {
+  calculateStorageUpgradeCoinCost,
   calculateStorageUpgradeCost,
   formatNumber,
   getHourlyMarketSurge,
@@ -285,6 +286,9 @@ export const ShopStorageView: React.FC<ShopStorageViewProps> = ({
 
   const usedStorage = getTotalInventoryCount(user.inventory);
   const storageUpgradeCost = calculateStorageUpgradeCost(user.storageCapacity);
+  const storageUpgradeCoinCost = calculateStorageUpgradeCoinCost(
+    user.storageCapacity
+  );
   const surge = getHourlyMarketSurge(nowMs);
   const storageHasRoom = usedStorage + 1 <= user.storageCapacity;
 
@@ -521,7 +525,11 @@ export const ShopStorageView: React.FC<ShopStorageViewProps> = ({
 
           <button
             type="button"
-            disabled={expanding || user.gold < storageUpgradeCost}
+            disabled={
+              expanding ||
+              user.gold < storageUpgradeCost ||
+              user.dopiCoins < storageUpgradeCoinCost
+            }
             onClick={async () => {
               setExpanding(true);
               try {
@@ -534,7 +542,7 @@ export const ShopStorageView: React.FC<ShopStorageViewProps> = ({
           >
             {expanding
               ? 'Đang mở rộng kho...'
-              : `Nâng cấp lên ${user.storageCapacity + STORAGE_UPGRADE_STEP} sức chứa · ${formatNumber(storageUpgradeCost)} Vàng`}
+              : `Nâng cấp lên ${user.storageCapacity + STORAGE_UPGRADE_STEP} sức chứa · ${formatNumber(storageUpgradeCost)}V + ${formatNumber(storageUpgradeCoinCost)} Xu`}
           </button>
         </div>
 

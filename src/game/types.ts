@@ -48,6 +48,7 @@ export interface FactoryDef {
   emoji: string;
   description: string;
   unlockCostGold: number;
+  unlockCostCoins?: number;
   unlockLevel: number;
   accentColor: string;
 }
@@ -519,6 +520,7 @@ export interface EnterpriseSpecialistDef {
   skillCategory: EnterpriseSkillCategory;
   maxLevel: number;
   baseHireFundCost: number;
+  baseHireCoins: number;
   monthlySalaryGold: number;
   effectPerLevelPct: number;
   secondaryPerLevelPct: number;
@@ -551,6 +553,7 @@ export interface EnterpriseCampaignDef {
   name: string;
   emoji: string;
   costGold: number;
+  costCoins: number;
   durationHours: number;
   orderBonusPct: number;
   wholesaleBonusPct: number;

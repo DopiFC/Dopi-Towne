@@ -22,14 +22,17 @@ export const MAX_VIP_LEVEL = 20;
 
 export const INITIAL_PLOTS = 6;
 export const MAX_PLOTS = 30;
-export const BASE_PLOT_COST = 180;
+export const BASE_PLOT_COST = 120;
+export const BASE_PLOT_COIN_COST = 12;
 
 export const INITIAL_STORAGE_CAPACITY = 50;
 export const STORAGE_UPGRADE_STEP = 20;
 export const PREMIUM_STORAGE_STEP = 50;
-export const BASE_STORAGE_UPGRADE_COST = 240;
-export const EXPONENTIAL_GROWTH_BASE = 1.45;
-export const EMPLOYEE_UPGRADE_EXP_BASE = 1.8;
+export const BASE_STORAGE_UPGRADE_COST = 160;
+export const BASE_STORAGE_UPGRADE_COIN_COST = 15;
+export const EXPONENTIAL_GROWTH_BASE = 1.38;
+export const EMPLOYEE_UPGRADE_EXP_BASE = 1.65;
+export const COIN_TO_CORPORATE_FUND_RATE = 100; // 1 Xu DOPI = 100 Vàng Quỹ Doanh Nghiệp
 
 export const FRIEND_HELP_REWARD_GOLD = 20;
 export const MAX_FRIEND_HELPS_PER_DAY = 5;
@@ -156,6 +159,7 @@ export const FACTORIES: FactoryDef[] = [
     emoji: '🥖',
     description: 'Nướng bánh thơm lừng từ Lúa Mì và Dâu Tây.',
     unlockCostGold: 0,
+    unlockCostCoins: 0,
     unlockLevel: 1,
     accentColor: 'amber',
   },
@@ -164,7 +168,8 @@ export const FACTORIES: FactoryDef[] = [
     name: 'Xưởng Cà Phê',
     emoji: '🫖',
     description: 'Rang xay cà phê phin và đồ uống đặc sản DOPI.',
-    unlockCostGold: 650,
+    unlockCostGold: 350,
+    unlockCostCoins: 25,
     unlockLevel: 2,
     accentColor: 'stone',
   },
@@ -173,7 +178,8 @@ export const FACTORIES: FactoryDef[] = [
     name: 'Nhà Máy Sữa',
     emoji: '🥛',
     description: 'Chế biến sữa thanh trùng và kem trái cây hảo hạng.',
-    unlockCostGold: 1400,
+    unlockCostGold: 750,
+    unlockCostCoins: 60,
     unlockLevel: 3,
     accentColor: 'sky',
   },
@@ -312,13 +318,13 @@ export const BOOSTERS: BoosterDef[] = [
     description: 'Giảm 25% thời gian sản xuất còn lại cho toàn bộ hàng đợi nhà máy.',
     speedReductionPercent: 25,
   },
-  // Lv 10
+  // Lv 10 (Vật phẩm nâng cấp cao cấp dùng Xu DOPI)
   {
     id: 'super_fertilizer',
     name: 'Phân Bón Siêu Tốc Cao Cấp',
     emoji: '⚡',
-    currency: 'gold',
-    price: 240,
+    currency: 'coins',
+    price: 8,
     minLevel: 10,
     effectType: 'speed_plot',
     description: 'Giảm 50% thời gian trồng ngay lập tức và tăng năng lượng đất.',
@@ -328,8 +334,8 @@ export const BOOSTERS: BoosterDef[] = [
     id: 'mutation_serum',
     name: 'Thuốc Đột Biến Vàng',
     emoji: '🧬',
-    currency: 'gold',
-    price: 450,
+    currency: 'coins',
+    price: 15,
     minLevel: 10,
     effectType: 'mutation_serum',
     description: '20% tỉ lệ thu hoạch Nông Sản Vàng thưởng thẳng giá trị x3 bằng Vàng.',
@@ -340,8 +346,8 @@ export const BOOSTERS: BoosterDef[] = [
     id: 'auto_sprinkler_2h',
     name: 'Bình Tưới Tự Động (2 Giờ)',
     emoji: '🚿',
-    currency: 'gold',
-    price: 1500,
+    currency: 'coins',
+    price: 35,
     minLevel: 15,
     effectType: 'auto_sprinkler',
     description: 'Kích hoạt hệ thống tưới tự động trong 2 giờ, giảm thêm 15% thời gian trồng toàn nông trại.',
@@ -366,7 +372,8 @@ export const TREASURES: TreasureDef[] = [
     name: 'Tượng Vàng DOPI',
     emoji: '🗿',
     minLevel: 15,
-    priceGold: 150000,
+    priceGold: 35000,
+    priceCoins: 350,
     wealthBonus: 12000,
     description: 'Biểu tượng phồn vinh đúc bằng vàng ròng, trưng bày nổi bật tại nông trại.',
   },
@@ -375,8 +382,8 @@ export const TREASURES: TreasureDef[] = [
     name: 'Hạt Giống Kim Cương',
     emoji: '💠',
     minLevel: 22,
-    priceGold: 650000,
-    priceCoins: 2500,
+    priceGold: 95000,
+    priceCoins: 1200,
     wealthBonus: 38000,
     description: 'Cổ vật nông nghiệp huyền thoại tỏa sáng trong Tủ Trưng Bày.',
   },
@@ -385,8 +392,8 @@ export const TREASURES: TreasureDef[] = [
     name: 'Vương Miện Nông Gia',
     emoji: '👑',
     minLevel: 30,
-    priceGold: 1800000,
-    priceCoins: 12000,
+    priceGold: 260000,
+    priceCoins: 4500,
     wealthBonus: 95000,
     description: 'Vương miện dành riêng cho những tỷ phú nông nghiệp bậc nhất thị trấn.',
   },
@@ -395,8 +402,8 @@ export const TREASURES: TreasureDef[] = [
     name: 'Cổ Phiếu Tập Đoàn DOPI',
     emoji: '📜',
     minLevel: 40,
-    priceGold: 5000000,
-    priceCoins: 45000,
+    priceGold: 650000,
+    priceCoins: 15000,
     wealthBonus: 260000,
     description: 'Chứng nhận cổ đông sáng lập Tập đoàn DOPI TOWNE — đỉnh cao tài phú.',
   },
@@ -409,8 +416,8 @@ export const EMPLOYEES: EmployeeDef[] = [
     emoji: '🧑‍🌾',
     role: 'Tự động thu hoạch khi online',
     description: 'Tự động thu hoạch các ô đất đã chín khi kho còn chỗ trống.',
-    baseHireGold: 2500,
-    baseUpgradeCoins: 35,
+    baseHireGold: 900,
+    baseUpgradeCoins: 15,
     maxLevel: 10,
     wealthPerLevel: 1200,
   },
@@ -420,8 +427,8 @@ export const EMPLOYEES: EmployeeDef[] = [
     emoji: '👩‍🔬',
     role: '+8% tỉ lệ thu hoạch đôi / cấp',
     description: 'Cải tạo giống giúp tăng xác suất nhận thêm +1 nông sản mỗi lần thu hoạch.',
-    baseHireGold: 4200,
-    baseUpgradeCoins: 50,
+    baseHireGold: 1500,
+    baseUpgradeCoins: 24,
     maxLevel: 10,
     wealthPerLevel: 1800,
   },
@@ -431,8 +438,8 @@ export const EMPLOYEES: EmployeeDef[] = [
     emoji: '👷',
     role: '-6% thời gian chế biến / cấp',
     description: 'Tối ưu dây chuyền Lò Bánh Mì, Xưởng Cà Phê & Nhà Máy Sữa (tối đa -50%).',
-    baseHireGold: 5800,
-    baseUpgradeCoins: 65,
+    baseHireGold: 2200,
+    baseUpgradeCoins: 35,
     maxLevel: 10,
     wealthPerLevel: 2200,
   },
@@ -442,8 +449,8 @@ export const EMPLOYEES: EmployeeDef[] = [
     emoji: '🤵',
     role: '+7% thưởng đơn hàng NPC / cấp',
     description: 'Đàm phán hợp đồng giá cao cho mọi đơn hàng thị trấn và đơn khẩn cấp.',
-    baseHireGold: 7500,
-    baseUpgradeCoins: 80,
+    baseHireGold: 3000,
+    baseUpgradeCoins: 45,
     maxLevel: 10,
     wealthPerLevel: 2600,
   },
@@ -455,8 +462,8 @@ export const VEHICLES: VehicleDef[] = [
     name: 'Xe Đạp Thồ',
     emoji: '🚲',
     minLevel: 1,
-    priceGold: 3000,
-    priceCoins: 0,
+    priceGold: 1200,
+    priceCoins: 12,
     orderRewardBonusPct: 3,
     orderRefreshReductionPct: 5,
     wealthBonus: 800,
@@ -467,8 +474,8 @@ export const VEHICLES: VehicleDef[] = [
     name: 'Xe Ba Gác',
     emoji: '🛺',
     minLevel: 3,
-    priceGold: 15000,
-    priceCoins: 0,
+    priceGold: 4500,
+    priceCoins: 35,
     orderRewardBonusPct: 6,
     orderRefreshReductionPct: 10,
     wealthBonus: 3200,
@@ -479,8 +486,8 @@ export const VEHICLES: VehicleDef[] = [
     name: 'Xe Tải Nhỏ',
     emoji: '🛻',
     minLevel: 6,
-    priceGold: 65000,
-    priceCoins: 0,
+    priceGold: 16000,
+    priceCoins: 95,
     orderRewardBonusPct: 10,
     orderRefreshReductionPct: 15,
     wealthBonus: 11000,
@@ -491,8 +498,8 @@ export const VEHICLES: VehicleDef[] = [
     name: 'Xe Tải Lạnh',
     emoji: '🚚',
     minLevel: 10,
-    priceGold: 220000,
-    priceCoins: 0,
+    priceGold: 48000,
+    priceCoins: 260,
     orderRewardBonusPct: 15,
     orderRefreshReductionPct: 22,
     wealthBonus: 32000,
@@ -503,8 +510,8 @@ export const VEHICLES: VehicleDef[] = [
     name: 'Container DOPI',
     emoji: '🚛',
     minLevel: 15,
-    priceGold: 750000,
-    priceCoins: 1500,
+    priceGold: 140000,
+    priceCoins: 850,
     orderRewardBonusPct: 22,
     orderRefreshReductionPct: 30,
     wealthBonus: 85000,
@@ -515,8 +522,8 @@ export const VEHICLES: VehicleDef[] = [
     name: 'Trực Thăng Vận Tải',
     emoji: '🚁',
     minLevel: 22,
-    priceGold: 2200000,
-    priceCoins: 6000,
+    priceGold: 380000,
+    priceCoins: 2800,
     orderRewardBonusPct: 30,
     orderRefreshReductionPct: 40,
     wealthBonus: 210000,
@@ -527,8 +534,8 @@ export const VEHICLES: VehicleDef[] = [
     name: 'Siêu Xe DOPI Limited',
     emoji: '🏎️',
     minLevel: 30,
-    priceGold: 5000000,
-    priceCoins: 25000,
+    priceGold: 950000,
+    priceCoins: 9500,
     orderRewardBonusPct: 40,
     orderRefreshReductionPct: 50,
     wealthBonus: 520000,
@@ -868,7 +875,8 @@ export const ENTERPRISE_CAMPAIGNS: EnterpriseCampaignDef[] = [
     id: 'camp_brand_festival',
     name: 'Chiến Dịch Quảng Bá Thương Hiệu Nông Sản Sạch',
     emoji: '📣',
-    costGold: 3500,
+    costGold: 1500,
+    costCoins: 18,
     durationHours: 6,
     orderBonusPct: 18,
     wholesaleBonusPct: 15,
@@ -880,7 +888,8 @@ export const ENTERPRISE_CAMPAIGNS: EnterpriseCampaignDef[] = [
     id: 'camp_cold_chain',
     name: 'Tối Ưu Chuỗi Cung Ứng Kho Lạnh B2B',
     emoji: '❄️',
-    costGold: 8500,
+    costGold: 3500,
+    costCoins: 40,
     durationHours: 12,
     orderBonusPct: 24,
     wholesaleBonusPct: 28,
@@ -892,7 +901,8 @@ export const ENTERPRISE_CAMPAIGNS: EnterpriseCampaignDef[] = [
     id: 'camp_global_expo',
     name: 'Hội Chợ Xuất Khẩu Nông Sản Quốc Tế DOPI',
     emoji: '🌐',
-    costGold: 22000,
+    costGold: 8000,
+    costCoins: 90,
     durationHours: 24,
     orderBonusPct: 35,
     wholesaleBonusPct: 45,
@@ -953,7 +963,8 @@ export const WHOLESALE_CONTRACTS: WholesaleContractDef[] = [
   },
 ];
 
-export const HEADHUNT_COST_GOLD = 800;
+export const HEADHUNT_COST_GOLD = 400;
+export const HEADHUNT_COST_COINS = 15;
 
 export const ENTERPRISE_SPECIALISTS: EnterpriseSpecialistDef[] = [
   {
@@ -965,7 +976,8 @@ export const ENTERPRISE_SPECIALISTS: EnterpriseSpecialistDef[] = [
     skillBadge: 'Tăng Tốc Sản Xuất',
     skillCategory: 'production_speed',
     maxLevel: 5,
-    baseHireFundCost: 1600,
+    baseHireFundCost: 1100,
+    baseHireCoins: 25,
     monthlySalaryGold: 320,
     effectPerLevelPct: 5, // -5%/cấp thời gian sản xuất nhà máy (tối đa -25%)
     secondaryPerLevelPct: 3, // +3%/cấp tỉ lệ sản lượng kép
@@ -982,7 +994,8 @@ export const ENTERPRISE_SPECIALISTS: EnterpriseSpecialistDef[] = [
     skillBadge: 'Giảm Chi Phí Vận Hành',
     skillCategory: 'cost_reduction',
     maxLevel: 5,
-    baseHireFundCost: 1800,
+    baseHireFundCost: 1200,
+    baseHireCoins: 28,
     monthlySalaryGold: 340,
     effectPerLevelPct: 5, // -5%/cấp chi phí vận hành, quỹ lương tháng & chiến dịch (tối đa -25%)
     secondaryPerLevelPct: 2, // +2%/cấp hiệu suất tinh thần nhân sự
@@ -999,7 +1012,8 @@ export const ENTERPRISE_SPECIALISTS: EnterpriseSpecialistDef[] = [
     skillBadge: 'Tăng Tốc Cây & Giảm Vốn Giống',
     skillCategory: 'crop_genetics',
     maxLevel: 5,
-    baseHireFundCost: 2100,
+    baseHireFundCost: 1400,
+    baseHireCoins: 32,
     monthlySalaryGold: 380,
     effectPerLevelPct: 4, // -4%/cấp thời gian cây trồng chín (tối đa -20%)
     secondaryPerLevelPct: 4, // -4%/cấp chi phí mua hạt giống gieo trồng (tối đa -20%)
@@ -1016,7 +1030,8 @@ export const ENTERPRISE_SPECIALISTS: EnterpriseSpecialistDef[] = [
     skillBadge: 'Tăng Doanh Thu Hợp Đồng',
     skillCategory: 'revenue_boost',
     maxLevel: 5,
-    baseHireFundCost: 2400,
+    baseHireFundCost: 1600,
+    baseHireCoins: 38,
     monthlySalaryGold: 420,
     effectPerLevelPct: 6, // +6%/cấp doanh thu hợp đồng sỉ B2B & đơn NPC (tối đa +30%)
     secondaryPerLevelPct: 5, // +5%/cấp thưởng nạp vào Quỹ Doanh Nghiệp khi giao lô sỉ
@@ -1033,7 +1048,8 @@ export const ENTERPRISE_SPECIALISTS: EnterpriseSpecialistDef[] = [
     skillBadge: 'Thưởng Giá Bán Kho & Tiếp Vận',
     skillCategory: 'logistics',
     maxLevel: 5,
-    baseHireFundCost: 1950,
+    baseHireFundCost: 1300,
+    baseHireCoins: 30,
     monthlySalaryGold: 350,
     effectPerLevelPct: 4, // +4%/cấp giá bán nông sản/thành phẩm tại Kho Lưu Trữ (tối đa +20%)
     secondaryPerLevelPct: 3, // -3%/cấp thời gian chờ đơn hàng NPC mới
@@ -1050,7 +1066,8 @@ export const ENTERPRISE_SPECIALISTS: EnterpriseSpecialistDef[] = [
     skillBadge: 'Giảm Vốn Nâng Phòng Ban',
     skillCategory: 'finance',
     maxLevel: 5,
-    baseHireFundCost: 2800,
+    baseHireFundCost: 1800,
+    baseHireCoins: 45,
     monthlySalaryGold: 480,
     effectPerLevelPct: 5, // -5%/cấp chi phí nâng cấp các Phòng Ban R&D/Marketing/Vận hành (tối đa -25%)
     secondaryPerLevelPct: 4, // +4.500 Điểm Tài Phú định giá mỗi cấp

@@ -25,15 +25,18 @@ import {
   Zap,
 } from 'lucide-react';
 import {
+  COIN_TO_CORPORATE_FUND_RATE,
   EMPLOYEES,
   ENTERPRISE_CAMPAIGNS,
   ENTERPRISE_SPECIALISTS,
+  HEADHUNT_COST_COINS,
   HEADHUNT_COST_GOLD,
   ITEM_CATALOG,
   VEHICLES,
   WHOLESALE_CONTRACTS,
 } from '../game/constants';
 import {
+  calculateDepartmentUpgradeCoinCost,
   calculateDepartmentUpgradeCost,
   calculateEmployeeUpgradeCost,
   calculateInventoryValuation,
@@ -67,6 +70,7 @@ interface BusinessViewProps {
   onBuyVehicle: (vehicleId: string) => Promise<void>;
   onDepositFund: (amountGold: number) => Promise<void>;
   onWithdrawFund: (amountGold: number) => Promise<void>;
+  onConvertCoinsToFund: (coinsAmount: number) => Promise<void>;
   onUpgradeDepartment: (dept: 'rd' | 'marketing' | 'operations') => Promise<void>;
   onHireOrUpgradeSpecialist: (specialistId: EnterpriseSpecialistId) => Promise<void>;
   onHeadhuntSpecialist: () => Promise<void>;
@@ -91,6 +95,7 @@ export const BusinessView: React.FC<BusinessViewProps> = memo(({
   onBuyVehicle,
   onDepositFund,
   onWithdrawFund,
+  onConvertCoinsToFund,
   onUpgradeDepartment,
   onHireOrUpgradeSpecialist,
   onHeadhuntSpecialist,
@@ -434,11 +439,15 @@ export const BusinessView: React.FC<BusinessViewProps> = memo(({
                 </div>
                 <button
                   type="button"
-                  disabled={ent.corporateFund < HEADHUNT_COST_GOLD || ent.headhuntDiscountPct >= 28}
+                  disabled={
+                    ent.corporateFund < HEADHUNT_COST_GOLD ||
+                    user.dopiCoins < HEADHUNT_COST_COINS ||
+                    ent.headhuntDiscountPct >= 28
+                  }
                   onClick={onHeadhuntSpecialist}
                   className="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold font-mono-num hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 cursor-pointer whitespace-nowrap"
                 >
-                  🔍 Săn Ứng Viên · Trích Quỹ {formatNumber(HEADHUNT_COST_GOLD)}V
+                  🔍 Săn Ứng Viên · {formatNumber(HEADHUNT_COST_GOLD)}V Quỹ + {HEADHUNT_COST_COINS} Xu
                 </button>
               </div>
             </div>
@@ -494,7 +503,10 @@ export const BusinessView: React.FC<BusinessViewProps> = memo(({
                 currentLv,
                 ent.headhuntDiscountPct
               );
-              const canAfford = !isMax && ent.corporateFund >= costInfo.finalCost;
+              const canAfford =
+                !isMax &&
+                ent.corporateFund >= costInfo.finalCost &&
+                user.dopiCoins >= costInfo.coinCost;
 
               return (
                 <div
@@ -589,7 +601,7 @@ export const BusinessView: React.FC<BusinessViewProps> = memo(({
                           {currentLv === 0
                             ? 'Tuyển Dụng Chuyên Gia'
                             : `Đào Tạo Kỹ Năng Lv.${currentLv + 1}`}{' '}
-                          · Trích Quỹ {formatNumber(costInfo.finalCost)}V
+                          · {formatNumber(costInfo.finalCost)}V Quỹ + {formatNumber(costInfo.coinCost)} Xu
                         </span>
                       </button>
                     )}
@@ -706,6 +718,32 @@ export const BusinessView: React.FC<BusinessViewProps> = memo(({
                     Rút về Ví cá nhân
                   </button>
                 </div>
+
+                {/* Convert Xu DOPI directly to Corporate Fund */}
+                <div className="pt-2.5 border-t border-slate-200/70 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-bold text-violet-900">
+                      💎 Đổi Xu DOPI Bổ Sung Quỹ Doanh Nghiệp (1 Xu = {formatNumber(COIN_TO_CORPORATE_FUND_RATE)}V Quỹ)
+                    </span>
+                    <span className="font-mono-num text-violet-700 font-semibold">
+                      Xu DOPI hiện có: {formatNumber(user.dopiCoins)} Xu
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {[20, 50, 100].map((coinsAmt) => (
+                      <button
+                        key={`conv-coin-${coinsAmt}`}
+                        type="button"
+                        disabled={user.dopiCoins < coinsAmt}
+                        onClick={() => onConvertCoinsToFund(coinsAmt)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-semibold font-mono-num hover:bg-violet-700 disabled:opacity-40 cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        Đổi {coinsAmt} Xu → +{formatNumber(coinsAmt * COIN_TO_CORPORATE_FUND_RATE)}V Quỹ
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -783,7 +821,14 @@ export const BusinessView: React.FC<BusinessViewProps> = memo(({
                   dept.level,
                   bonuses.deptUpgradeDiscountPct
                 );
-                const canAfford = !isMax && ent.corporateFund >= upgradeCost;
+                const upgradeCoinCost = calculateDepartmentUpgradeCoinCost(
+                  dept.level,
+                  bonuses.deptUpgradeDiscountPct
+                );
+                const canAfford =
+                  !isMax &&
+                  ent.corporateFund >= upgradeCost &&
+                  user.dopiCoins >= upgradeCoinCost;
 
                 return (
                   <div
@@ -816,7 +861,7 @@ export const BusinessView: React.FC<BusinessViewProps> = memo(({
                         onClick={() => onUpgradeDepartment(dept.key)}
                         className="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold font-mono-num hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 cursor-pointer"
                       >
-                        Nâng lên Lv.{dept.level + 1} · Trích Quỹ {formatNumber(upgradeCost)}V
+                        Nâng lên Lv.{dept.level + 1} · {formatNumber(upgradeCost)}V Quỹ + {formatNumber(upgradeCoinCost)} Xu
                         {bonuses.deptUpgradeDiscountPct > 0
                           ? ` (-${bonuses.deptUpgradeDiscountPct}% CFO)`
                           : ''}
@@ -1071,7 +1116,9 @@ export const BusinessView: React.FC<BusinessViewProps> = memo(({
                   500,
                   Math.round(camp.costGold * (1 - bonuses.campaignCostReductionPct / 100))
                 );
-                const canAfford = ent.corporateFund >= effectiveCost;
+                const canAfford =
+                  ent.corporateFund >= effectiveCost &&
+                  user.dopiCoins >= camp.costCoins;
 
                 return (
                   <div
@@ -1104,7 +1151,7 @@ export const BusinessView: React.FC<BusinessViewProps> = memo(({
                     >
                       {isRunningThis
                         ? 'Đang triển khai chiến dịch này'
-                        : `Kích hoạt · Trích Quỹ ${formatNumber(effectiveCost)}V${
+                        : `Kích hoạt · ${formatNumber(effectiveCost)}V Quỹ + ${formatNumber(camp.costCoins)} Xu${
                             bonuses.campaignCostReductionPct > 0
                               ? ` (-${bonuses.campaignCostReductionPct}%)`
                               : ''
@@ -1126,7 +1173,7 @@ export const BusinessView: React.FC<BusinessViewProps> = memo(({
                 </h2>
               </div>
               <span className="text-xs text-slate-500">
-                Chi phí nâng cấp tăng 1.8× mỗi cấp · Từ Lv.4 kết hợp thêm Xu DOPI
+                Thuê & nâng cấp nhân viên kết hợp Vàng nhẹ + Xu DOPI ở mọi cấp bậc
               </span>
             </div>
 

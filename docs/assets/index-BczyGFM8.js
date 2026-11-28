@@ -35424,8 +35424,8 @@ async function testFirestoreConnection() {
 	}
 }
 // src/game/constants.ts
-var EXPONENTIAL_GROWTH_BASE = 1.45;
-var EMPLOYEE_UPGRADE_EXP_BASE = 1.8;
+var EXPONENTIAL_GROWTH_BASE = 1.38;
+var EMPLOYEE_UPGRADE_EXP_BASE = 1.65;
 var FRIEND_WATER_REDUCTION_RATIO = .15;
 var CROPS = [
 	{
@@ -35546,6 +35546,7 @@ var FACTORIES = [
 		emoji: "🥖",
 		description: "Nướng bánh thơm lừng từ Lúa Mì và Dâu Tây.",
 		unlockCostGold: 0,
+		unlockCostCoins: 0,
 		unlockLevel: 1,
 		accentColor: "amber"
 	},
@@ -35554,7 +35555,8 @@ var FACTORIES = [
 		name: "Xưởng Cà Phê",
 		emoji: "🫖",
 		description: "Rang xay cà phê phin và đồ uống đặc sản DOPI.",
-		unlockCostGold: 650,
+		unlockCostGold: 350,
+		unlockCostCoins: 25,
 		unlockLevel: 2,
 		accentColor: "stone"
 	},
@@ -35563,7 +35565,8 @@ var FACTORIES = [
 		name: "Nhà Máy Sữa",
 		emoji: "🥛",
 		description: "Chế biến sữa thanh trùng và kem trái cây hảo hạng.",
-		unlockCostGold: 1400,
+		unlockCostGold: 750,
+		unlockCostCoins: 60,
 		unlockLevel: 3,
 		accentColor: "sky"
 	}
@@ -35714,8 +35717,8 @@ var BOOSTERS = [
 		id: "super_fertilizer",
 		name: "Phân Bón Siêu Tốc Cao Cấp",
 		emoji: "⚡",
-		currency: "gold",
-		price: 240,
+		currency: "coins",
+		price: 8,
 		minLevel: 10,
 		effectType: "speed_plot",
 		description: "Giảm 50% thời gian trồng ngay lập tức và tăng năng lượng đất.",
@@ -35725,8 +35728,8 @@ var BOOSTERS = [
 		id: "mutation_serum",
 		name: "Thuốc Đột Biến Vàng",
 		emoji: "🧬",
-		currency: "gold",
-		price: 450,
+		currency: "coins",
+		price: 15,
 		minLevel: 10,
 		effectType: "mutation_serum",
 		description: "20% tỉ lệ thu hoạch Nông Sản Vàng thưởng thẳng giá trị x3 bằng Vàng.",
@@ -35736,8 +35739,8 @@ var BOOSTERS = [
 		id: "auto_sprinkler_2h",
 		name: "Bình Tưới Tự Động (2 Giờ)",
 		emoji: "🚿",
-		currency: "gold",
-		price: 1500,
+		currency: "coins",
+		price: 35,
 		minLevel: 15,
 		effectType: "auto_sprinkler",
 		description: "Kích hoạt hệ thống tưới tự động trong 2 giờ, giảm thêm 15% thời gian trồng toàn nông trại.",
@@ -35761,7 +35764,8 @@ var TREASURES = [
 		name: "Tượng Vàng DOPI",
 		emoji: "🗿",
 		minLevel: 15,
-		priceGold: 15e4,
+		priceGold: 35e3,
+		priceCoins: 350,
 		wealthBonus: 12e3,
 		description: "Biểu tượng phồn vinh đúc bằng vàng ròng, trưng bày nổi bật tại nông trại."
 	},
@@ -35770,8 +35774,8 @@ var TREASURES = [
 		name: "Hạt Giống Kim Cương",
 		emoji: "💠",
 		minLevel: 22,
-		priceGold: 65e4,
-		priceCoins: 2500,
+		priceGold: 95e3,
+		priceCoins: 1200,
 		wealthBonus: 38e3,
 		description: "Cổ vật nông nghiệp huyền thoại tỏa sáng trong Tủ Trưng Bày."
 	},
@@ -35780,8 +35784,8 @@ var TREASURES = [
 		name: "Vương Miện Nông Gia",
 		emoji: "👑",
 		minLevel: 30,
-		priceGold: 18e5,
-		priceCoins: 12e3,
+		priceGold: 26e4,
+		priceCoins: 4500,
 		wealthBonus: 95e3,
 		description: "Vương miện dành riêng cho những tỷ phú nông nghiệp bậc nhất thị trấn."
 	},
@@ -35790,8 +35794,8 @@ var TREASURES = [
 		name: "Cổ Phiếu Tập Đoàn DOPI",
 		emoji: "📜",
 		minLevel: 40,
-		priceGold: 5e6,
-		priceCoins: 45e3,
+		priceGold: 65e4,
+		priceCoins: 15e3,
 		wealthBonus: 26e4,
 		description: "Chứng nhận cổ đông sáng lập Tập đoàn DOPI TOWNE — đỉnh cao tài phú."
 	}
@@ -35803,8 +35807,8 @@ var EMPLOYEES = [
 		emoji: "🧑‍🌾",
 		role: "Tự động thu hoạch khi online",
 		description: "Tự động thu hoạch các ô đất đã chín khi kho còn chỗ trống.",
-		baseHireGold: 2500,
-		baseUpgradeCoins: 35,
+		baseHireGold: 900,
+		baseUpgradeCoins: 15,
 		maxLevel: 10,
 		wealthPerLevel: 1200
 	},
@@ -35814,8 +35818,8 @@ var EMPLOYEES = [
 		emoji: "👩‍🔬",
 		role: "+8% tỉ lệ thu hoạch đôi / cấp",
 		description: "Cải tạo giống giúp tăng xác suất nhận thêm +1 nông sản mỗi lần thu hoạch.",
-		baseHireGold: 4200,
-		baseUpgradeCoins: 50,
+		baseHireGold: 1500,
+		baseUpgradeCoins: 24,
 		maxLevel: 10,
 		wealthPerLevel: 1800
 	},
@@ -35825,8 +35829,8 @@ var EMPLOYEES = [
 		emoji: "👷",
 		role: "-6% thời gian chế biến / cấp",
 		description: "Tối ưu dây chuyền Lò Bánh Mì, Xưởng Cà Phê & Nhà Máy Sữa (tối đa -50%).",
-		baseHireGold: 5800,
-		baseUpgradeCoins: 65,
+		baseHireGold: 2200,
+		baseUpgradeCoins: 35,
 		maxLevel: 10,
 		wealthPerLevel: 2200
 	},
@@ -35836,8 +35840,8 @@ var EMPLOYEES = [
 		emoji: "🤵",
 		role: "+7% thưởng đơn hàng NPC / cấp",
 		description: "Đàm phán hợp đồng giá cao cho mọi đơn hàng thị trấn và đơn khẩn cấp.",
-		baseHireGold: 7500,
-		baseUpgradeCoins: 80,
+		baseHireGold: 3e3,
+		baseUpgradeCoins: 45,
 		maxLevel: 10,
 		wealthPerLevel: 2600
 	}
@@ -35848,8 +35852,8 @@ var VEHICLES = [
 		name: "Xe Đạp Thồ",
 		emoji: "🚲",
 		minLevel: 1,
-		priceGold: 3e3,
-		priceCoins: 0,
+		priceGold: 1200,
+		priceCoins: 12,
 		orderRewardBonusPct: 3,
 		orderRefreshReductionPct: 5,
 		wealthBonus: 800,
@@ -35860,8 +35864,8 @@ var VEHICLES = [
 		name: "Xe Ba Gác",
 		emoji: "🛺",
 		minLevel: 3,
-		priceGold: 15e3,
-		priceCoins: 0,
+		priceGold: 4500,
+		priceCoins: 35,
 		orderRewardBonusPct: 6,
 		orderRefreshReductionPct: 10,
 		wealthBonus: 3200,
@@ -35872,8 +35876,8 @@ var VEHICLES = [
 		name: "Xe Tải Nhỏ",
 		emoji: "🛻",
 		minLevel: 6,
-		priceGold: 65e3,
-		priceCoins: 0,
+		priceGold: 16e3,
+		priceCoins: 95,
 		orderRewardBonusPct: 10,
 		orderRefreshReductionPct: 15,
 		wealthBonus: 11e3,
@@ -35884,8 +35888,8 @@ var VEHICLES = [
 		name: "Xe Tải Lạnh",
 		emoji: "🚚",
 		minLevel: 10,
-		priceGold: 22e4,
-		priceCoins: 0,
+		priceGold: 48e3,
+		priceCoins: 260,
 		orderRewardBonusPct: 15,
 		orderRefreshReductionPct: 22,
 		wealthBonus: 32e3,
@@ -35896,8 +35900,8 @@ var VEHICLES = [
 		name: "Container DOPI",
 		emoji: "🚛",
 		minLevel: 15,
-		priceGold: 75e4,
-		priceCoins: 1500,
+		priceGold: 14e4,
+		priceCoins: 850,
 		orderRewardBonusPct: 22,
 		orderRefreshReductionPct: 30,
 		wealthBonus: 85e3,
@@ -35908,8 +35912,8 @@ var VEHICLES = [
 		name: "Trực Thăng Vận Tải",
 		emoji: "🚁",
 		minLevel: 22,
-		priceGold: 22e5,
-		priceCoins: 6e3,
+		priceGold: 38e4,
+		priceCoins: 2800,
 		orderRewardBonusPct: 30,
 		orderRefreshReductionPct: 40,
 		wealthBonus: 21e4,
@@ -35920,8 +35924,8 @@ var VEHICLES = [
 		name: "Siêu Xe DOPI Limited",
 		emoji: "🏎️",
 		minLevel: 30,
-		priceGold: 5e6,
-		priceCoins: 25e3,
+		priceGold: 95e4,
+		priceCoins: 9500,
 		orderRewardBonusPct: 40,
 		orderRefreshReductionPct: 50,
 		wealthBonus: 52e4,
@@ -36312,7 +36316,8 @@ var ENTERPRISE_CAMPAIGNS = [
 		id: "camp_brand_festival",
 		name: "Chiến Dịch Quảng Bá Thương Hiệu Nông Sản Sạch",
 		emoji: "📣",
-		costGold: 3500,
+		costGold: 1500,
+		costCoins: 18,
 		durationHours: 6,
 		orderBonusPct: 18,
 		wholesaleBonusPct: 15,
@@ -36323,7 +36328,8 @@ var ENTERPRISE_CAMPAIGNS = [
 		id: "camp_cold_chain",
 		name: "Tối Ưu Chuỗi Cung Ứng Kho Lạnh B2B",
 		emoji: "❄️",
-		costGold: 8500,
+		costGold: 3500,
+		costCoins: 40,
 		durationHours: 12,
 		orderBonusPct: 24,
 		wholesaleBonusPct: 28,
@@ -36334,7 +36340,8 @@ var ENTERPRISE_CAMPAIGNS = [
 		id: "camp_global_expo",
 		name: "Hội Chợ Xuất Khẩu Nông Sản Quốc Tế DOPI",
 		emoji: "🌐",
-		costGold: 22e3,
+		costGold: 8e3,
+		costCoins: 90,
 		durationHours: 24,
 		orderBonusPct: 35,
 		wholesaleBonusPct: 45,
@@ -36404,6 +36411,110 @@ var WHOLESALE_CONTRACTS = [
 		corporateFundBonus: 1450,
 		rewardExp: 620,
 		rewardReputation: 120
+	}
+];
+var ENTERPRISE_SPECIALISTS = [
+	{
+		id: "lean_engineer",
+		name: "Kỹ Sư Trưởng Dây Chuyền",
+		role: "Tự Động Hóa & Tăng Tốc Sản Xuất",
+		emoji: "⚙️",
+		skillName: "Dây Chuyền Lean 4.0",
+		skillBadge: "Tăng Tốc Sản Xuất",
+		skillCategory: "production_speed",
+		maxLevel: 5,
+		baseHireFundCost: 1100,
+		baseHireCoins: 25,
+		monthlySalaryGold: 320,
+		effectPerLevelPct: 5,
+		secondaryPerLevelPct: 3,
+		wealthPerLevel: 2600,
+		description: "Kỹ năng đặc biệt: Giảm 5% thời gian chế biến nhà máy và tăng +3% tỉ lệ thu hoạch nhân đôi mỗi cấp (Tối đa -25% thời gian SX)."
+	},
+	{
+		id: "cost_auditor",
+		name: "Chuyên Gia Tối Ưu Chi Phí",
+		role: "Kiểm Toán ERP & Cắt Giảm Vận Hành",
+		emoji: "📉",
+		skillName: "Kiểm Toán Chi Phí ERP",
+		skillBadge: "Giảm Chi Phí Vận Hành",
+		skillCategory: "cost_reduction",
+		maxLevel: 5,
+		baseHireFundCost: 1200,
+		baseHireCoins: 28,
+		monthlySalaryGold: 340,
+		effectPerLevelPct: 5,
+		secondaryPerLevelPct: 2,
+		wealthPerLevel: 2800,
+		description: "Kỹ năng đặc biệt: Giảm 5% tổng chi phí vận hành, quỹ lương hàng tháng và phí chạy chiến dịch kinh doanh mỗi cấp (Tối đa -25%)."
+	},
+	{
+		id: "bio_agronomist",
+		name: "Tiến Sĩ Giống Cây Trồng",
+		role: "Công Nghệ Gen & Tăng Tốc Sinh Trưởng",
+		emoji: "🧬",
+		skillName: "Đột Biến Sinh Học Nông Nghiệp",
+		skillBadge: "Tăng Tốc Cây & Giảm Vốn Giống",
+		skillCategory: "crop_genetics",
+		maxLevel: 5,
+		baseHireFundCost: 1400,
+		baseHireCoins: 32,
+		monthlySalaryGold: 380,
+		effectPerLevelPct: 4,
+		secondaryPerLevelPct: 4,
+		wealthPerLevel: 3100,
+		description: "Kỹ năng đặc biệt: Rút ngắn 4% thời gian cây trồng chín và giảm 4% chi phí mua hạt giống gieo trồng mỗi cấp (Tối đa -20%)."
+	},
+	{
+		id: "b2b_director",
+		name: "Giám Đốc Đàm Phán B2B",
+		role: "Thương Thuyết Hợp Đồng Sỉ & Xuất Khẩu",
+		emoji: "🤝",
+		skillName: "Đàm Phán Thương Mại Quốc Tế",
+		skillBadge: "Tăng Doanh Thu Hợp Đồng",
+		skillCategory: "revenue_boost",
+		maxLevel: 5,
+		baseHireFundCost: 1600,
+		baseHireCoins: 38,
+		monthlySalaryGold: 420,
+		effectPerLevelPct: 6,
+		secondaryPerLevelPct: 5,
+		wealthPerLevel: 3400,
+		description: "Kỹ năng đặc biệt: Tăng +6% doanh thu Hợp đồng Sỉ B2B & Đơn hàng NPC, cộng thêm +5% thưởng trích Quỹ Doanh Nghiệp mỗi cấp."
+	},
+	{
+		id: "logistics_architect",
+		name: "Kiến Trúc Sư Kho Vận",
+		role: "Tối Ưu Hóa Lưu Kho & Thanh Khoản",
+		emoji: "📦",
+		skillName: "Chuỗi Kho Thông Minh",
+		skillBadge: "Thưởng Giá Bán Kho & Tiếp Vận",
+		skillCategory: "logistics",
+		maxLevel: 5,
+		baseHireFundCost: 1300,
+		baseHireCoins: 30,
+		monthlySalaryGold: 350,
+		effectPerLevelPct: 4,
+		secondaryPerLevelPct: 3,
+		wealthPerLevel: 2900,
+		description: "Kỹ năng đặc biệt: Tăng +4% giá bán nhanh toàn bộ nông sản/hàng hóa tại Kho Lưu Trữ và giảm 3% thời gian chờ đơn NPC mỗi cấp."
+	},
+	{
+		id: "cfo_treasurer",
+		name: "Giám Đốc Tài Chính (CFO)",
+		role: "Quản Trị Nguồn Vốn & Định Giá Tập Đoàn",
+		emoji: "🏛️",
+		skillName: "Tái Cấu Trúc Vốn Doanh Nghiệp",
+		skillBadge: "Giảm Vốn Nâng Phòng Ban",
+		skillCategory: "finance",
+		maxLevel: 5,
+		baseHireFundCost: 1800,
+		baseHireCoins: 45,
+		monthlySalaryGold: 480,
+		effectPerLevelPct: 5,
+		secondaryPerLevelPct: 4,
+		wealthPerLevel: 4500,
+		description: "Kỹ năng đặc biệt: Giảm 5% chi phí Quỹ khi nâng cấp các Phòng Ban (R&D, Marketing, Vận Hành) và tăng +4.500 Điểm Tài Phú mỗi cấp."
 	}
 ];
 var ACHIEVEMENTS = [
@@ -36511,85 +36622,85 @@ var NPC_STOCKS = [
 		name: "Tập đoàn Nông Sản DOPI",
 		sector: "Nông nghiệp cốt lõi",
 		emoji: "🌾",
-		currency: "gold",
+		currency: "coins",
 		risk: "low",
-		basePrice: 180,
-		minPrice: 110,
-		maxPrice: 320,
+		basePrice: 16,
+		minPrice: 9,
+		maxPrice: 30,
 		volatility: .045,
-		dividendDailyPct: 2.2,
+		dividendDailyPct: 2.4,
 		basePE: 12.4,
 		revenueBase: 485e3,
 		profitMarginPct: 18.5,
-		description: "Doanh nghiệp nông sản đầu ngành cung cấp lúa mì, ngô và thực phẩm thiết yếu. Biến động thấp, cổ tức tiền mặt ổn định."
+		description: "Doanh nghiệp nông sản đầu ngành cung cấp lúa mì, ngô và thực phẩm thiết yếu. Giao dịch bằng Xu DOPI, biến động thấp, cổ tức ổn định."
 	},
 	{
 		code: "COFF",
 		name: "VinaCoffee Tech",
 		sector: "Cà phê & Chế biến",
 		emoji: "☕",
-		currency: "gold",
+		currency: "coins",
 		risk: "medium",
-		basePrice: 420,
-		minPrice: 220,
-		maxPrice: 780,
+		basePrice: 28,
+		minPrice: 15,
+		maxPrice: 54,
 		volatility: .085,
-		dividendDailyPct: 1.6,
+		dividendDailyPct: 1.8,
 		basePE: 17.8,
 		revenueBase: 82e4,
 		profitMarginPct: 22,
-		description: "Chuỗi rang xay công nghệ cao của DOPI Towne. Giá cổ phiếu phản ứng mạnh theo xu hướng tiêu thụ và sự kiện tăng giá cà phê."
+		description: "Chuỗi rang xay công nghệ cao của DOPI Towne niêm yết bằng Xu DOPI. Giá cổ phiếu phản ứng mạnh theo xu hướng tiêu thụ và sự kiện tăng giá cà phê."
 	},
 	{
 		code: "DLOG",
 		name: "DOPI Logistics & Xe Tải",
 		sector: "Vận tải & Hậu cần",
 		emoji: "🚚",
-		currency: "gold",
+		currency: "coins",
 		risk: "medium",
-		basePrice: 650,
-		minPrice: 380,
-		maxPrice: 1150,
+		basePrice: 42,
+		minPrice: 24,
+		maxPrice: 76,
 		volatility: .065,
-		dividendDailyPct: 1.9,
+		dividendDailyPct: 2,
 		basePE: 15.2,
 		revenueBase: 124e4,
 		profitMarginPct: 16.8,
-		description: "Đội xe vận chuyển nông sản liên vùng và kho lạnh. Tăng trưởng doanh thu đều đặn khi thị trường đơn hàng sôi động."
+		description: "Đội xe vận chuyển nông sản liên vùng và kho lạnh niêm yết bằng Xu DOPI. Tăng trưởng doanh thu đều đặn khi thị trường đơn hàng sôi động."
 	},
 	{
 		code: "WARE",
 		name: "Bất Động Sản Kho Bãi",
 		sector: "Hạ tầng & Cho thuê kho",
 		emoji: "🏭",
-		currency: "gold",
+		currency: "coins",
 		risk: "low",
-		basePrice: 920,
-		minPrice: 620,
-		maxPrice: 1480,
+		basePrice: 60,
+		minPrice: 38,
+		maxPrice: 96,
 		volatility: .038,
-		dividendDailyPct: 3.1,
+		dividendDailyPct: 3.2,
 		basePE: 11.6,
 		revenueBase: 96e4,
 		profitMarginPct: 34.5,
-		description: "Sở hữu mạng lưới kho chứa nông sản quy mô lớn. Rủi ro thấp, biên lợi nhuận cao và tỷ suất cổ tức hấp dẫn nhất sàn."
+		description: "Sở hữu mạng lưới kho chứa nông sản quy mô lớn, giao dịch bằng Xu DOPI. Rủi ro thấp, biên lợi nhuận cao và tỷ suất cổ tức Xu DOPI hấp dẫn nhất sàn."
 	},
 	{
 		code: "BIOF",
 		name: "Công Nghệ Phân Bón Sinh Học",
 		sector: "Công nghệ sinh học",
 		emoji: "🧪",
-		currency: "gold",
+		currency: "coins",
 		risk: "high",
-		basePrice: 1350,
-		minPrice: 600,
-		maxPrice: 2750,
+		basePrice: 85,
+		minPrice: 40,
+		maxPrice: 165,
 		volatility: .145,
-		dividendDailyPct: .9,
+		dividendDailyPct: 1.2,
 		basePE: 26.5,
 		revenueBase: 61e4,
 		profitMarginPct: 28,
-		description: "Nghiên cứu thuốc đột biến và phân bón siêu tốc thế hệ mới. Biên độ dao động giá mạnh, cơ hội lướt sóng sinh lời lớn."
+		description: "Nghiên cứu thuốc đột biến và phân bón siêu tốc thế hệ mới giao dịch bằng Xu DOPI. Biên độ dao động giá mạnh, cơ hội lướt sóng sinh lời lớn."
 	},
 	{
 		code: "LUXD",
@@ -36598,11 +36709,11 @@ var NPC_STOCKS = [
 		emoji: "💎",
 		currency: "coins",
 		risk: "very_high",
-		basePrice: 45,
-		minPrice: 18,
-		maxPrice: 110,
+		basePrice: 120,
+		minPrice: 55,
+		maxPrice: 240,
 		volatility: .175,
-		dividendDailyPct: 1.4,
+		dividendDailyPct: 1.5,
 		basePE: 31.2,
 		revenueBase: 34e5,
 		profitMarginPct: 41,
@@ -36764,7 +36875,7 @@ function createDefaultP2PCompanies(nowMs = Date.now()) {
 			employeeCount: 12,
 			vehicleCount: 5,
 			recentOrders: 68,
-			sharePrice: 1410,
+			sharePrice: 95,
 			totalShares: 1e3,
 			availableShares: 210,
 			dividendRate: 9,
@@ -36782,7 +36893,7 @@ function createDefaultP2PCompanies(nowMs = Date.now()) {
 			employeeCount: 9,
 			vehicleCount: 4,
 			recentOrders: 44,
-			sharePrice: 1105,
+			sharePrice: 74,
 			totalShares: 1e3,
 			availableShares: 275,
 			dividendRate: 8,
@@ -36800,7 +36911,7 @@ function createDefaultP2PCompanies(nowMs = Date.now()) {
 			employeeCount: 6,
 			vehicleCount: 3,
 			recentOrders: 29,
-			sharePrice: 800,
+			sharePrice: 54,
 			totalShares: 1e3,
 			availableShares: 330,
 			dividendRate: 7,
@@ -36971,10 +37082,10 @@ function calculateP2PCompanyValuation(params) {
 	const inactiveMs = Math.max(0, nowMs - (params.lastActiveAt || nowMs));
 	const inactiveDays = Math.floor(inactiveMs / 864e5);
 	const inactivityPenalized = inactiveDays > 7;
-	const baseSharePrice = Math.max(50, Math.round(60 + safeLevel * 14 + Math.sqrt(safeWealth) * 1.15 + Math.min(500, safeOrders) * 4.5));
+	const baseSharePrice = Math.max(12, Math.round(14 + safeLevel * 1.15 + Math.sqrt(safeWealth) * .08 + Math.min(500, safeOrders) * .35));
 	let sharePrice = baseSharePrice;
-	if (inactiveDays > 14) sharePrice = Math.max(30, Math.round(baseSharePrice * .45));
-	else if (inactiveDays > 7) sharePrice = Math.max(40, Math.round(baseSharePrice * .65));
+	if (inactiveDays > 14) sharePrice = Math.max(8, Math.round(baseSharePrice * .45));
+	else if (inactiveDays > 7) sharePrice = Math.max(10, Math.round(baseSharePrice * .65));
 	const compositeScore = safeLevel * 1.5 + Math.min(40, Math.sqrt(safeWealth) / 22) + Math.min(25, safeOrders * .7) + safePlots * .8 + safeEmployees * 2.5 + safeVehicles * 3;
 	let tierIdx = 4;
 	if (compositeScore >= 82) tierIdx = 0;
@@ -37133,8 +37244,8 @@ function calculatePortfolioSummary(investments, stockSnapshots, p2pCompanies, no
 		totalPositions += 1;
 		const comp = compMap.get(ownerUid);
 		const livePrice = comp ? getEffectiveP2PCompanyState(comp, nowMs).sharePrice : holding.avgBuyPrice;
-		goldValue += livePrice * holding.shares;
-		goldCost += Math.round(holding.avgBuyPrice * holding.shares);
+		coinValue += livePrice * holding.shares;
+		coinCost += Math.round(holding.avgBuyPrice * holding.shares);
 	}
 	const goldPnl = goldValue - goldCost;
 	const goldPnlPct = goldCost > 0 ? Number((goldPnl / goldCost * 100).toFixed(2)) : 0;
@@ -37168,11 +37279,19 @@ function getNextVipTier(vipLevel) {
 }
 function calculatePlotCost(currentPlotCount) {
 	const purchasedCount = Math.max(0, currentPlotCount - 6);
-	return Math.round(180 * Math.pow(EXPONENTIAL_GROWTH_BASE, purchasedCount));
+	return Math.round(120 * Math.pow(EXPONENTIAL_GROWTH_BASE, purchasedCount));
+}
+function calculatePlotCoinCost(currentPlotCount) {
+	const purchasedCount = Math.max(0, currentPlotCount - 6);
+	return Math.max(8, Math.round(12 * Math.pow(1.35, purchasedCount)));
 }
 function calculateStorageUpgradeCost(currentCapacity) {
 	const upgradeCount = Math.max(0, Math.floor((currentCapacity - 50) / 20));
-	return Math.round(240 * Math.pow(EXPONENTIAL_GROWTH_BASE, upgradeCount));
+	return Math.round(160 * Math.pow(EXPONENTIAL_GROWTH_BASE, upgradeCount));
+}
+function calculateStorageUpgradeCoinCost(currentCapacity) {
+	const upgradeCount = Math.max(0, Math.floor((currentCapacity - 50) / 20));
+	return Math.max(10, Math.round(15 * Math.pow(1.35, upgradeCount)));
 }
 function calculateEmployeeUpgradeCost(employeeId, currentLevel) {
 	const def = EMPLOYEES.find((e) => e.id === employeeId);
@@ -37183,14 +37302,52 @@ function calculateEmployeeUpgradeCost(employeeId, currentLevel) {
 	const safeLevel = Math.max(0, currentLevel);
 	return {
 		gold: Math.round(def.baseHireGold * Math.pow(EMPLOYEE_UPGRADE_EXP_BASE, safeLevel)),
-		coins: safeLevel >= 3 ? Math.round(def.baseUpgradeCoins * Math.pow(1.6, safeLevel - 3)) : 0
+		coins: Math.max(5, Math.round(def.baseUpgradeCoins * Math.pow(1.42, safeLevel)))
 	};
 }
-function calculateDepartmentUpgradeCost(currentLevel) {
-	return Math.round(3200 * Math.pow(1.55, Math.max(1, Math.floor(currentLevel)) - 1));
+function createInitialSpecialists() {
+	return {
+		lean_engineer: 0,
+		cost_auditor: 0,
+		bio_agronomist: 0,
+		b2b_director: 0,
+		logistics_architect: 0,
+		cfo_treasurer: 0
+	};
 }
-function calculateMonthlyPayroll(employees, operationsLevel = 1) {
-	const discountPct = (Math.max(1, Math.min(10, Math.floor(operationsLevel || 1))) - 1) * 3;
+function calculateSpecialistHireOrUpgradeCost(specialistId, currentLevel, headhuntDiscountPct = 0) {
+	const def = ENTERPRISE_SPECIALISTS.find((s) => s.id === specialistId);
+	if (!def) return {
+		rawCost: 999999,
+		finalCost: 999999,
+		discountSaved: 0,
+		coinCost: 999
+	};
+	const safeLevel = Math.max(0, Math.floor(currentLevel || 0));
+	const rawCost = Math.round(def.baseHireFundCost * Math.pow(1.52, safeLevel));
+	const safeDiscount = Math.max(0, Math.min(35, Math.floor(headhuntDiscountPct || 0)));
+	const finalCost = Math.max(100, Math.round(rawCost * (1 - safeDiscount / 100)));
+	const rawCoinCost = Math.round((def.baseHireCoins || 25) * Math.pow(1.45, safeLevel));
+	const coinCost = Math.max(8, Math.round(rawCoinCost * (1 - safeDiscount / 100)));
+	return {
+		rawCost,
+		finalCost,
+		discountSaved: Math.max(0, rawCost - finalCost),
+		coinCost
+	};
+}
+function calculateDepartmentUpgradeCost(currentLevel, cfoDiscountPct = 0) {
+	const baseCost = Math.round(2e3 * Math.pow(1.48, Math.max(1, Math.floor(currentLevel)) - 1));
+	return Math.max(400, Math.round(baseCost * (1 - Math.max(0, Math.min(35, Math.floor(cfoDiscountPct || 0))) / 100)));
+}
+function calculateDepartmentUpgradeCoinCost(currentLevel, cfoDiscountPct = 0) {
+	const baseCoins = Math.round(20 * Math.pow(1.4, Math.max(1, Math.floor(currentLevel)) - 1));
+	return Math.max(10, Math.round(baseCoins * (1 - Math.max(0, Math.min(35, Math.floor(cfoDiscountPct || 0))) / 100)));
+}
+function calculateMonthlyPayroll(employees, operationsLevel = 1, specialists) {
+	const opsDiscountPct = (Math.max(1, Math.min(10, Math.floor(operationsLevel || 1))) - 1) * 3;
+	const auditorDiscountPct = Math.max(0, Math.min(5, Math.floor(specialists?.cost_auditor || 0))) * 5;
+	const discountPct = Math.min(50, opsDiscountPct + auditorDiscountPct);
 	const baseMonthlyRate = {
 		diligent_farmer: 420,
 		agri_engineer: 650,
@@ -37210,13 +37367,31 @@ function calculateMonthlyPayroll(employees, operationsLevel = 1) {
 			emoji: def.emoji,
 			role: def.role,
 			level: lv,
-			monthlySalary
+			monthlySalary,
+			isSpecialist: false
 		};
 	});
+	for (const spec of ENTERPRISE_SPECIALISTS) {
+		const lv = Math.max(0, Math.min(spec.maxLevel, Math.floor(specialists?.[spec.id] || 0)));
+		if (lv > 0) headcount += 1;
+		const monthlySalary = lv > 0 ? Math.round(spec.monthlySalaryGold * lv * (1 + (lv - 1) * .08)) : 0;
+		grossSalary += monthlySalary;
+		breakdown.push({
+			id: spec.id,
+			name: spec.name,
+			emoji: spec.emoji,
+			role: `Chuyên Gia · ${spec.skillBadge}`,
+			level: lv,
+			monthlySalary,
+			isSpecialist: true
+		});
+	}
 	const netSalary = Math.max(0, Math.round(grossSalary * (1 - discountPct / 100)));
 	return {
 		grossSalary,
 		discountPct,
+		opsDiscountPct,
+		auditorDiscountPct,
 		netSalary,
 		headcount,
 		breakdown
@@ -37266,6 +37441,26 @@ function getBusinessBonuses(user, nowMs = Date.now()) {
 	};
 	const ownedVehicles = user.vehicles ?? [];
 	const ent = user.enterprise;
+	const specs = ent?.specialists ?? createInitialSpecialists();
+	const leanLv = Math.max(0, Math.min(5, Math.floor(specs.lean_engineer || 0)));
+	const auditorLv = Math.max(0, Math.min(5, Math.floor(specs.cost_auditor || 0)));
+	const bioLv = Math.max(0, Math.min(5, Math.floor(specs.bio_agronomist || 0)));
+	const b2bLv = Math.max(0, Math.min(5, Math.floor(specs.b2b_director || 0)));
+	const logisticsLv = Math.max(0, Math.min(5, Math.floor(specs.logistics_architect || 0)));
+	const cfoLv = Math.max(0, Math.min(5, Math.floor(specs.cfo_treasurer || 0)));
+	let specialistsCount = 0;
+	let totalSpecialistLevels = 0;
+	for (const lv of [
+		leanLv,
+		auditorLv,
+		bioLv,
+		b2bLv,
+		logisticsLv,
+		cfoLv
+	]) {
+		if (lv > 0) specialistsCount += 1;
+		totalSpecialistLevels += lv;
+	}
 	let bestVehicleRewardPct = 0;
 	let bestVehicleRefreshPct = 0;
 	let bestVehicleId = null;
@@ -37278,8 +37473,9 @@ function getBusinessBonuses(user, nowMs = Date.now()) {
 	}
 	const rdBonusPct = ent ? Math.max(0, (ent.rdLevel - 1) * 3) : 0;
 	const mktBonusPct = ent ? Math.max(0, (ent.marketingLevel - 1) * 4) : 0;
+	const opsBonusPct = ent ? Math.max(0, (ent.operationsLevel - 1) * 3) : 0;
 	const morale = ent?.morale ?? 85;
-	const moraleEfficiencyPct = morale >= 90 ? 115 : morale >= 70 ? 100 : morale >= 45 ? 85 : 70;
+	const moraleEfficiencyPct = (morale >= 90 ? 115 : morale >= 70 ? 100 : morale >= 45 ? 85 : 70) + auditorLv * 2;
 	let campOrderBonus = 0;
 	let campWholesaleBonus = 0;
 	if (ent && ent.activeCampaignId && ent.activeCampaignUntil > nowMs) {
@@ -37292,13 +37488,22 @@ function getBusinessBonuses(user, nowMs = Date.now()) {
 	const empScale = moraleEfficiencyPct / 100;
 	return {
 		autoHarvestEnabled: (emp.diligent_farmer || 0) >= 1,
-		extraYieldChancePct: Math.min(85, Math.round((emp.agri_engineer || 0) * 8 * empScale + rdBonusPct)),
-		factorySpeedReductionPct: Math.min(55, Math.round((emp.factory_manager || 0) * 6 * empScale + Math.floor(rdBonusPct / 2))),
-		orderRewardBonusPct: Math.round((emp.sales_director || 0) * 7 * empScale) + bestVehicleRewardPct + mktBonusPct + campOrderBonus,
-		wholesaleBonusPct: bestVehicleRewardPct + mktBonusPct + rdBonusPct + campWholesaleBonus,
-		orderRefreshReductionPct: bestVehicleRefreshPct,
+		extraYieldChancePct: Math.min(90, Math.round((emp.agri_engineer || 0) * 8 * empScale + rdBonusPct + leanLv * 3)),
+		factorySpeedReductionPct: Math.min(65, Math.round((emp.factory_manager || 0) * 6 * empScale + Math.floor(rdBonusPct / 2) + leanLv * 5)),
+		orderRewardBonusPct: Math.round((emp.sales_director || 0) * 7 * empScale) + bestVehicleRewardPct + mktBonusPct + campOrderBonus + b2bLv * 6,
+		wholesaleBonusPct: bestVehicleRewardPct + mktBonusPct + rdBonusPct + campWholesaleBonus + b2bLv * 6,
+		orderRefreshReductionPct: Math.min(60, bestVehicleRefreshPct + logisticsLv * 3),
 		moraleEfficiencyPct,
-		bestVehicleId
+		bestVehicleId,
+		operatingCostReductionPct: Math.min(50, opsBonusPct + auditorLv * 5),
+		campaignCostReductionPct: auditorLv * 5,
+		cropSpeedReductionPct: bioLv * 4,
+		seedDiscountPct: bioLv * 4,
+		corporateFundContractBonusPct: b2bLv * 5,
+		quickSellBonusPct: logisticsLv * 4,
+		deptUpgradeDiscountPct: cfoLv * 5,
+		specialistsCount,
+		totalSpecialistLevels
 	};
 }
 function calculateWealthScore(user) {
@@ -37314,6 +37519,9 @@ function calculateWealthScore(user) {
 		sales_director: 0
 	};
 	for (const def of EMPLOYEES) empScore += (empMap[def.id] || 0) * def.wealthPerLevel;
+	let specialistScore = 0;
+	const specMap = user.enterprise?.specialists;
+	if (specMap) for (const def of ENTERPRISE_SPECIALISTS) specialistScore += Math.max(0, Math.floor(specMap[def.id] || 0)) * def.wealthPerLevel;
 	let vehicleScore = 0;
 	for (const vId of user.vehicles ?? []) {
 		const v = VEHICLES.find((item) => item.id === vId);
@@ -37324,14 +37532,14 @@ function calculateWealthScore(user) {
 		const t = TREASURES.find((item) => item.id === tId);
 		if (t) treasureScore += t.wealthBonus;
 	}
-	const enterpriseScore = user.enterprise ? Math.floor((user.enterprise.corporateFund || 0) * .25) + ((user.enterprise.rdLevel || 1) - 1) * 1500 + ((user.enterprise.marketingLevel || 1) - 1) * 1500 + ((user.enterprise.operationsLevel || 1) - 1) * 1500 : 0;
+	const enterpriseScore = user.enterprise ? Math.floor((user.enterprise.corporateFund || 0) * .25) + ((user.enterprise.rdLevel || 1) - 1) * 1500 + ((user.enterprise.marketingLevel || 1) - 1) * 1500 + ((user.enterprise.operationsLevel || 1) - 1) * 1500 + specialistScore : 0;
 	return Math.round(levelScore + plotScore + vipScore + repScore + empScore + vehicleScore + treasureScore + enterpriseScore);
 }
-function calculateGrowthDurationMs(cropId, vipLevel, autoSprinklerActive = false) {
+function calculateGrowthDurationMs(cropId, vipLevel, autoSprinklerActive = false, extraCropSpeedReductionPct = 0) {
 	const crop = CROPS.find((c) => c.id === cropId);
 	if (!crop) return 6e4;
 	const perks = getVipPerks(vipLevel);
-	const multiplier = 1 - Math.min(45, perks.growthReductionPct + (autoSprinklerActive ? 15 : 0)) / 100;
+	const multiplier = 1 - Math.min(60, perks.growthReductionPct + (autoSprinklerActive ? 15 : 0) + Math.max(0, extraCropSpeedReductionPct)) / 100;
 	return Math.max(5e3, Math.round(crop.growthSeconds * 1e3 * multiplier));
 }
 function calculateMarketTax(grossPrice, sellerVipLevel) {
@@ -37650,6 +37858,9 @@ function createInitialEnterpriseState(nowMs = Date.now()) {
 		activeCampaignId: null,
 		activeCampaignName: "",
 		activeCampaignUntil: 0,
+		specialists: createInitialSpecialists(),
+		headhuntDiscountPct: 0,
+		headhuntCount: 0,
 		ledger: [{
 			id: `ldg_init_${nowMs}`,
 			type: "deposit",
@@ -37670,6 +37881,15 @@ function normalizeEnterpriseState(raw, nowMs = Date.now()) {
 		isPositive: Boolean(e.isPositive ?? true),
 		createdAt: Number(e.createdAt) || nowMs
 	})) : [];
+	const rawSpecs = raw.specialists ?? {};
+	const normalizedSpecialists = {
+		lean_engineer: Math.max(0, Math.min(5, Math.floor(Number(rawSpecs.lean_engineer) || 0))),
+		cost_auditor: Math.max(0, Math.min(5, Math.floor(Number(rawSpecs.cost_auditor) || 0))),
+		bio_agronomist: Math.max(0, Math.min(5, Math.floor(Number(rawSpecs.bio_agronomist) || 0))),
+		b2b_director: Math.max(0, Math.min(5, Math.floor(Number(rawSpecs.b2b_director) || 0))),
+		logistics_architect: Math.max(0, Math.min(5, Math.floor(Number(rawSpecs.logistics_architect) || 0))),
+		cfo_treasurer: Math.max(0, Math.min(5, Math.floor(Number(rawSpecs.cfo_treasurer) || 0)))
+	};
 	return {
 		corporateFund: Math.max(0, Math.floor(Number(raw.corporateFund ?? 2500))),
 		payrollReserveRatio: Math.max(10, Math.min(80, Math.floor(Number(raw.payrollReserveRatio ?? 40)))),
@@ -37686,6 +37906,9 @@ function normalizeEnterpriseState(raw, nowMs = Date.now()) {
 		activeCampaignId: typeof raw.activeCampaignId === "string" && raw.activeCampaignId ? raw.activeCampaignId : null,
 		activeCampaignName: typeof raw.activeCampaignName === "string" ? raw.activeCampaignName : "",
 		activeCampaignUntil: Math.max(0, Number(raw.activeCampaignUntil) || 0),
+		specialists: normalizedSpecialists,
+		headhuntDiscountPct: Math.max(0, Math.min(35, Math.floor(Number(raw.headhuntDiscountPct) || 0))),
+		headhuntCount: Math.max(0, Math.floor(Number(raw.headhuntCount) || 0)),
 		ledger: cleanLedger
 	};
 }
@@ -37749,8 +37972,8 @@ function normalizeUserData(raw, nowMs = Date.now()) {
 		businessName: safeBusinessName,
 		level: rolledExp.level,
 		exp: rolledExp.exp,
-		gold: Math.max(0, Math.floor(Number(raw.gold ?? 450))),
-		dopiCoins: Math.max(0, Math.floor(Number(raw.dopiCoins ?? 15))),
+		gold: Math.max(0, Math.floor(Number(raw.gold ?? 800))),
+		dopiCoins: Math.max(0, Math.floor(Number(raw.dopiCoins ?? 60))),
 		totalRechargedCoins: totalRecharged,
 		vipLevel: Math.max(rawVip, computedVip),
 		farmPlots: normalizeFarmPlots(raw.farmPlots, nowMs),
@@ -37815,8 +38038,8 @@ function createInitialUserData(uid, email, displayName, nowMs = Date.now()) {
 		businessName,
 		level: 1,
 		exp: 0,
-		gold: 450,
-		dopiCoins: 15,
+		gold: 800,
+		dopiCoins: 60,
 		totalRechargedCoins: 0,
 		vipLevel: 0,
 		farmPlots: Array.from({ length: 6 }, (_, idx) => ({
@@ -37912,10 +38135,10 @@ function createSandboxBundle(isAdminPreview) {
 		businessName: "Trang Trại Nắng Mai",
 		level: 10,
 		exp: 140,
-		gold: 28500,
-		dopiCoins: 420,
-		totalRechargedCoins: 1650,
-		vipLevel: 4,
+		gold: 38500,
+		dopiCoins: 2800,
+		totalRechargedCoins: 2800,
+		vipLevel: 5,
 		farmPlots: [
 			{
 				id: 0,
@@ -38067,12 +38290,12 @@ function createSandboxBundle(isAdminPreview) {
 			npcHoldings: {
 				DAGR: {
 					shares: 15,
-					avgBuyPrice: 172,
+					avgBuyPrice: 15,
 					lockedUntil: now - 6e5
 				},
 				WARE: {
-					shares: 4,
-					avgBuyPrice: 905,
+					shares: 6,
+					avgBuyPrice: 58,
 					lockedUntil: now - 3e5
 				}
 			},
@@ -38080,11 +38303,11 @@ function createSandboxBundle(isAdminPreview) {
 				ownerUid: "top_tycoon_01",
 				businessName: "Tập Đoàn Nông Sản Hoàng Kim",
 				shares: 10,
-				avgBuyPrice: 1750,
+				avgBuyPrice: 88,
 				lockedUntil: now - 6e5
 			} },
-			totalInvested: 23700,
-			realizedProfit: 1450,
+			totalInvested: 1450,
+			realizedProfit: 320,
 			lastDividendClaimAt: 0
 		},
 		enterprise: {
@@ -38103,6 +38326,16 @@ function createSandboxBundle(isAdminPreview) {
 			activeCampaignId: "camp_brand_festival",
 			activeCampaignName: "Chiến Dịch Quảng Bá Thương Hiệu Nông Sản Sạch",
 			activeCampaignUntil: now + 144e5,
+			specialists: {
+				lean_engineer: 1,
+				cost_auditor: 1,
+				bio_agronomist: 0,
+				b2b_director: 0,
+				logistics_architect: 0,
+				cfo_treasurer: 0
+			},
+			headhuntDiscountPct: 18,
+			headhuntCount: 1,
 			ledger: [
 				{
 					id: "ldg_seed_1",
@@ -38502,6 +38735,23 @@ function requireDb() {
 	return db;
 }
 async function syncPublicProjections(user, syncEmailDir = true) {
+	const now = Date.now();
+	if (!syncEmailDir && now - lastPublicProjectionSyncAt < PUBLIC_PROJECTION_THROTTLE_MS) {
+		pendingPublicProjectionUser = user;
+		if (!pendingPublicProjectionTimer) {
+			const waitMs = Math.max(1e3, PUBLIC_PROJECTION_THROTTLE_MS - (now - lastPublicProjectionSyncAt));
+			pendingPublicProjectionTimer = setTimeout(() => {
+				pendingPublicProjectionTimer = null;
+				if (pendingPublicProjectionUser) {
+					const latest = pendingPublicProjectionUser;
+					pendingPublicProjectionUser = null;
+					syncPublicProjections(latest, false);
+				}
+			}, waitMs);
+		}
+		return;
+	}
+	lastPublicProjectionSyncAt = now;
 	const firestore = requireDb();
 	const normalizedUser = normalizeUserData(user);
 	const wealthScore = calculateWealthScore(normalizedUser);
@@ -38518,7 +38768,7 @@ async function syncPublicProjections(user, syncEmailDir = true) {
 		vehicles: (normalizedUser.vehicles ?? []).slice(0, 20),
 		treasures: (normalizedUser.treasures ?? []).slice(0, 30),
 		farmPlots: normalizedUser.farmPlots.slice(0, 30),
-		updatedAt: Date.now()
+		updatedAt: now
 	});
 	try {
 		await setDoc(doc(firestore, "public_farms", normalizedUser.uid), sanitizeForFirestore(publicFarm), { merge: false });
@@ -38602,19 +38852,68 @@ function subscribeMyPublicFarm(uid, onData) {
 		logFirestoreListenerError(error, OperationType.GET, `public_farms/${uid}`);
 	});
 }
-async function saveUserState(nextUser, syncEmailDir = false) {
+var PUBLIC_PROJECTION_THROTTLE_MS = 12e3;
+var USER_SAVE_COALESCE_MS = 280;
+var lastPublicProjectionSyncAt = 0;
+var pendingPublicProjectionTimer = null;
+var pendingPublicProjectionUser = null;
+var pendingUserSaveTimer = null;
+var pendingUserSavePayload = null;
+var pendingUserSaveSyncEmail = false;
+var pendingUserSaveResolvers = [];
+async function executeImmediateUserSave(payload, syncEmailDir) {
 	const firestore = requireDb();
-	const payload = normalizeUserData({
-		...nextUser,
-		businessName: nextUser.businessName.trim().slice(0, 40) || "Nông Trại DOPI",
-		updatedAt: Date.now()
-	});
 	try {
 		await setDoc(doc(firestore, "users", payload.uid), sanitizeForFirestore(payload));
 	} catch (error) {
 		handleFirestoreError(error, OperationType.UPDATE, `users/${payload.uid}`);
 	}
 	await syncPublicProjections(payload, syncEmailDir);
+}
+async function flushPendingUserSave() {
+	if (pendingUserSaveTimer !== null) {
+		clearTimeout(pendingUserSaveTimer);
+		pendingUserSaveTimer = null;
+	}
+	if (!pendingUserSavePayload) return;
+	const payload = pendingUserSavePayload;
+	const syncEmail = pendingUserSaveSyncEmail;
+	const resolvers = pendingUserSaveResolvers;
+	pendingUserSavePayload = null;
+	pendingUserSaveSyncEmail = false;
+	pendingUserSaveResolvers = [];
+	await executeImmediateUserSave(payload, syncEmail);
+	for (const r of resolvers) r();
+}
+if (typeof window !== "undefined") {
+	window.addEventListener("visibilitychange", () => {
+		if (document.hidden) flushPendingUserSave();
+	});
+	window.addEventListener("pagehide", () => {
+		flushPendingUserSave();
+	});
+}
+async function saveUserState(nextUser, syncEmailDir = false) {
+	const payload = normalizeUserData({
+		...nextUser,
+		businessName: nextUser.businessName.trim().slice(0, 40) || "Nông Trại DOPI",
+		updatedAt: Date.now()
+	});
+	if (syncEmailDir) {
+		pendingUserSavePayload = payload;
+		pendingUserSaveSyncEmail = true;
+		await flushPendingUserSave();
+		return;
+	}
+	pendingUserSavePayload = payload;
+	pendingUserSaveSyncEmail = pendingUserSaveSyncEmail || syncEmailDir;
+	return new Promise((resolve) => {
+		pendingUserSaveResolvers.push(resolve);
+		if (pendingUserSaveTimer !== null) clearTimeout(pendingUserSaveTimer);
+		pendingUserSaveTimer = setTimeout(() => {
+			flushPendingUserSave();
+		}, USER_SAVE_COALESCE_MS);
+	});
 }
 /**
 * Giao dịch Nạp Code Xu DOPI bằng Firestore runTransaction() chống cộng đúp tiền
@@ -38625,6 +38924,7 @@ async function txRedeemCode(uid, rawCode) {
 	if (!/^[A-Z0-9_-]{4,40}$/.test(normalizedCode)) throw new Error("Định dạng mã nạp không hợp lệ.");
 	const codeRef = doc(firestore, "redeem_codes", normalizedCode);
 	const userRef = doc(firestore, "users", uid);
+	await flushPendingUserSave();
 	try {
 		return await runTransaction(firestore, async (tx) => {
 			const [codeSnap, userSnap] = await Promise.all([tx.get(codeRef), tx.get(userRef)]);
@@ -38670,6 +38970,7 @@ async function txRedeemCode(uid, rawCode) {
 async function txBuyNewPlot(uid) {
 	const firestore = requireDb();
 	const userRef = doc(firestore, "users", uid);
+	await flushPendingUserSave();
 	try {
 		return await runTransaction(firestore, async (tx) => {
 			const snap = await tx.get(userRef);
@@ -38681,7 +38982,8 @@ async function txBuyNewPlot(uid) {
 			});
 			if (user.farmPlots.length >= 30) throw new Error("Bạn đã mở khóa tối đa 30 ô đất.");
 			const cost = calculatePlotCost(user.farmPlots.length);
-			if (user.gold < cost) throw new Error(`Cần ${cost} Vàng để mở ô đất mới.`);
+			const coinCost = calculatePlotCoinCost(user.farmPlots.length);
+			if (user.gold < cost || user.dopiCoins < coinCost) throw new Error(`Cần ${cost} Vàng và ${coinCost} Xu DOPI để mở ô đất mới.`);
 			const nextPlots = [...user.farmPlots, {
 				id: user.farmPlots.length,
 				cropId: null,
@@ -38695,12 +38997,14 @@ async function txBuyNewPlot(uid) {
 			const updatedUser = normalizeUserData({
 				...user,
 				gold: user.gold - cost,
+				dopiCoins: user.dopiCoins - coinCost,
 				farmPlots: nextPlots,
 				updatedAt: Date.now()
 			});
 			tx.set(userRef, sanitizeForFirestore(updatedUser));
 			return {
 				cost,
+				coinCost,
 				totalPlots: nextPlots.length
 			};
 		});
@@ -38715,6 +39019,7 @@ async function txBuyNewPlot(uid) {
 async function txExpandStorage(uid) {
 	const firestore = requireDb();
 	const userRef = doc(firestore, "users", uid);
+	await flushPendingUserSave();
 	try {
 		return await runTransaction(firestore, async (tx) => {
 			const snap = await tx.get(userRef);
@@ -38726,17 +39031,20 @@ async function txExpandStorage(uid) {
 			});
 			if (user.storageCapacity >= 5e3) throw new Error("Kho đã đạt sức chứa tối đa.");
 			const cost = calculateStorageUpgradeCost(user.storageCapacity);
-			if (user.gold < cost) throw new Error(`Cần ${cost} Vàng để mở rộng kho.`);
+			const coinCost = calculateStorageUpgradeCoinCost(user.storageCapacity);
+			if (user.gold < cost || user.dopiCoins < coinCost) throw new Error(`Cần ${cost} Vàng và ${coinCost} Xu DOPI để mở rộng kho.`);
 			const newCapacity = user.storageCapacity + 20;
 			const updatedUser = normalizeUserData({
 				...user,
 				gold: user.gold - cost,
+				dopiCoins: user.dopiCoins - coinCost,
 				storageCapacity: newCapacity,
 				updatedAt: Date.now()
 			});
 			tx.set(userRef, sanitizeForFirestore(updatedUser));
 			return {
 				cost,
+				coinCost,
 				newCapacity
 			};
 		});
@@ -38753,6 +39061,7 @@ async function txUnlockFactory(uid, factoryId) {
 	const userRef = doc(firestore, "users", uid);
 	const factoryDef = FACTORIES.find((f) => f.id === factoryId);
 	if (!factoryDef) throw new Error("Nhà máy không tồn tại.");
+	await flushPendingUserSave();
 	try {
 		return await runTransaction(firestore, async (tx) => {
 			const snap = await tx.get(userRef);
@@ -38764,7 +39073,8 @@ async function txUnlockFactory(uid, factoryId) {
 			});
 			if (user.level < factoryDef.unlockLevel) throw new Error(`Cần đạt Level ${factoryDef.unlockLevel} để mở khóa.`);
 			if (user.factories.find((f) => f.id === factoryId)?.unlocked) throw new Error("Nhà máy này đã được mở khóa.");
-			if (user.gold < factoryDef.unlockCostGold) throw new Error(`Cần ${factoryDef.unlockCostGold} Vàng để xây dựng.`);
+			const coinCost = factoryDef.unlockCostCoins || 0;
+			if (user.gold < factoryDef.unlockCostGold || user.dopiCoins < coinCost) throw new Error(`Cần ${factoryDef.unlockCostGold} Vàng và ${coinCost} Xu DOPI để xây dựng.`);
 			const nextFactories = user.factories.map((f) => f.id === factoryId ? {
 				...f,
 				unlocked: true
@@ -38772,11 +39082,15 @@ async function txUnlockFactory(uid, factoryId) {
 			const updatedUser = normalizeUserData({
 				...user,
 				gold: user.gold - factoryDef.unlockCostGold,
+				dopiCoins: user.dopiCoins - coinCost,
 				factories: nextFactories,
 				updatedAt: Date.now()
 			});
 			tx.set(userRef, sanitizeForFirestore(updatedUser));
-			return { cost: factoryDef.unlockCostGold };
+			return {
+				cost: factoryDef.unlockCostGold,
+				coinCost
+			};
 		});
 	} catch (error) {
 		if (error instanceof Error && !error.message.includes("permission")) throw error;
@@ -38788,7 +39102,7 @@ async function txUnlockFactory(uid, factoryId) {
 * (Sắp xếp client-side để không phụ thuộc composite index trên Firestore)
 */
 function subscribeActiveMarketListings(onData) {
-	return onSnapshot(query(collection(requireDb(), "market_listings"), where("status", "==", "active")), (snap) => {
+	return onSnapshot(query(collection(requireDb(), "market_listings"), where("status", "==", "active"), limit(80)), (snap) => {
 		onData(snap.docs.map((d) => ({
 			...d.data(),
 			id: d.id
@@ -38808,6 +39122,7 @@ async function txCreateMarketListing(sellerUid, itemId, quantity, currency, pric
 	if (safePrice < 1 || safePrice > 1e7) throw new Error("Giá bán không hợp lệ.");
 	const userRef = doc(firestore, "users", sellerUid);
 	const listingRef = doc(firestore, "market_listings", `mkt_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`);
+	await flushPendingUserSave();
 	try {
 		await runTransaction(firestore, async (tx) => {
 			const userSnap = await tx.get(userRef);
@@ -38858,6 +39173,7 @@ async function txCancelMarketListing(sellerUid, listingId) {
 	const firestore = requireDb();
 	const userRef = doc(firestore, "users", sellerUid);
 	const listingRef = doc(firestore, "market_listings", listingId);
+	await flushPendingUserSave();
 	try {
 		await runTransaction(firestore, async (tx) => {
 			const [listingSnap, userSnap] = await Promise.all([tx.get(listingRef), tx.get(userRef)]);
@@ -38899,6 +39215,7 @@ async function txBuyMarketListing(buyerUid, listingId) {
 	const firestore = requireDb();
 	const buyerRef = doc(firestore, "users", buyerUid);
 	const listingRef = doc(firestore, "market_listings", listingId);
+	await flushPendingUserSave();
 	try {
 		return await runTransaction(firestore, async (tx) => {
 			const [listingSnap, buyerSnap] = await Promise.all([tx.get(listingRef), tx.get(buyerRef)]);
@@ -39295,7 +39612,7 @@ async function createTopupRequest(params) {
 	}
 }
 function subscribeUserTopupRequests(uid, onData) {
-	return onSnapshot(query(collection(requireDb(), "topup_requests"), where("uid", "==", uid)), (snap) => {
+	return onSnapshot(query(collection(requireDb(), "topup_requests"), where("uid", "==", uid), limit(50)), (snap) => {
 		onData(snap.docs.map((d) => ({
 			...d.data(),
 			id: d.id
@@ -39303,7 +39620,7 @@ function subscribeUserTopupRequests(uid, onData) {
 	}, (error) => logFirestoreListenerError(error, OperationType.LIST, "topup_requests"));
 }
 function subscribeAllTopupRequests(onData) {
-	return onSnapshot(query(collection(requireDb(), "topup_requests"), orderBy("createdAt", "desc")), (snap) => {
+	return onSnapshot(query(collection(requireDb(), "topup_requests"), orderBy("createdAt", "desc"), limit(100)), (snap) => {
 		onData(snap.docs.map((d) => ({
 			...d.data(),
 			id: d.id
@@ -39502,6 +39819,7 @@ async function txBuyP2PShares(buyerUid, ownerUid, quantity) {
 	const buyerRef = doc(firestore, "users", buyerUid);
 	const ownerRef = doc(firestore, "users", ownerUid);
 	const compRef = doc(firestore, "p2p_companies", ownerUid);
+	await flushPendingUserSave();
 	try {
 		return await runTransaction(firestore, async (tx) => {
 			const [buyerSnap, compSnap, ownerSnap] = await Promise.all([
@@ -39524,7 +39842,7 @@ async function txBuyP2PShares(buyerUid, ownerUid, quantity) {
 			const now = Date.now();
 			const effectiveComp = getEffectiveP2PCompanyState(rawComp, now);
 			const trade = calculateBuyTrade(effectiveComp.sharePrice, safeQty, buyer.vipLevel);
-			if (buyer.gold < trade.totalCost) throw new Error(`Không đủ Vàng (cần ${trade.totalCost.toLocaleString("vi-VN")} Vàng gồm phí sàn ${trade.feePct}%).`);
+			if (buyer.dopiCoins < trade.totalCost) throw new Error(`Không đủ Xu DOPI (cần ${trade.totalCost.toLocaleString("vi-VN")} Xu DOPI gồm phí sàn ${trade.feePct}%).`);
 			const inv = normalizeUserInvestments(buyer.investments);
 			const prevHolding = inv.p2pHoldings[ownerUid];
 			const prevShares = prevHolding?.shares || 0;
@@ -39551,13 +39869,13 @@ async function txBuyP2PShares(buyerUid, ownerUid, quantity) {
 			}));
 			const updatedBuyer = normalizeUserData({
 				...buyer,
-				gold: buyer.gold - trade.totalCost,
+				dopiCoins: buyer.dopiCoins - trade.totalCost,
 				investments: nextInvestments,
 				updatedAt: now
 			});
 			tx.set(buyerRef, sanitizeForFirestore(updatedBuyer));
 			if (ownerSnap.exists()) tx.update(ownerRef, {
-				gold: increment(trade.gross),
+				dopiCoins: increment(trade.gross),
 				updatedAt: now
 			});
 			return {
@@ -39584,6 +39902,7 @@ async function txSellP2PShares(sellerUid, ownerUid, quantity) {
 	const firestore = requireDb();
 	const sellerRef = doc(firestore, "users", sellerUid);
 	const compRef = doc(firestore, "p2p_companies", ownerUid);
+	await flushPendingUserSave();
 	try {
 		return await runTransaction(firestore, async (tx) => {
 			const [sellerSnap, compSnap] = await Promise.all([tx.get(sellerRef), tx.get(compRef)]);
@@ -39622,7 +39941,7 @@ async function txSellP2PShares(sellerUid, ownerUid, quantity) {
 			}
 			const updatedSeller = normalizeUserData({
 				...seller,
-				gold: seller.gold + trade.netProceeds,
+				dopiCoins: seller.dopiCoins + trade.netProceeds,
 				investments: nextInvestments,
 				updatedAt: now
 			});
@@ -39649,6 +39968,7 @@ async function txSellP2PShares(sellerUid, ownerUid, quantity) {
 async function txClaimDividends(uid, stockSnapshots) {
 	const firestore = requireDb();
 	const userRef = doc(firestore, "users", uid);
+	await flushPendingUserSave();
 	try {
 		return await runTransaction(firestore, async (tx) => {
 			const userSnap = await tx.get(userRef);
@@ -39752,12 +40072,18 @@ var SoundEngine = class {
 		this.bgmTimer = null;
 		this.stepIdx = 0;
 		this.unlocked = false;
-		if (typeof window !== "undefined") try {
-			const savedBgm = window.localStorage.getItem(BGM_STORAGE_KEY);
-			const savedSfx = window.localStorage.getItem(SFX_STORAGE_KEY);
-			if (savedBgm !== null) this.bgmEnabled = savedBgm === "true";
-			if (savedSfx !== null) this.sfxEnabled = savedSfx === "true";
-		} catch {}
+		if (typeof window !== "undefined") {
+			try {
+				const savedBgm = window.localStorage.getItem(BGM_STORAGE_KEY);
+				const savedSfx = window.localStorage.getItem(SFX_STORAGE_KEY);
+				if (savedBgm !== null) this.bgmEnabled = savedBgm === "true";
+				if (savedSfx !== null) this.sfxEnabled = savedSfx === "true";
+			} catch {}
+			if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => {
+				if (document.hidden) this.stopBgmLoop();
+				else if (this.unlocked && this.bgmEnabled) this.startBgmLoop();
+			});
+		}
 	}
 	ensureContext() {
 		if (typeof window === "undefined") return null;
@@ -39800,7 +40126,7 @@ var SoundEngine = class {
 	startBgmLoop() {
 		if (this.bgmTimer !== null || !this.bgmEnabled) return;
 		const playStep = () => {
-			if (!this.bgmEnabled) {
+			if (!this.bgmEnabled || typeof document !== "undefined" && document.hidden) {
 				this.stopBgmLoop();
 				return;
 			}
@@ -39832,6 +40158,12 @@ var SoundEngine = class {
 		gain.gain.exponentialRampToValueAtTime(1e-4, startTime + duration);
 		osc.connect(gain);
 		gain.connect(ctx.destination);
+		osc.onended = () => {
+			try {
+				osc.disconnect();
+				gain.disconnect();
+			} catch {}
+		};
 		osc.start(startTime);
 		osc.stop(startTime + duration + .02);
 	}
@@ -40059,6 +40391,19 @@ var Award = createLucideIcon("award", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Bell = createLucideIcon("bell", [["path", {
+	d: "M10.268 21a2 2 0 0 0 3.464 0",
+	key: "vwvbt9"
+}], ["path", {
+	d: "M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326",
+	key: "11g9vi"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var BookOpen = createLucideIcon("book-open", [["path", {
 	d: "M12 7v14",
 	key: "1akyts"
@@ -40211,34 +40556,6 @@ var ChevronRight = createLucideIcon("chevron-right", [["path", {
 	d: "m9 18 6-6-6-6",
 	key: "mthhwq"
 }]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var CircleAlert = createLucideIcon("circle-alert", [
-	["circle", {
-		cx: "12",
-		cy: "12",
-		r: "10",
-		key: "1mglay"
-	}],
-	["line", {
-		x1: "12",
-		x2: "12",
-		y1: "8",
-		y2: "12",
-		key: "1pkeuh"
-	}],
-	["line", {
-		x1: "12",
-		x2: "12.01",
-		y1: "16",
-		y2: "16",
-		key: "4dfq90"
-	}]
-]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -40646,28 +40963,6 @@ var House = createLucideIcon("house", [["path", {
 	d: "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
 	key: "r6nss1"
 }]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Info = createLucideIcon("info", [
-	["circle", {
-		cx: "12",
-		cy: "12",
-		r: "10",
-		key: "1mglay"
-	}],
-	["path", {
-		d: "M12 16v-4",
-		key: "1dtifu"
-	}],
-	["path", {
-		d: "M12 8h.01",
-		key: "e9boi3"
-	}]
-]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -42769,13 +43064,13 @@ function formatRemainingDuration(ms) {
 	if (m > 0) return `${m}p ${s}s`;
 	return `${s}s`;
 }
-var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFund, onWithdrawFund, onUpgradeDepartment, onLaunchCampaign, onFulfillWholesaleContract, onPayMonthlySalary, onBonusEmployeeMorale, onToggleAutoPaySalary }) => {
-	const [activeSubTab, setActiveSubTab] = (0, import_react.useState)("treasury");
+var BusinessView = (0, import_react.memo)(({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFund, onWithdrawFund, onConvertCoinsToFund, onUpgradeDepartment, onHireOrUpgradeSpecialist, onHeadhuntSpecialist, onLaunchCampaign, onFulfillWholesaleContract, onPayMonthlySalary, onBonusEmployeeMorale, onToggleAutoPaySalary }) => {
+	const [activeSubTab, setActiveSubTab] = (0, import_react.useState)("recruitment");
 	const [customFundInput, setCustomFundInput] = (0, import_react.useState)("5000");
 	const ent = user.enterprise ?? createInitialEnterpriseState(nowMs);
 	const bonuses = getBusinessBonuses(user, nowMs);
 	const wealthScore = calculateWealthScore(user);
-	const payrollInfo = calculateMonthlyPayroll(user.employees, ent.operationsLevel);
+	const payrollInfo = calculateMonthlyPayroll(user.employees, ent.operationsLevel, ent.specialists);
 	const stockValuation = calculateInventoryValuation(user.inventory, nowMs);
 	const totalStockUnits = stockValuation.cropUnits + stockValuation.productUnits + stockValuation.boosterUnits;
 	const currentPeriodKey = new Date(nowMs).toISOString().slice(0, 7);
@@ -42892,29 +43187,20 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2 border-t border-slate-100 text-xs",
+						className: "grid grid-cols-2 sm:grid-cols-6 gap-2.5 pt-2 border-t border-slate-100 text-xs",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "rounded-xl bg-[#F7FAF3] border border-[#E2ECDA] p-3",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "text-slate-500",
-									children: "Thu hoạch tự động"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "font-bold text-slate-900 mt-0.5",
-									children: bonuses.autoHarvestEnabled ? "Đang bật (Online)" : "Chưa thuê NV"
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-xl bg-[#F7FAF3] border border-[#E2ECDA] p-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-slate-500",
-									children: "Tỉ lệ thu hoạch đôi"
+									children: "Chuyên gia đặc biệt"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "font-mono-num font-bold text-emerald-700 mt-0.5",
 									children: [
-										"+",
-										bonuses.extraYieldChancePct,
-										"%"
+										bonuses.specialistsCount,
+										"/6 (",
+										bonuses.totalSpecialistLevels,
+										" cấp)"
 									]
 								})]
 							}),
@@ -42936,6 +43222,34 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 								className: "rounded-xl bg-[#F7FAF3] border border-[#E2ECDA] p-3",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "text-slate-500",
+									children: "Giảm chi phí vận hành"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono-num font-bold text-emerald-700 mt-0.5",
+									children: [
+										"-",
+										bonuses.operatingCostReductionPct,
+										"% chi phí"
+									]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl bg-[#F7FAF3] border border-[#E2ECDA] p-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-slate-500",
+									children: "Tỉ lệ thu hoạch đôi"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono-num font-bold text-emerald-700 mt-0.5",
+									children: [
+										"+",
+										bonuses.extraYieldChancePct,
+										"%"
+									]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl bg-[#F7FAF3] border border-[#E2ECDA] p-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-slate-500",
 									children: "Thưởng doanh thu"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "font-mono-num font-bold text-amber-700 mt-0.5",
@@ -42947,7 +43261,7 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "rounded-xl bg-[#F7FAF3] border border-[#E2ECDA] p-3 col-span-2 sm:col-span-1",
+								className: "rounded-xl bg-[#F7FAF3] border border-[#E2ECDA] p-3",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 									className: "text-slate-500",
 									children: "Tinh thần nhân sự"
@@ -42964,17 +43278,36 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-2 lg:grid-cols-4 gap-2 pt-2",
+						className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-2",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
+								onClick: () => setActiveSubTab("recruitment"),
+								className: `flex items-center gap-2.5 px-3.5 py-3 rounded-xl border text-left transition-all cursor-pointer ${activeSubTab === "recruitment" ? "bg-emerald-600 text-white border-emerald-600 shadow-xs" : "bg-[#FAFDF8] text-slate-700 border-[#DCE7D3] hover:bg-emerald-50/70"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "text-xs font-bold truncate",
+										children: "1. Tuyển Dụng Chuyên Gia"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: `text-[10px] font-mono-num truncate ${activeSubTab === "recruitment" ? "text-emerald-100" : "text-emerald-700 font-semibold"}`,
+										children: [
+											"Kỹ năng đặc biệt · ",
+											bonuses.specialistsCount,
+											"/6"
+										]
+									})]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
 								onClick: () => setActiveSubTab("treasury"),
-								className: `flex items-center gap-2.5 px-4 py-3 rounded-xl border text-left transition-all cursor-pointer ${activeSubTab === "treasury" ? "bg-emerald-600 text-white border-emerald-600 shadow-xs" : "bg-[#FAFDF8] text-slate-700 border-[#DCE7D3] hover:bg-emerald-50/70"}`,
+								className: `flex items-center gap-2.5 px-3.5 py-3 rounded-xl border text-left transition-all cursor-pointer ${activeSubTab === "treasury" ? "bg-emerald-600 text-white border-emerald-600 shadow-xs" : "bg-[#FAFDF8] text-slate-700 border-[#DCE7D3] hover:bg-emerald-50/70"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Landmark, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "text-xs font-bold truncate",
-										children: "1. Quản Lý Quỹ & Phòng Ban"
+										children: "2. Quản Lý Quỹ & Phòng Ban"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: `text-[10px] font-mono-num truncate ${activeSubTab === "treasury" ? "text-emerald-100" : "text-slate-500"}`,
 										children: [
@@ -42988,12 +43321,12 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => setActiveSubTab("goods"),
-								className: `flex items-center gap-2.5 px-4 py-3 rounded-xl border text-left transition-all cursor-pointer ${activeSubTab === "goods" ? "bg-emerald-600 text-white border-emerald-600 shadow-xs" : "bg-[#FAFDF8] text-slate-700 border-[#DCE7D3] hover:bg-emerald-50/70"}`,
+								className: `flex items-center gap-2.5 px-3.5 py-3 rounded-xl border text-left transition-all cursor-pointer ${activeSubTab === "goods" ? "bg-emerald-600 text-white border-emerald-600 shadow-xs" : "bg-[#FAFDF8] text-slate-700 border-[#DCE7D3] hover:bg-emerald-50/70"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PackageCheck, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "text-xs font-bold truncate",
-										children: "2. Quản Lý Hàng Hóa & B2B"
+										children: "3. Quản Lý Hàng Hóa & B2B"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: `text-[10px] font-mono-num truncate ${activeSubTab === "goods" ? "text-emerald-100" : "text-slate-500"}`,
 										children: [
@@ -43007,12 +43340,12 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => setActiveSubTab("operations"),
-								className: `flex items-center gap-2.5 px-4 py-3 rounded-xl border text-left transition-all cursor-pointer ${activeSubTab === "operations" ? "bg-emerald-600 text-white border-emerald-600 shadow-xs" : "bg-[#FAFDF8] text-slate-700 border-[#DCE7D3] hover:bg-emerald-50/70"}`,
+								className: `flex items-center gap-2.5 px-3.5 py-3 rounded-xl border text-left transition-all cursor-pointer ${activeSubTab === "operations" ? "bg-emerald-600 text-white border-emerald-600 shadow-xs" : "bg-[#FAFDF8] text-slate-700 border-[#DCE7D3] hover:bg-emerald-50/70"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Briefcase, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "text-xs font-bold truncate",
-										children: "3. Hoạt Động KD & Đội Xe"
+										children: "4. Hoạt Động KD & Đội Xe"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: `text-[10px] truncate ${activeSubTab === "operations" ? "text-emerald-100" : "text-slate-500"}`,
 										children: activeCampaignDef ? `Đang chạy: ${activeCampaignDef.name}` : "Sẵn sàng mở chiến dịch"
@@ -43022,12 +43355,12 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => setActiveSubTab("payroll"),
-								className: `flex items-center gap-2.5 px-4 py-3 rounded-xl border text-left transition-all cursor-pointer ${activeSubTab === "payroll" ? "bg-emerald-600 text-white border-emerald-600 shadow-xs" : "bg-[#FAFDF8] text-slate-700 border-[#DCE7D3] hover:bg-emerald-50/70"}`,
+								className: `flex items-center gap-2.5 px-3.5 py-3 rounded-xl border text-left transition-all cursor-pointer col-span-2 sm:col-span-1 ${activeSubTab === "payroll" ? "bg-emerald-600 text-white border-emerald-600 shadow-xs" : "bg-[#FAFDF8] text-slate-700 border-[#DCE7D3] hover:bg-emerald-50/70"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Receipt, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "text-xs font-bold truncate",
-										children: "4. Tiền Lương Hàng Tháng"
+										children: "5. Tiền Lương Hàng Tháng"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: `text-[10px] font-mono-num truncate ${activeSubTab === "payroll" ? "text-emerald-100" : "text-slate-500"}`,
 										children: [
@@ -43042,6 +43375,293 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 						]
 					})
 				]
+			}),
+			activeSubTab === "recruitment" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-6",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "bg-white rounded-2xl border border-[#DCE7D3] p-5 space-y-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-start justify-between gap-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-1 max-w-2xl",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-wrap items-center gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Award, { className: "w-3.5 h-3.5" }), "Trung Tâm Tuyển Dụng Nhân Sự Cấp Cao"]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-xs font-mono-num text-slate-500",
+										children: ["Sử dụng 100% ", /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", { children: [
+											"Quỹ Doanh Nghiệp (",
+											formatNumber(ent.corporateFund),
+											" V)"
+										] })]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+									className: "text-lg sm:text-xl font-bold text-slate-900",
+									children: "Tuyển Dụng & Đào Tạo Chuyên Gia Kỹ Năng Đặc Biệt"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-xs text-slate-600 leading-relaxed",
+									children: [
+										"Chiêu mộ các Chuyên gia đầu ngành bằng ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Quỹ Doanh Nghiệp" }),
+										" để mở khóa các kỹ năng đặc biệt: ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Tăng tốc dây chuyền sản xuất" }),
+										", ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Giảm chi phí vận hành & quỹ lương" }),
+										", ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Rút ngắn thời gian cây chín & giảm vốn hạt giống" }),
+										", và ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Tăng doanh thu hợp đồng B2B" }),
+										"."
+									]
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl bg-[#F4FAF0] border border-emerald-200 p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3.5 shrink-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-0.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "text-xs font-bold text-emerald-950 flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-3.5 h-3.5 text-emerald-700" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Săn Đầu Người (Headhunt Ứng Viên)" })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-[11px] text-slate-600",
+									children: ent.headhuntDiscountPct > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-emerald-800 font-bold",
+										children: [
+											"🎯 Đang có ưu đãi giảm -",
+											ent.headhuntDiscountPct,
+											"% phí Quỹ cho lượt Tuyển/Đào tạo kế tiếp!"
+										]
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+										"Tìm ứng viên xuất sắc để nhận ưu đãi ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "-12% đến -30%" }),
+										" phí tuyển dụng & +4% Tinh thần"
+									] })
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: ent.corporateFund < 400 || user.dopiCoins < 15 || ent.headhuntDiscountPct >= 28,
+								onClick: onHeadhuntSpecialist,
+								className: "px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold font-mono-num hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 cursor-pointer whitespace-nowrap",
+								children: [
+									"🔍 Săn Ứng Viên · ",
+									formatNumber(400),
+									"V Quỹ + ",
+									15,
+									" Xu"
+								]
+							})]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-slate-100 text-xs",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl bg-[#FAFDF8] border border-[#DCE7D3] p-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-[11px] text-slate-500",
+									children: "⚙️ Tăng Tốc Sản Xuất"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono-num font-bold text-sky-700 mt-0.5",
+									children: [
+										"-",
+										(ent.specialists?.lean_engineer || 0) * 5,
+										"% TG xưởng / +",
+										(ent.specialists?.lean_engineer || 0) * 3,
+										"% Sản lượng"
+									]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl bg-[#FAFDF8] border border-[#DCE7D3] p-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-[11px] text-slate-500",
+									children: "📉 Giảm Chi Phí Vận Hành"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono-num font-bold text-emerald-700 mt-0.5",
+									children: [
+										"-",
+										(ent.specialists?.cost_auditor || 0) * 5,
+										"% Lương & Chiến dịch"
+									]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl bg-[#FAFDF8] border border-[#DCE7D3] p-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-[11px] text-slate-500",
+									children: "🧬 Gen Cây & Vốn Giống"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono-num font-bold text-emerald-700 mt-0.5",
+									children: [
+										"-",
+										bonuses.cropSpeedReductionPct,
+										"% TG chín / -",
+										bonuses.seedDiscountPct,
+										"% Giá giống"
+									]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl bg-[#FAFDF8] border border-[#DCE7D3] p-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-[11px] text-slate-500",
+									children: "🤝 Đàm Phán B2B"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono-num font-bold text-amber-700 mt-0.5",
+									children: [
+										"+",
+										(ent.specialists?.b2b_director || 0) * 6,
+										"% Đơn & Lô sỉ"
+									]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl bg-[#FAFDF8] border border-[#DCE7D3] p-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-[11px] text-slate-500",
+									children: "📦 Chuỗi Kho Thông Minh"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono-num font-bold text-amber-700 mt-0.5",
+									children: [
+										"+",
+										bonuses.quickSellBonusPct,
+										"% Giá bán kho"
+									]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-xl bg-[#FAFDF8] border border-[#DCE7D3] p-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-[11px] text-slate-500",
+									children: "🏛️ Quản Trị Vốn CFO"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "font-mono-num font-bold text-purple-700 mt-0.5",
+									children: [
+										"-",
+										bonuses.deptUpgradeDiscountPct,
+										"% Phí nâng phòng ban"
+									]
+								})]
+							})
+						]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4",
+					children: ENTERPRISE_SPECIALISTS.map((spec) => {
+						const currentLv = Math.max(0, Math.floor(ent.specialists?.[spec.id] || 0));
+						const isMax = currentLv >= spec.maxLevel;
+						const costInfo = calculateSpecialistHireOrUpgradeCost(spec.id, currentLv, ent.headhuntDiscountPct);
+						const canAfford = !isMax && ent.corporateFund >= costInfo.finalCost && user.dopiCoins >= costInfo.coinCost;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: `rounded-2xl border p-5 flex flex-col justify-between gap-4 transition-all ${currentLv > 0 ? "bg-[#F4FAF0] border-emerald-300" : "bg-white border-[#DCE7D3]"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-3",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-start justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-3",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "w-12 h-12 rounded-2xl bg-white border border-[#DCE7D3] flex items-center justify-center text-2xl shrink-0 shadow-2xs",
+												children: spec.emoji
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "flex items-center gap-2",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+													className: "text-base font-bold text-slate-900",
+													children: spec.name
+												})
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-xs font-semibold text-emerald-800 mt-0.5",
+												children: spec.role
+											})] })]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: `px-2.5 py-1 rounded-lg text-xs font-mono-num font-bold shrink-0 ${currentLv > 0 ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600"}`,
+											children: currentLv > 0 ? `Lv.${currentLv}/${spec.maxLevel}` : "Chưa tuyển"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "rounded-xl bg-white border border-emerald-200 px-3 py-2 space-y-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "inline-flex items-center gap-1 text-xs font-bold text-emerald-800",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Zap, { className: "w-3.5 h-3.5 text-amber-500" }),
+													"Kỹ năng: ",
+													spec.skillName
+												]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-800",
+												children: spec.skillBadge
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs text-slate-600 leading-relaxed",
+											children: spec.description
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "grid grid-cols-2 gap-2 text-[11px] font-mono-num",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 text-emerald-800 font-semibold",
+											children: ["Hiệu lực: ", currentLv > 0 ? `${currentLv * spec.effectPerLevelPct}% (Cấp ${currentLv})` : "0% (Chưa kích hoạt)"]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 text-slate-600 font-semibold",
+											children: [
+												"Lương: ",
+												formatNumber(spec.monthlySalaryGold),
+												"V/cấp"
+											]
+										})]
+									})
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2 pt-3 border-t border-emerald-200/60",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between text-xs font-mono-num",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-slate-500",
+										children: ["Tài Phú: ", /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", {
+											className: "text-amber-700",
+											children: [
+												"+",
+												formatNumber(spec.wealthPerLevel),
+												"/cấp"
+											]
+										})]
+									}), !isMax && costInfo.discountSaved > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-emerald-700 font-bold",
+										children: [
+											"Tiết kiệm -",
+											formatNumber(costInfo.discountSaved),
+											"V"
+										]
+									})]
+								}), isMax ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "w-full py-2.5 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-bold flex items-center justify-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4" }), "Đã Đào Tạo Chuyên Gia Cấp Tối Đa (Lv.5)"]
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									disabled: !canAfford,
+									onClick: () => onHireOrUpgradeSpecialist(spec.id),
+									className: "w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold font-mono-num hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 cursor-pointer flex items-center justify-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserPlus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+										currentLv === 0 ? "Tuyển Dụng Chuyên Gia" : `Đào Tạo Kỹ Năng Lv.${currentLv + 1}`,
+										" ",
+										"· ",
+										formatNumber(costInfo.finalCost),
+										"V Quỹ + ",
+										formatNumber(costInfo.coinCost),
+										" Xu"
+									] })]
+								})]
+							})]
+						}, spec.id);
+					})
+				})]
 			}),
 			activeSubTab === "treasury" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "space-y-6",
@@ -43182,6 +43802,47 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 												children: "Rút về Ví cá nhân"
 											})
 										]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "pt-2.5 border-t border-slate-200/70 space-y-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-wrap items-center justify-between gap-2 text-xs",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-bold text-violet-900",
+												children: [
+													"💎 Đổi Xu DOPI Bổ Sung Quỹ Doanh Nghiệp (1 Xu = ",
+													formatNumber(100),
+													"V Quỹ)"
+												]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-mono-num text-violet-700 font-semibold",
+												children: [
+													"Xu DOPI hiện có: ",
+													formatNumber(user.dopiCoins),
+													" Xu"
+												]
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "flex flex-wrap items-center gap-2",
+											children: [
+												20,
+												50,
+												100
+											].map((coinsAmt) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												disabled: user.dopiCoins < coinsAmt,
+												onClick: () => onConvertCoinsToFund(coinsAmt),
+												className: "inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-semibold font-mono-num hover:bg-violet-700 disabled:opacity-40 cursor-pointer",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3.5 h-3.5" }),
+													"Đổi ",
+													coinsAmt,
+													" Xu → +",
+													formatNumber(coinsAmt * 100),
+													"V Quỹ"
+												]
+											}, `conv-coin-${coinsAmt}`))
+										})]
 									})
 								]
 							})
@@ -43250,8 +43911,9 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 						className: "grid grid-cols-1 md:grid-cols-3 gap-4",
 						children: departments.map((dept) => {
 							const isMax = dept.level >= 10;
-							const upgradeCost = calculateDepartmentUpgradeCost(dept.level);
-							const canAfford = !isMax && ent.corporateFund >= upgradeCost;
+							const upgradeCost = calculateDepartmentUpgradeCost(dept.level, bonuses.deptUpgradeDiscountPct);
+							const upgradeCoinCost = calculateDepartmentUpgradeCoinCost(dept.level, bonuses.deptUpgradeDiscountPct);
+							const canAfford = !isMax && ent.corporateFund >= upgradeCost && user.dopiCoins >= upgradeCoinCost;
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "bg-white rounded-2xl border border-[#DCE7D3] p-5 flex flex-col justify-between gap-4",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -43295,9 +43957,12 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 									children: [
 										"Nâng lên Lv.",
 										dept.level + 1,
-										" · Trích Quỹ ",
+										" · ",
 										formatNumber(upgradeCost),
-										"V"
+										"V Quỹ + ",
+										formatNumber(upgradeCoinCost),
+										" Xu",
+										bonuses.deptUpgradeDiscountPct > 0 ? ` (-${bonuses.deptUpgradeDiscountPct}% CFO)` : ""
 									]
 								})]
 							}, dept.key);
@@ -43589,7 +44254,8 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 							className: "grid grid-cols-1 md:grid-cols-3 gap-4",
 							children: ENTERPRISE_CAMPAIGNS.map((camp) => {
 								const isRunningThis = activeCampaignDef?.id === camp.id;
-								const canAfford = ent.corporateFund >= camp.costGold;
+								const effectiveCost = Math.max(500, Math.round(camp.costGold * (1 - bonuses.campaignCostReductionPct / 100)));
+								const canAfford = ent.corporateFund >= effectiveCost && user.dopiCoins >= camp.costCoins;
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: `rounded-2xl border p-4 flex flex-col justify-between gap-3 ${isRunningThis ? "bg-[#F4FAF0] border-emerald-400" : "bg-[#FAFDF8] border-[#DCE7D3]"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -43635,7 +44301,7 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 										disabled: isRunningThis || !canAfford,
 										onClick: () => onLaunchCampaign(camp.id),
 										className: "w-full py-2.5 rounded-xl bg-amber-500 text-white text-xs font-semibold font-mono-num hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 cursor-pointer",
-										children: isRunningThis ? "Đang triển khai chiến dịch này" : `Kích hoạt · Trích Quỹ ${formatNumber(camp.costGold)}V`
+										children: isRunningThis ? "Đang triển khai chiến dịch này" : `Kích hoạt · ${formatNumber(effectiveCost)}V Quỹ + ${formatNumber(camp.costCoins)} Xu${bonuses.campaignCostReductionPct > 0 ? ` (-${bonuses.campaignCostReductionPct}%)` : ""}`
 									})]
 								}, camp.id);
 							})
@@ -43653,7 +44319,7 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-xs text-slate-500",
-								children: "Chi phí nâng cấp tăng 1.8× mỗi cấp · Từ Lv.4 kết hợp thêm Xu DOPI"
+								children: "Thuê & nâng cấp nhân viên kết hợp Vàng nhẹ + Xu DOPI ở mọi cấp bậc"
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "grid grid-cols-1 md:grid-cols-2 gap-4",
@@ -43926,7 +44592,7 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 												colSpan: 3,
 												className: "py-2 px-3 text-emerald-700",
 												children: [
-													"Giảm trừ từ Phòng Vận Hành & HR (-",
+													"Giảm trừ Chi phí Vận hành & Kiểm toán ERP (-",
 													payrollInfo.discountPct,
 													"%):"
 												]
@@ -44033,7 +44699,8 @@ var BusinessView = ({ user, nowMs, onUpgradeEmployee, onBuyVehicle, onDepositFun
 			})
 		]
 	});
-};
+});
+BusinessView.displayName = "BusinessView";
 // src/components/EventsView.tsx
 var EventsView = ({ user, nowMs, onClaimCheckIn, onClaimFirstTopup, onClaimMonthlyMilestone, onRedeemEventShop, onDeliverRushOrder, onRefreshRushOrder, onOpenTopupModal }) => {
 	const todayKey = getTodayDateKey(nowMs);
@@ -44641,7 +45308,7 @@ var FactoryOrdersView = ({ user, nowMs, onUnlockFactory, onStartRecipe, onCollec
 									})] })]
 								}), !state.unlocked ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
-									disabled: busyId === factoryDef.id || user.level < factoryDef.unlockLevel || user.gold < factoryDef.unlockCostGold,
+									disabled: busyId === factoryDef.id || user.level < factoryDef.unlockLevel || user.gold < factoryDef.unlockCostGold || user.dopiCoins < (factoryDef.unlockCostCoins || 0),
 									onClick: async () => {
 										setBusyId(factoryDef.id);
 										try {
@@ -44658,7 +45325,11 @@ var FactoryOrdersView = ({ user, nowMs, onUnlockFactory, onStartRecipe, onCollec
 										" ",
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 											className: "font-mono-num",
-											children: [formatNumber(factoryDef.unlockCostGold), " V"]
+											children: [
+												formatNumber(factoryDef.unlockCostGold),
+												"V",
+												factoryDef.unlockCostCoins ? ` + ${formatNumber(factoryDef.unlockCostCoins)} Xu` : ""
+											]
 										})
 									] })]
 								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -44982,6 +45653,7 @@ var FarmView = ({ user, nowMs, onPlantPlot, onHarvestPlot, onHarvestAll, onUseBo
 	const bonuses = getBusinessBonuses(user);
 	const autoSprinklerActive = (user.autoWaterUntil || 0) > nowMs;
 	const nextPlotCost = calculatePlotCost(user.farmPlots.length);
+	const nextPlotCoinCost = calculatePlotCoinCost(user.farmPlots.length);
 	const canBuyMorePlots = user.farmPlots.length < 30;
 	const readyPlotsCount = user.farmPlots.filter((p) => p.cropId && p.readyAt !== null && p.readyAt <= nowMs).length;
 	const inspectedPlot = inspectPlotId !== null ? user.farmPlots.find((p) => p.id === inspectPlotId) ?? null : null;
@@ -45093,7 +45765,7 @@ var FarmView = ({ user, nowMs, onPlantPlot, onHarvestPlot, onHarvestAll, onUseBo
 						children: [vipPerks.harvestAllUnlocked ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Thu hoạch tất cả", vipPerks.harvestAllUnlocked ? readyPlotsCount > 0 ? ` (${readyPlotsCount})` : "" : " (VIP 4)"] })]
 					}), canBuyMorePlots && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
-						disabled: buyingPlot || user.gold < nextPlotCost,
+						disabled: buyingPlot || user.gold < nextPlotCost || user.dopiCoins < nextPlotCoinCost,
 						onClick: async () => {
 							setBuyingPlot(true);
 							try {
@@ -45110,7 +45782,12 @@ var FarmView = ({ user, nowMs, onPlantPlot, onHarvestPlot, onHarvestAll, onUseBo
 							" ",
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 								className: "font-mono-num",
-								children: [formatNumber(nextPlotCost), " V"]
+								children: [
+									formatNumber(nextPlotCost),
+									"V + ",
+									formatNumber(nextPlotCoinCost),
+									" Xu"
+								]
 							})
 						] })]
 					})]
@@ -46847,7 +47524,7 @@ var CREDIT_STYLE = {
 	B: "text-amber-700 bg-amber-50 border-amber-200",
 	C: "text-rose-700 bg-rose-50 border-rose-200"
 };
-var InvestmentView = ({ user, nowMs, p2pCompanies, myP2PCompany, onBuyNpcStock, onSellNpcStock, onToggleMyIpo, onBuyP2PShares, onSellP2PShares, onClaimDividends, onVisitCompanyFarm, onWaterFriendPlot }) => {
+var InvestmentView = (0, import_react.memo)(({ user, nowMs, p2pCompanies, myP2PCompany, onBuyNpcStock, onSellNpcStock, onToggleMyIpo, onBuyP2PShares, onSellP2PShares, onClaimDividends, onVisitCompanyFarm, onWaterFriendPlot }) => {
 	const [subTab, setSubTab] = (0, import_react.useState)("stocks");
 	const [selectedCode, setSelectedCode] = (0, import_react.useState)("DAGR");
 	const [tradeMode, setTradeMode] = (0, import_react.useState)("buy");
@@ -47554,8 +48231,8 @@ var InvestmentView = ({ user, nowMs, p2pCompanies, myP2PCompany, onBuyNpcStock, 
 											className: "text-[11px] text-slate-500",
 											children: "Định giá tự động"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "font-mono-num font-bold text-base text-slate-900 mt-0.5",
-											children: [formatNumber(myIpoPreview.sharePrice), "V"]
+											className: "font-mono-num font-bold text-base text-violet-700 mt-0.5",
+											children: [formatNumber(myIpoPreview.sharePrice), " Xu"]
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -47701,7 +48378,7 @@ var InvestmentView = ({ user, nowMs, p2pCompanies, myP2PCompany, onBuyNpcStock, 
 							const trade = calculateBuyTrade(comp.sharePrice, qty, user.vipLevel);
 							const ownedByMe = investments.p2pHoldings[comp.ownerUid]?.shares || 0;
 							const soldShares = 400 - comp.availableShares;
-							const canBuy = !isMine && comp.availableShares >= qty && user.gold >= trade.totalCost;
+							const canBuy = !isMine && comp.availableShares >= qty && user.dopiCoins >= trade.totalCost;
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
 								className: "bg-white rounded-3xl border border-[#DCE7D3] p-5 flex flex-col justify-between gap-4",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -47820,8 +48497,8 @@ var InvestmentView = ({ user, nowMs, p2pCompanies, myP2PCompany, onBuyNpcStock, 
 												className: "text-slate-500",
 												children: "Giá cổ phần: "
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", {
-												className: "font-mono-num text-base text-slate-900",
-												children: [formatNumber(comp.sharePrice), " Vàng"]
+												className: "font-mono-num text-base text-violet-700",
+												children: [formatNumber(comp.sharePrice), " Xu DOPI"]
 											})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 												className: "font-mono-num text-slate-600",
 												children: [
@@ -47878,8 +48555,8 @@ var InvestmentView = ({ user, nowMs, p2pCompanies, myP2PCompany, onBuyNpcStock, 
 													}
 												},
 												className: "px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap",
-												title: `Gồm ${formatNumber(trade.gross)}V vốn + ${formatNumber(trade.feeAmount)}V phí sàn (${trade.feePct}%)`,
-												children: busyP2PUid === comp.ownerUid ? "Đang giao dịch..." : comp.availableShares === 0 ? "Hết cổ phần" : `Mua (${formatNumber(trade.totalCost)}V)`
+												title: `Gồm ${formatNumber(trade.gross)} Xu vốn + ${formatNumber(trade.feeAmount)} Xu phí sàn (${trade.feePct}%)`,
+												children: busyP2PUid === comp.ownerUid ? "Đang giao dịch..." : comp.availableShares === 0 ? "Hết cổ phần" : `Mua (${formatNumber(trade.totalCost)} Xu)`
 											}),
 											ownedByMe > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 												type: "button",
@@ -47923,22 +48600,22 @@ var InvestmentView = ({ user, nowMs, p2pCompanies, myP2PCompany, onBuyNpcStock, 
 										children: "Tổng giá trị danh mục"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "font-mono-num font-bold text-xl text-slate-900",
+										className: "font-mono-num font-bold text-xl text-violet-700",
 										children: [
-											formatNumber(portfolioSummary.goldValue),
+											formatNumber(portfolioSummary.coinValue),
 											" ",
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "text-xs text-amber-700",
-												children: "Vàng"
+												className: "text-xs text-violet-600",
+												children: "Xu DOPI"
 											})
 										]
 									}),
-									portfolioSummary.coinValue > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "font-mono-num font-bold text-sm text-violet-700",
+									portfolioSummary.goldValue > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "font-mono-num font-bold text-sm text-amber-700",
 										children: [
 											"+ ",
-											formatNumber(portfolioSummary.coinValue),
-											" Xu DOPI"
+											formatNumber(portfolioSummary.goldValue),
+											" Vàng"
 										]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -47955,29 +48632,16 @@ var InvestmentView = ({ user, nowMs, p2pCompanies, myP2PCompany, onBuyNpcStock, 
 										children: "Lãi / Lỗ tạm tính (PnL)"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: `font-mono-num font-bold text-xl ${portfolioSummary.goldPnl >= 0 ? "text-emerald-700" : "text-rose-600"}`,
+										className: `font-mono-num font-bold text-xl ${portfolioSummary.coinPnl >= 0 ? "text-emerald-700" : "text-rose-600"}`,
 										children: [
-											portfolioSummary.goldPnl >= 0 ? "+" : "",
-											formatNumber(portfolioSummary.goldPnl),
-											"V"
+											portfolioSummary.coinPnl >= 0 ? "+" : "",
+											formatNumber(portfolioSummary.coinPnl),
+											" Xu"
 										]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: `font-mono-num text-xs font-semibold ${portfolioSummary.goldPnl >= 0 ? "text-emerald-700" : "text-rose-600"}`,
-										children: [
-											portfolioSummary.goldPnlPct >= 0 ? "+" : "",
-											portfolioSummary.goldPnlPct.toFixed(2),
-											"%",
-											portfolioSummary.coinCost > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "ml-2 text-violet-700",
-												children: [
-													"· LUXD: ",
-													portfolioSummary.coinPnl >= 0 ? "+" : "",
-													formatNumber(portfolioSummary.coinPnl),
-													" Xu"
-												]
-											})
-										]
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: `font-mono-num text-xs font-semibold ${portfolioSummary.coinPnl >= 0 ? "text-emerald-700" : "text-rose-600"}`,
+										children: portfolioSummary.coinCost > 0 ? `${portfolioSummary.coinPnl >= 0 ? "+" : ""}${(portfolioSummary.coinPnl / portfolioSummary.coinCost * 100).toFixed(2)}%` : "0.00%"
 									})
 								]
 							}),
@@ -47993,12 +48657,16 @@ var InvestmentView = ({ user, nowMs, p2pCompanies, myP2PCompany, onBuyNpcStock, 
 										children: [
 											investments.realizedProfit >= 0 ? "+" : "",
 											formatNumber(investments.realizedProfit),
-											"V"
+											" Xu"
 										]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "text-[11px] text-slate-500 font-mono-num",
-										children: ["Tổng vốn đã rót: ", formatNumber(investments.totalInvested)]
+										children: [
+											"Tổng vốn đã rót: ",
+											formatNumber(investments.totalInvested),
+											" Xu"
+										]
 									})
 								]
 							})
@@ -48261,18 +48929,18 @@ var InvestmentView = ({ user, nowMs, p2pCompanies, myP2PCompany, onBuyNpcStock, 
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
 												className: "py-3.5 px-3 text-right font-mono-num text-slate-600",
-												children: [formatNumber(Math.round(h.avgBuyPrice)), "V"]
+												children: [formatNumber(Math.round(h.avgBuyPrice)), " Xu"]
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
 												className: "py-3.5 px-3 text-right font-mono-num font-semibold text-slate-900",
-												children: [formatNumber(livePrice), "V"]
+												children: [formatNumber(livePrice), " Xu"]
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
 												className: `py-3.5 px-3 text-right font-mono-num font-bold ${pnl >= 0 ? "text-emerald-700" : "text-rose-600"}`,
 												children: [
 													pnl >= 0 ? "+" : "",
 													formatNumber(pnl),
-													"V (",
+													" Xu (",
 													pnlPct >= 0 ? "+" : "",
 													pnlPct.toFixed(1),
 													"%)"
@@ -48330,7 +48998,8 @@ var InvestmentView = ({ user, nowMs, p2pCompanies, myP2PCompany, onBuyNpcStock, 
 			})
 		]
 	});
-};
+});
+InvestmentView.displayName = "InvestmentView";
 // src/components/LeaderboardView.tsx
 var LeaderboardView = ({ user, nowMs, serverFarms, friendsFarms, loading, onRefreshServer, onWaterFriendPlot }) => {
 	const [scope, setScope] = (0, import_react.useState)("server");
@@ -49944,6 +50613,7 @@ var ShopStorageView = ({ user, nowMs, onBuyBooster, onBuyTreasure, onActivateUti
 	const [collapsedGroups, setCollapsedGroups] = (0, import_react.useState)({});
 	const usedStorage = getTotalInventoryCount(user.inventory);
 	const storageUpgradeCost = calculateStorageUpgradeCost(user.storageCapacity);
+	const storageUpgradeCoinCost = calculateStorageUpgradeCoinCost(user.storageCapacity);
 	const surge = getHourlyMarketSurge(nowMs);
 	const storageHasRoom = usedStorage + 1 <= user.storageCapacity;
 	const inventoryEntries = (0, import_react.useMemo)(() => Object.entries(user.inventory).filter(([itemId, qty]) => qty > 0 && Boolean(ITEM_CATALOG[itemId])), [user.inventory]);
@@ -50162,7 +50832,7 @@ var ShopStorageView = ({ user, nowMs, onBuyBooster, onBuyTreasure, onActivateUti
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
-							disabled: expanding || user.gold < storageUpgradeCost,
+							disabled: expanding || user.gold < storageUpgradeCost || user.dopiCoins < storageUpgradeCoinCost,
 							onClick: async () => {
 								setExpanding(true);
 								try {
@@ -50172,7 +50842,7 @@ var ShopStorageView = ({ user, nowMs, onBuyBooster, onBuyTreasure, onActivateUti
 								}
 							},
 							className: "w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-50 cursor-pointer",
-							children: expanding ? "Đang mở rộng kho..." : `Nâng cấp lên ${user.storageCapacity + 20} sức chứa · ${formatNumber(storageUpgradeCost)} Vàng`
+							children: expanding ? "Đang mở rộng kho..." : `Nâng cấp lên ${user.storageCapacity + 20} sức chứa · ${formatNumber(storageUpgradeCost)}V + ${formatNumber(storageUpgradeCoinCost)} Xu`
 						})
 					]
 				}),
@@ -50565,33 +51235,161 @@ var ShopStorageView = ({ user, nowMs, onBuyBooster, onBuyTreasure, onActivateUti
 	});
 };
 // src/components/ToastStack.tsx
-var ToastStack = ({ toasts, onDismiss }) => {
-	if (toasts.length === 0) return null;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none",
-		"aria-live": "polite",
-		children: toasts.map((toast) => {
-			const style = toast.type === "success" ? "bg-emerald-950 text-emerald-50 border-emerald-700" : toast.type === "error" ? "bg-rose-950 text-rose-50 border-rose-700" : toast.type === "warning" ? "bg-amber-950 text-amber-50 border-amber-700" : "bg-slate-900 text-slate-50 border-slate-700";
-			const Icon = toast.type === "success" ? CircleCheck : toast.type === "error" ? CircleX : toast.type === "warning" ? CircleAlert : Info;
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				role: "status",
-				className: `pointer-events-auto flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl border shadow-lg text-xs sm:text-sm transition-all ${style}`,
+var AUTO_CLOSE_MS = 3500;
+var EXIT_ANIMATION_MS = 220;
+var TOAST_BADGE_CONFIG = {
+	success: {
+		badgeGradient: "bg-gradient-to-b from-[#4ade80] to-[#16a34a]",
+		badgeBorder: "border-[#14532d]",
+		progressBar: "bg-gradient-to-r from-[#4ade80] to-[#16a34a]",
+		Icon: Check
+	},
+	warning: {
+		badgeGradient: "bg-gradient-to-b from-[#fbbf24] to-[#d97706]",
+		badgeBorder: "border-[#78350f]",
+		progressBar: "bg-gradient-to-r from-[#fbbf24] to-[#d97706]",
+		Icon: TriangleAlert
+	},
+	error: {
+		badgeGradient: "bg-gradient-to-b from-[#f87171] to-[#dc2626]",
+		badgeBorder: "border-[#7f1d1d]",
+		progressBar: "bg-gradient-to-r from-[#f87171] to-[#dc2626]",
+		Icon: X
+	},
+	info: {
+		badgeGradient: "bg-gradient-to-b from-[#60a5fa] to-[#2563eb]",
+		badgeBorder: "border-[#1e3a8a]",
+		progressBar: "bg-gradient-to-r from-[#60a5fa] to-[#2563eb]",
+		Icon: Bell
+	}
+};
+var WoodToastItem = ({ toast, onDismiss }) => {
+	const [isPaused, setIsPaused] = (0, import_react.useState)(false);
+	const [isExiting, setIsExiting] = (0, import_react.useState)(false);
+	const remainingMsRef = (0, import_react.useRef)(AUTO_CLOSE_MS);
+	const startedAtRef = (0, import_react.useRef)(Date.now());
+	const closeTimerRef = (0, import_react.useRef)(null);
+	const exitTimerRef = (0, import_react.useRef)(null);
+	const isExitingRef = (0, import_react.useRef)(false);
+	const clearTimers = (0, import_react.useCallback)(() => {
+		if (closeTimerRef.current !== null) {
+			window.clearTimeout(closeTimerRef.current);
+			closeTimerRef.current = null;
+		}
+		if (exitTimerRef.current !== null) {
+			window.clearTimeout(exitTimerRef.current);
+			exitTimerRef.current = null;
+		}
+	}, []);
+	const triggerExit = (0, import_react.useCallback)(() => {
+		if (isExitingRef.current) return;
+		isExitingRef.current = true;
+		setIsExiting(true);
+		if (closeTimerRef.current !== null) {
+			window.clearTimeout(closeTimerRef.current);
+			closeTimerRef.current = null;
+		}
+		exitTimerRef.current = window.setTimeout(() => {
+			onDismiss(toast.id);
+		}, EXIT_ANIMATION_MS);
+	}, [onDismiss, toast.id]);
+	const startCountdown = (0, import_react.useCallback)((durationMs) => {
+		if (isExitingRef.current) return;
+		if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
+		startedAtRef.current = Date.now();
+		closeTimerRef.current = window.setTimeout(() => {
+			triggerExit();
+		}, Math.max(80, durationMs));
+	}, [triggerExit]);
+	(0, import_react.useEffect)(() => {
+		startCountdown(remainingMsRef.current);
+		return () => {
+			clearTimers();
+		};
+	}, [startCountdown, clearTimers]);
+	const handleMouseEnter = () => {
+		if (isExitingRef.current) return;
+		setIsPaused(true);
+		if (closeTimerRef.current !== null) {
+			window.clearTimeout(closeTimerRef.current);
+			closeTimerRef.current = null;
+		}
+		const elapsed = Date.now() - startedAtRef.current;
+		remainingMsRef.current = Math.max(120, remainingMsRef.current - elapsed);
+	};
+	const handleMouseLeave = () => {
+		if (isExitingRef.current) return;
+		setIsPaused(false);
+		startCountdown(remainingMsRef.current);
+	};
+	const { badgeGradient, badgeBorder, progressBar, Icon } = TOAST_BADGE_CONFIG[toast.type] ?? TOAST_BADGE_CONFIG.info;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		role: "status",
+		onMouseEnter: handleMouseEnter,
+		onMouseLeave: handleMouseLeave,
+		className: `pointer-events-auto relative w-auto min-w-[270px] max-w-[min(360px,calc(100vw-2rem))] border-[3px] border-[#593211] rounded-2xl p-2.5 dopi-wood-toast select-none ${isExiting ? "animate-dopi-toast-exit" : "animate-dopi-toast-enter"}`,
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-[#4a280b] border border-[#e5b582]/75 shadow-[inset_0_1px_0_rgba(255,240,214,0.45)]"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#4a280b] border border-[#e5b582]/75 shadow-[inset_0_1px_0_rgba(255,240,214,0.45)]"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute bottom-1.5 left-1.5 w-2 h-2 rounded-full bg-[#4a280b] border border-[#e5b582]/75 shadow-[inset_0_1px_0_rgba(255,240,214,0.45)]"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute bottom-1.5 right-1.5 w-2 h-2 rounded-full bg-[#4a280b] border border-[#e5b582]/75 shadow-[inset_0_1px_0_rgba(255,240,214,0.45)]"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "bg-[#fff7e6] border-2 border-[#c98f50] rounded-xl px-3 py-2.5 shadow-[inset_0_2px_4px_rgba(125,71,26,0.15)] flex items-center gap-2.5",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "w-4 h-4 mt-0.5 shrink-0" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"aria-hidden": "true",
+						className: `w-8 h-8 rounded-full ${badgeGradient} border-2 ${badgeBorder} shadow-[0_2px_0_rgba(45,22,5,0.28),inset_0_1.5px_0_rgba(255,255,255,0.55)] flex items-center justify-center shrink-0 text-white`,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+							className: "w-4 h-4 drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]",
+							strokeWidth: 2.75
+						})
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "flex-1 leading-snug",
+						className: "flex-1 min-w-0 text-[#4a280b] font-bold text-sm leading-snug break-words",
 						children: toast.message
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
-						onClick: () => onDismiss(toast.id),
+						onClick: triggerExit,
 						"aria-label": "Đóng thông báo",
-						className: "opacity-70 hover:opacity-100 p-0.5 cursor-pointer",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
+						className: "self-start -mt-0.5 -mr-1 w-6 h-6 rounded-full bg-gradient-to-b from-[#c7864b] to-[#844d1e] border-[1.5px] border-[#4a280b] text-[#fff7e6] font-extrabold text-sm leading-none shadow-[0_2px_0_#45250a,inset_0_1px_0_rgba(255,230,190,0.55)] hover:brightness-110 active:translate-y-[1px] active:shadow-[0_1px_0_#45250a] flex items-center justify-center shrink-0 cursor-pointer transition-all",
+						children: "×"
 					})
 				]
-			}, toast.id);
-		})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"aria-hidden": "true",
+				className: "mt-1.5 mx-2 h-1 rounded-full bg-[#45250a]/55 overflow-hidden shadow-[inset_0_1px_1px_rgba(0,0,0,0.4)]",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: `h-full w-full rounded-full ${progressBar} animate-dopi-toast-progress`,
+					style: { animationPlayState: isPaused ? "paused" : "running" }
+				})
+			})
+		]
+	});
+};
+var ToastStack = ({ toasts, onDismiss }) => {
+	if (toasts.length === 0) return null;
+	const visibleToasts = toasts.slice(-4);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed top-4 right-4 z-[9999] flex flex-col items-end gap-3 pointer-events-none",
+		"aria-live": "polite",
+		children: visibleToasts.map((toast) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WoodToastItem, {
+			toast,
+			onDismiss
+		}, toast.id))
 	});
 };
 // src/components/GuideView.tsx
@@ -50979,16 +51777,14 @@ function App() {
 	const [bgmEnabled, setBgmEnabled] = (0, import_react.useState)(() => soundEngine.isBgmEnabled());
 	const [sfxEnabled, setSfxEnabled] = (0, import_react.useState)(() => soundEngine.isSfxEnabled());
 	const autoHarvestLockRef = (0, import_react.useRef)(0);
+	const lastLocalCommitAtRef = (0, import_react.useRef)(0);
 	const pushToast = (0, import_react.useCallback)((type, message) => {
 		const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-		setToasts((prev) => [...prev.slice(-1), {
+		setToasts((prev) => [...prev.slice(-3), {
 			id,
 			type,
 			message
 		}]);
-		window.setTimeout(() => {
-			setToasts((prev) => prev.filter((t) => t.id !== id));
-		}, 3200);
 	}, []);
 	const dismissToast = (0, import_react.useCallback)((id) => {
 		setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -51008,6 +51804,7 @@ function App() {
 	}, []);
 	(0, import_react.useEffect)(() => {
 		const timer = window.setInterval(() => {
+			if (typeof document !== "undefined" && document.hidden) return;
 			setNowMs(Date.now());
 		}, 1e3);
 		return () => window.clearInterval(timer);
@@ -51035,6 +51832,7 @@ function App() {
 		if (!isVerifiedAuthenticated || !firebaseUser) return;
 		const uid = firebaseUser.uid;
 		const unsubUser = subscribeUserData(uid, (data) => {
+			if (Date.now() - lastLocalCommitAtRef.current < 750 && (data.updatedAt || 0) < lastLocalCommitAtRef.current) return;
 			setUserData(data);
 		});
 		const unsubMarket = subscribeActiveMarketListings(setMarketListings);
@@ -51168,11 +51966,13 @@ function App() {
 	]);
 	const commitUserUpdate = (0, import_react.useCallback)(async (updater) => {
 		if (!userData) return;
+		const now = Date.now();
+		lastLocalCommitAtRef.current = now;
 		const rawNext = updater(userData);
 		const next = {
 			...rawNext,
 			wealthScore: calculateWealthScore(rawNext),
-			updatedAt: Date.now()
+			updatedAt: now
 		};
 		setUserData(next);
 		if (!isSandboxMode) try {
@@ -51274,19 +52074,21 @@ function App() {
 			pushToast("warning", `Cần đạt Level ${crop.unlockLevel} để trồng ${crop.name}.`);
 			return;
 		}
-		if (userData.gold < crop.seedPrice) {
+		const now = Date.now();
+		const bonuses = getBusinessBonuses(userData, now);
+		const effectiveSeedPrice = Math.max(1, Math.round(crop.seedPrice * (1 - bonuses.seedDiscountPct / 100)));
+		if (userData.gold < effectiveSeedPrice) {
 			soundEngine.playError();
-			pushToast("error", `Không đủ Vàng (cần ${formatNumber(crop.seedPrice)} Vàng).`);
+			pushToast("error", `Không đủ Vàng (cần ${formatNumber(effectiveSeedPrice)} Vàng).`);
 			return;
 		}
 		const target = userData.farmPlots.find((p) => p.id === plotId);
 		if (!target || target.cropId) return;
-		const now = Date.now();
 		const sprinklerActive = (userData.autoWaterUntil || 0) > now;
-		const duration = calculateGrowthDurationMs(crop.id, userData.vipLevel, sprinklerActive);
+		const duration = calculateGrowthDurationMs(crop.id, userData.vipLevel, sprinklerActive, bonuses.cropSpeedReductionPct);
 		await commitUserUpdate((prev) => ({
 			...prev,
-			gold: prev.gold - crop.seedPrice,
+			gold: prev.gold - effectiveSeedPrice,
 			farmPlots: prev.farmPlots.map((p) => p.id === plotId ? {
 				...p,
 				cropId: crop.id,
@@ -51303,7 +52105,7 @@ function App() {
 			} : q)
 		}));
 		soundEngine.playPlant();
-		pushToast("info", `Đã gieo ${crop.emoji} ${crop.name} ở ô #${plotId + 1}.`);
+		pushToast("info", `Đã gieo ${crop.emoji} ${crop.name} ở ô #${plotId + 1}${bonuses.seedDiscountPct > 0 ? ` (Giảm -${bonuses.seedDiscountPct}% giá giống & -${bonuses.cropSpeedReductionPct}% TG chín)` : "."}`);
 	};
 	const handleHarvestPlot = async (plotId) => {
 		if (!userData) return;
@@ -51467,10 +52269,12 @@ function App() {
 			if (isSandboxMode) {
 				if (userData.farmPlots.length >= 30) throw new Error("Bạn đã mở tối đa 30 ô đất.");
 				const cost = calculatePlotCost(userData.farmPlots.length);
-				if (userData.gold < cost) throw new Error(`Cần ${formatNumber(cost)} Vàng.`);
+				const coinCost = calculatePlotCoinCost(userData.farmPlots.length);
+				if (userData.gold < cost || userData.dopiCoins < coinCost) throw new Error(`Cần ${formatNumber(cost)} Vàng và ${formatNumber(coinCost)} Xu DOPI.`);
 				await commitUserUpdate((prev) => ({
 					...prev,
 					gold: prev.gold - cost,
+					dopiCoins: prev.dopiCoins - coinCost,
 					farmPlots: [...prev.farmPlots, {
 						id: prev.farmPlots.length,
 						cropId: null,
@@ -51481,11 +52285,11 @@ function App() {
 					}]
 				}));
 				soundEngine.playCoin();
-				pushToast("success", `Đã mở thêm ô đất #${userData.farmPlots.length + 1}!`);
+				pushToast("success", `Đã mở thêm ô đất #${userData.farmPlots.length + 1} (-${formatNumber(cost)}V & -${formatNumber(coinCost)} Xu)!`);
 			} else {
 				const res = await txBuyNewPlot(userData.uid);
 				soundEngine.playCoin();
-				pushToast("success", `Đã mua ô đất #${res.totalPlots} với giá ${formatNumber(res.cost)} Vàng!`);
+				pushToast("success", `Đã mua ô đất #${res.totalPlots} (-${formatNumber(res.cost)} Vàng & -${formatNumber(res.coinCost)} Xu DOPI)!`);
 			}
 		} catch (err) {
 			soundEngine.playError();
@@ -51497,12 +52301,14 @@ function App() {
 		const def = FACTORIES.find((f) => f.id === factoryId);
 		if (!def) return;
 		try {
+			const coinCost = def.unlockCostCoins || 0;
 			if (isSandboxMode) {
 				if (userData.level < def.unlockLevel) throw new Error(`Cần đạt Level ${def.unlockLevel}.`);
-				if (userData.gold < def.unlockCostGold) throw new Error(`Cần ${formatNumber(def.unlockCostGold)} Vàng.`);
+				if (userData.gold < def.unlockCostGold || userData.dopiCoins < coinCost) throw new Error(`Cần ${formatNumber(def.unlockCostGold)} Vàng và ${formatNumber(coinCost)} Xu DOPI.`);
 				await commitUserUpdate((prev) => ({
 					...prev,
 					gold: prev.gold - def.unlockCostGold,
+					dopiCoins: prev.dopiCoins - coinCost,
 					factories: prev.factories.map((f) => f.id === factoryId ? {
 						...f,
 						unlocked: true
@@ -51510,7 +52316,7 @@ function App() {
 				}));
 			} else await txUnlockFactory(userData.uid, factoryId);
 			soundEngine.playFanfare();
-			pushToast("success", `Đã xây dựng thành công ${def.emoji} ${def.name}!`);
+			pushToast("success", `Đã xây dựng thành công ${def.emoji} ${def.name} (-${formatNumber(def.unlockCostGold)}V & -${formatNumber(coinCost)} Xu)!`);
 		} catch (err) {
 			soundEngine.playError();
 			pushToast("error", err instanceof Error ? err.message : "Không thể mở khóa xưởng.");
@@ -51793,18 +52599,20 @@ function App() {
 		try {
 			if (isSandboxMode) {
 				const cost = calculateStorageUpgradeCost(userData.storageCapacity);
-				if (userData.gold < cost) throw new Error(`Cần ${formatNumber(cost)} Vàng.`);
+				const coinCost = calculateStorageUpgradeCoinCost(userData.storageCapacity);
+				if (userData.gold < cost || userData.dopiCoins < coinCost) throw new Error(`Cần ${formatNumber(cost)} Vàng và ${formatNumber(coinCost)} Xu DOPI.`);
 				await commitUserUpdate((prev) => ({
 					...prev,
 					gold: prev.gold - cost,
+					dopiCoins: prev.dopiCoins - coinCost,
 					storageCapacity: prev.storageCapacity + 20
 				}));
 				soundEngine.playCoin();
-				pushToast("success", `Đã nâng cấp sức chứa kho lên ${userData.storageCapacity + 20}!`);
+				pushToast("success", `Đã nâng cấp sức chứa kho lên ${userData.storageCapacity + 20} (-${formatNumber(cost)}V & -${formatNumber(coinCost)} Xu)!`);
 			} else {
 				const res = await txExpandStorage(userData.uid);
 				soundEngine.playCoin();
-				pushToast("success", `Mở rộng kho thành công lên ${res.newCapacity} ô (-${formatNumber(res.cost)} Vàng)!`);
+				pushToast("success", `Mở rộng kho thành công lên ${res.newCapacity} ô (-${formatNumber(res.cost)}V & -${formatNumber(res.coinCost)} Xu DOPI)!`);
 			}
 		} catch (err) {
 			soundEngine.playError();
@@ -51816,7 +52624,11 @@ function App() {
 		const owned = userData.inventory[itemId] || 0;
 		const sellQty = Math.min(owned, Math.max(1, quantity));
 		if (sellQty <= 0) return;
-		const totalGold = getItemSellPriceWithSurge(itemId, getHourlyMarketSurge(Date.now())) * sellQty;
+		const now = Date.now();
+		const surge = getHourlyMarketSurge(now);
+		const bonuses = getBusinessBonuses(userData, now);
+		const unitPrice = getItemSellPriceWithSurge(itemId, surge);
+		const totalGold = Math.round(unitPrice * sellQty * (1 + bonuses.quickSellBonusPct / 100));
 		const item = ITEM_CATALOG[itemId];
 		const bonusExp = Math.max(3, sellQty * 2);
 		const expRes = applyExpAndLevelUp(userData.level, userData.exp, bonusExp);
@@ -51833,14 +52645,16 @@ function App() {
 			};
 		});
 		soundEngine.playCoin();
-		pushToast("success", `Đã bán ${sellQty} ${item?.name ?? itemId} thu về +${formatNumber(totalGold)} Vàng (+${bonusExp} EXP)!`);
+		pushToast("success", `Đã bán ${sellQty} ${item?.name ?? itemId} thu về +${formatNumber(totalGold)} Vàng (+${bonusExp} EXP)${bonuses.quickSellBonusPct > 0 ? ` [Thưởng Kho Vận +${bonuses.quickSellBonusPct}%]` : "!"}`);
 	};
 	const handleBulkSellToNpc = async (itemsToSell, label) => {
 		if (!userData) return;
 		const entries = Object.entries(itemsToSell).filter(([, q]) => q > 0);
 		if (entries.length === 0) return;
-		const surge = getHourlyMarketSurge(Date.now());
-		let totalGold = 0;
+		const now = Date.now();
+		const surge = getHourlyMarketSurge(now);
+		const bonuses = getBusinessBonuses(userData, now);
+		let rawGold = 0;
 		let totalUnits = 0;
 		const nextInv = { ...userData.inventory };
 		for (const [itemId, requestedQty] of entries) {
@@ -51848,12 +52662,13 @@ function App() {
 			const sellQty = Math.min(owned, Math.max(0, Math.floor(requestedQty)));
 			if (sellQty <= 0) continue;
 			const unitPrice = getItemSellPriceWithSurge(itemId, surge);
-			totalGold += unitPrice * sellQty;
+			rawGold += unitPrice * sellQty;
 			totalUnits += sellQty;
 			if (owned - sellQty <= 0) delete nextInv[itemId];
 			else nextInv[itemId] = owned - sellQty;
 		}
 		if (totalUnits <= 0) return;
+		const totalGold = Math.round(rawGold * (1 + bonuses.quickSellBonusPct / 100));
 		const bonusExp = Math.max(5, totalUnits * 2);
 		const expRes = applyExpAndLevelUp(userData.level, userData.exp, bonusExp);
 		await commitUserUpdate((prev) => ({
@@ -51864,7 +52679,7 @@ function App() {
 			inventory: nextInv
 		}));
 		soundEngine.playCoin();
-		pushToast("success", `Đã bán nhanh ${label} (×${formatNumber(totalUnits)}) thu về +${formatNumber(totalGold)} Vàng (+${bonusExp} EXP)${expRes.leveledUp ? ` · Lên cấp Lv.${expRes.level}!` : "!"}`);
+		pushToast("success", `Đã bán nhanh ${label} (×${formatNumber(totalUnits)}) thu về +${formatNumber(totalGold)} Vàng (+${bonusExp} EXP)${bonuses.quickSellBonusPct > 0 ? ` [Thưởng Kho Vận +${bonuses.quickSellBonusPct}%]` : ""}${expRes.leveledUp ? ` · Lên cấp Lv.${expRes.level}!` : "!"}`);
 	};
 	const handleClaimCheckIn = async () => {
 		if (!userData) return;
@@ -52120,16 +52935,52 @@ function App() {
 		soundEngine.playCoin();
 		pushToast("info", `Đã rút ${formatNumber(amt)} Vàng từ Quỹ Doanh Nghiệp về Ví cá nhân.`);
 	};
+	const handleConvertCoinsToFund = async (coinsAmount) => {
+		if (!userData) return;
+		const safeCoins = Math.max(1, Math.floor(coinsAmount));
+		if (userData.dopiCoins < safeCoins) {
+			soundEngine.playError();
+			pushToast("error", `Bạn không đủ ${formatNumber(safeCoins)} Xu DOPI.`);
+			return;
+		}
+		const addedFundGold = safeCoins * 100;
+		const now = Date.now();
+		await commitUserUpdate((prev) => {
+			const ent = prev.enterprise ?? createInitialEnterpriseState(now);
+			const nextFund = ent.corporateFund + addedFundGold;
+			const entry = {
+				id: `led_coin_${now}`,
+				type: "deposit",
+				title: `Đổi ${safeCoins} Xu DOPI bổ sung Quỹ Doanh Nghiệp`,
+				amountGold: addedFundGold,
+				isPositive: true,
+				createdAt: now
+			};
+			return {
+				...prev,
+				dopiCoins: prev.dopiCoins - safeCoins,
+				enterprise: {
+					...ent,
+					corporateFund: nextFund,
+					ledger: [entry, ...ent.ledger].slice(0, 15)
+				}
+			};
+		});
+		soundEngine.playCoin();
+		pushToast("success", `💎 Đã đổi ${formatNumber(safeCoins)} Xu DOPI nhận +${formatNumber(addedFundGold)} Vàng vào Quỹ Doanh Nghiệp!`);
+	};
 	const handleUpgradeEnterpriseDept = async (dept) => {
 		if (!userData) return;
 		const now = Date.now();
 		const entCurrent = userData.enterprise ?? createInitialEnterpriseState(now);
+		const bonuses = getBusinessBonuses(userData, now);
 		const currentLv = dept === "rd" ? entCurrent.rdLevel : dept === "marketing" ? entCurrent.marketingLevel : entCurrent.operationsLevel;
 		if (currentLv >= 10) return;
-		const cost = calculateDepartmentUpgradeCost(currentLv);
-		if (entCurrent.corporateFund < cost) {
+		const cost = calculateDepartmentUpgradeCost(currentLv, bonuses.deptUpgradeDiscountPct);
+		const coinCost = calculateDepartmentUpgradeCoinCost(currentLv, bonuses.deptUpgradeDiscountPct);
+		if (entCurrent.corporateFund < cost || userData.dopiCoins < coinCost) {
 			soundEngine.playError();
-			pushToast("error", `Quỹ Doanh Nghiệp cần ít nhất ${formatNumber(cost)} Vàng để nâng cấp phòng ban này.`);
+			pushToast("error", `Cần ${formatNumber(cost)} Vàng Quỹ Doanh Nghiệp và ${formatNumber(coinCost)} Xu DOPI để nâng cấp phòng ban này.`);
 			return;
 		}
 		const deptLabel = dept === "rd" ? "Phòng R&D Nông Nghiệp" : dept === "marketing" ? "Phòng Marketing & Thương Hiệu" : "Phòng Vận Hành & Nhân Sự";
@@ -52140,7 +52991,7 @@ function App() {
 			const entry = {
 				id: `led_${now}`,
 				type: "dept_upgrade",
-				title: `Nâng cấp ${deptLabel} lên Lv.${currentLv + 1}`,
+				title: `Nâng cấp ${deptLabel} lên Lv.${currentLv + 1} (-${coinCost} Xu DOPI)`,
 				amountGold: cost,
 				isPositive: false,
 				createdAt: now
@@ -52149,6 +53000,7 @@ function App() {
 				...prev,
 				level: expRes.level,
 				exp: expRes.exp,
+				dopiCoins: prev.dopiCoins - coinCost,
 				enterprise: {
 					...ent,
 					corporateFund: nextFund,
@@ -52160,27 +53012,35 @@ function App() {
 			};
 		});
 		soundEngine.playFanfare();
-		pushToast("success", `🏢 Đã nâng cấp ${deptLabel} lên Lv.${currentLv + 1} (+2.200 Tài Phú, +150 EXP)!`);
+		pushToast("success", `🏢 Đã nâng cấp ${deptLabel} lên Lv.${currentLv + 1} (-${formatNumber(cost)}V Quỹ & -${formatNumber(coinCost)} Xu, +2.200 Tài Phú)!`);
 	};
-	const handleLaunchEnterpriseCampaign = async (campaignId) => {
+	const handleHireOrUpgradeSpecialist = async (specialistId) => {
 		if (!userData) return;
-		const camp = ENTERPRISE_CAMPAIGNS.find((c) => c.id === campaignId);
-		if (!camp) return;
+		const def = ENTERPRISE_SPECIALISTS.find((s) => s.id === specialistId);
+		if (!def) return;
 		const now = Date.now();
-		if ((userData.enterprise ?? createInitialEnterpriseState(now)).corporateFund < camp.costGold) {
+		const entCurrent = userData.enterprise ?? createInitialEnterpriseState(now);
+		const currentSpecs = entCurrent.specialists ?? createInitialSpecialists();
+		const currentLv = Math.max(0, Math.floor(currentSpecs[specialistId] || 0));
+		if (currentLv >= def.maxLevel) return;
+		const costInfo = calculateSpecialistHireOrUpgradeCost(specialistId, currentLv, entCurrent.headhuntDiscountPct || 0);
+		if (entCurrent.corporateFund < costInfo.finalCost || userData.dopiCoins < costInfo.coinCost) {
 			soundEngine.playError();
-			pushToast("error", `Quỹ Doanh Nghiệp cần ${formatNumber(camp.costGold)} Vàng để triển khai chiến dịch này.`);
+			pushToast("error", `Cần ${formatNumber(costInfo.finalCost)} Vàng Quỹ Doanh Nghiệp và ${formatNumber(costInfo.coinCost)} Xu DOPI để ${currentLv === 0 ? "tuyển dụng" : "đào tạo"} ${def.name}.`);
 			return;
 		}
-		const expRes = applyExpAndLevelUp(userData.level, userData.exp, 120);
+		const expGain = 140 + currentLv * 45;
+		const expRes = applyExpAndLevelUp(userData.level, userData.exp, expGain);
 		await commitUserUpdate((prev) => {
 			const ent = prev.enterprise ?? createInitialEnterpriseState(now);
-			const nextFund = Math.max(0, ent.corporateFund - camp.costGold);
+			const specs = ent.specialists ?? createInitialSpecialists();
+			const nextFund = Math.max(0, ent.corporateFund - costInfo.finalCost);
+			const actionTitle = currentLv === 0 ? `Tuyển dụng Chuyên gia ${def.name} (-${costInfo.coinCost} Xu DOPI)` : `Đào tạo ${def.name} lên Lv.${currentLv + 1} (-${costInfo.coinCost} Xu DOPI)`;
 			const entry = {
-				id: `led_${now}`,
-				type: "campaign",
-				title: `Triển khai ${camp.name} (${camp.durationHours}h)`,
-				amountGold: camp.costGold,
+				id: `led_spec_${now}`,
+				type: "hire_specialist",
+				title: actionTitle,
+				amountGold: costInfo.finalCost,
 				isPositive: false,
 				createdAt: now
 			};
@@ -52188,6 +53048,94 @@ function App() {
 				...prev,
 				level: expRes.level,
 				exp: expRes.exp,
+				dopiCoins: prev.dopiCoins - costInfo.coinCost,
+				enterprise: {
+					...ent,
+					corporateFund: nextFund,
+					specialists: {
+						...specs,
+						[specialistId]: currentLv + 1
+					},
+					headhuntDiscountPct: 0,
+					morale: Math.min(100, ent.morale + 3),
+					ledger: [entry, ...ent.ledger].slice(0, 15)
+				}
+			};
+		});
+		soundEngine.playFanfare();
+		pushToast("success", `${def.emoji} ${currentLv === 0 ? "Đã tuyển dụng" : "Đã đào tạo"} ${def.name} Lv.${currentLv + 1} (-${formatNumber(costInfo.finalCost)}V Quỹ & -${formatNumber(costInfo.coinCost)} Xu, +${formatNumber(def.wealthPerLevel)} Tài Phú)!`);
+	};
+	const handleHeadhuntSpecialist = async () => {
+		if (!userData) return;
+		const now = Date.now();
+		const entCurrent = userData.enterprise ?? createInitialEnterpriseState(now);
+		if (entCurrent.corporateFund < 400 || userData.dopiCoins < 15) {
+			soundEngine.playError();
+			pushToast("error", `Cần ${formatNumber(400)} Vàng Quỹ Doanh Nghiệp và 15 Xu DOPI để Săn Đầu Người.`);
+			return;
+		}
+		const rolledDiscount = 14 + Math.floor(Math.random() * 17);
+		const bestDiscount = Math.max(entCurrent.headhuntDiscountPct || 0, rolledDiscount);
+		const expRes = applyExpAndLevelUp(userData.level, userData.exp, 50);
+		await commitUserUpdate((prev) => {
+			const ent = prev.enterprise ?? createInitialEnterpriseState(now);
+			const nextFund = Math.max(0, ent.corporateFund - 400);
+			const entry = {
+				id: `led_hh_${now}`,
+				type: "headhunt",
+				title: `Chiến dịch Săn Đầu Người (-15 Xu DOPI, giảm -${bestDiscount}% phí tuyển Chuyên gia)`,
+				amountGold: 400,
+				isPositive: false,
+				createdAt: now
+			};
+			return {
+				...prev,
+				level: expRes.level,
+				exp: expRes.exp,
+				dopiCoins: prev.dopiCoins - 15,
+				enterprise: {
+					...ent,
+					corporateFund: nextFund,
+					headhuntDiscountPct: bestDiscount,
+					headhuntCount: (ent.headhuntCount || 0) + 1,
+					morale: Math.min(100, ent.morale + 4),
+					ledger: [entry, ...ent.ledger].slice(0, 15)
+				}
+			};
+		});
+		soundEngine.playCoin();
+		pushToast("success", `🔍 Đã tìm được hồ sơ Chuyên gia xuất sắc: Giảm ngay -${bestDiscount}% chi phí cho lượt Tuyển dụng / Đào tạo tiếp theo (+4% Tinh thần)!`);
+	};
+	const handleLaunchEnterpriseCampaign = async (campaignId) => {
+		if (!userData) return;
+		const camp = ENTERPRISE_CAMPAIGNS.find((c) => c.id === campaignId);
+		if (!camp) return;
+		const now = Date.now();
+		const entCurrent = userData.enterprise ?? createInitialEnterpriseState(now);
+		const bonuses = getBusinessBonuses(userData, now);
+		const effectiveCost = Math.max(500, Math.round(camp.costGold * (1 - bonuses.campaignCostReductionPct / 100)));
+		if (entCurrent.corporateFund < effectiveCost || userData.dopiCoins < camp.costCoins) {
+			soundEngine.playError();
+			pushToast("error", `Cần ${formatNumber(effectiveCost)} Vàng Quỹ Doanh Nghiệp và ${formatNumber(camp.costCoins)} Xu DOPI để triển khai chiến dịch này.`);
+			return;
+		}
+		const expRes = applyExpAndLevelUp(userData.level, userData.exp, 120);
+		await commitUserUpdate((prev) => {
+			const ent = prev.enterprise ?? createInitialEnterpriseState(now);
+			const nextFund = Math.max(0, ent.corporateFund - effectiveCost);
+			const entry = {
+				id: `led_${now}`,
+				type: "campaign",
+				title: `Triển khai ${camp.name} (-${camp.costCoins} Xu DOPI, ${camp.durationHours}h)`,
+				amountGold: effectiveCost,
+				isPositive: false,
+				createdAt: now
+			};
+			return {
+				...prev,
+				level: expRes.level,
+				exp: expRes.exp,
+				dopiCoins: prev.dopiCoins - camp.costCoins,
 				enterprise: {
 					...ent,
 					corporateFund: nextFund,
@@ -52200,7 +53148,7 @@ function App() {
 			};
 		});
 		soundEngine.playFanfare();
-		pushToast("success", `📣 Đã kích hoạt "${camp.name}": +${camp.orderBonusPct}% Đơn NPC / +${camp.wholesaleBonusPct}% B2B trong ${camp.durationHours} giờ!`);
+		pushToast("success", `📣 Đã kích hoạt "${camp.name}" (-${formatNumber(effectiveCost)}V Quỹ & -${formatNumber(camp.costCoins)} Xu): +${camp.orderBonusPct}% Đơn NPC / +${camp.wholesaleBonusPct}% B2B!`);
 	};
 	const handleFulfillWholesaleContract = async (contractId) => {
 		if (!userData) return;
@@ -52219,6 +53167,7 @@ function App() {
 		const now = Date.now();
 		const bonuses = getBusinessBonuses(userData, now);
 		const boostedGold = Math.round(contract.rewardGold * (1 + bonuses.wholesaleBonusPct / 100));
+		const boostedFundBonus = Math.round(contract.corporateFundBonus * (1 + bonuses.corporateFundContractBonusPct / 100));
 		const expRes = applyExpAndLevelUp(userData.level, userData.exp, contract.rewardExp);
 		await commitUserUpdate((prev) => {
 			const nextInv = { ...prev.inventory };
@@ -52228,12 +53177,12 @@ function App() {
 				else nextInv[itemId] = rem;
 			}
 			const ent = prev.enterprise ?? createInitialEnterpriseState(now);
-			const nextFund = ent.corporateFund + contract.corporateFundBonus;
+			const nextFund = ent.corporateFund + boostedFundBonus;
 			const entry = {
 				id: `led_${now}`,
 				type: "wholesale",
 				title: `Thưởng Quỹ từ ${contract.title} (${contract.partnerName})`,
-				amountGold: contract.corporateFundBonus,
+				amountGold: boostedFundBonus,
 				isPositive: true,
 				createdAt: now
 			};
@@ -52247,7 +53196,7 @@ function App() {
 				enterprise: {
 					...ent,
 					corporateFund: nextFund,
-					totalRevenueGold: ent.totalRevenueGold + boostedGold + contract.corporateFundBonus,
+					totalRevenueGold: ent.totalRevenueGold + boostedGold + boostedFundBonus,
 					totalContractsDone: ent.totalContractsDone + 1,
 					ledger: [entry, ...ent.ledger].slice(0, 15)
 				},
@@ -52258,13 +53207,13 @@ function App() {
 			};
 		});
 		soundEngine.playFanfare();
-		pushToast("success", `🚢 Xuất kho B2B "${contract.title}" thành công: +${formatNumber(boostedGold)}V, +${formatNumber(contract.corporateFundBonus)}V vào Quỹ, +${contract.rewardExp} EXP!${expRes.leveledUp ? ` · Thăng cấp Lv.${expRes.level}!` : ""}`);
+		pushToast("success", `🚢 Xuất kho B2B "${contract.title}" thành công: +${formatNumber(boostedGold)}V, +${formatNumber(boostedFundBonus)}V vào Quỹ, +${contract.rewardExp} EXP!${expRes.leveledUp ? ` · Thăng cấp Lv.${expRes.level}!` : ""}`);
 	};
 	const handlePayMonthlySalary = async () => {
 		if (!userData) return;
 		const now = Date.now();
 		const entCurrent = userData.enterprise ?? createInitialEnterpriseState(now);
-		const amount = calculateMonthlyPayroll(userData.employees, entCurrent.operationsLevel).netSalary;
+		const amount = calculateMonthlyPayroll(userData.employees, entCurrent.operationsLevel, entCurrent.specialists).netSalary;
 		if (amount <= 0) return;
 		if (!(entCurrent.corporateFund >= amount) && userData.gold < amount) {
 			soundEngine.playError();
@@ -52530,7 +53479,7 @@ function App() {
 				investments: {
 					...prevInv,
 					npcHoldings: nextNpcHoldings,
-					realizedProfit: prevInv.realizedProfit + (isCoin ? 0 : profit)
+					realizedProfit: prevInv.realizedProfit + profit
 				}
 			};
 		});
@@ -52569,7 +53518,7 @@ function App() {
 				if (target.availableShares < safeQty) throw new Error(`Chỉ còn ${target.availableShares} cổ phần mở bán.`);
 				const now = Date.now();
 				const trade = calculateBuyTrade(getEffectiveP2PCompanyState(target, now).sharePrice, safeQty, userData.vipLevel);
-				if (userData.gold < trade.totalCost) throw new Error(`Không đủ Vàng (cần ${formatNumber(trade.totalCost)}V).`);
+				if (userData.dopiCoins < trade.totalCost) throw new Error(`Không đủ Xu DOPI (cần ${formatNumber(trade.totalCost)} Xu).`);
 				setP2pCompanies((prev) => prev.map((c) => c.ownerUid === ownerUid ? {
 					...c,
 					availableShares: c.availableShares - safeQty
@@ -52582,7 +53531,7 @@ function App() {
 					const nextShares = prevShares + safeQty;
 					return {
 						...prev,
-						gold: prev.gold - trade.totalCost,
+						dopiCoins: prev.dopiCoins - trade.totalCost,
 						investments: {
 							...inv,
 							p2pHoldings: {
@@ -52600,12 +53549,12 @@ function App() {
 					};
 				});
 				soundEngine.playOrder();
-				pushToast("success", `Đã đầu tư mua ${safeQty} cổ phần ${target.businessName} (-${formatNumber(trade.totalCost)}V gồm phí ${trade.feePct}%).`);
+				pushToast("success", `Đã đầu tư mua ${safeQty} cổ phần ${target.businessName} (-${formatNumber(trade.totalCost)} Xu DOPI gồm phí ${trade.feePct}%).`);
 				return;
 			}
 			const res = await txBuyP2PShares(userData.uid, ownerUid, quantity);
 			soundEngine.playOrder();
-			pushToast("success", `Đã mua ${res.quantity} cổ phần ${res.businessName} (-${formatNumber(res.totalCost)}V gồm phí sàn).`);
+			pushToast("success", `Đã mua ${res.quantity} cổ phần ${res.businessName} (-${formatNumber(res.totalCost)} Xu DOPI gồm phí sàn).`);
 		} catch (err) {
 			soundEngine.playError();
 			pushToast("error", err instanceof Error ? err.message : "Không thể mua cổ phần P2P.");
@@ -52637,7 +53586,7 @@ function App() {
 					};
 					return {
 						...prev,
-						gold: prev.gold + trade.netProceeds,
+						dopiCoins: prev.dopiCoins + trade.netProceeds,
 						investments: {
 							...prevInv,
 							p2pHoldings: nextMap,
@@ -52646,12 +53595,12 @@ function App() {
 					};
 				});
 				soundEngine.playCoin();
-				pushToast("success", `Đã bán ${safeQty} cổ phần ${holding.businessName} thu về +${formatNumber(trade.netProceeds)} Vàng!`);
+				pushToast("success", `Đã bán ${safeQty} cổ phần ${holding.businessName} thu về +${formatNumber(trade.netProceeds)} Xu DOPI!`);
 				return;
 			}
 			const res = await txSellP2PShares(userData.uid, ownerUid, quantity);
 			soundEngine.playCoin();
-			pushToast("success", `Đã bán ${res.quantity} cổ phần ${res.businessName} thu về +${formatNumber(res.netProceeds)} Vàng!`);
+			pushToast("success", `Đã bán ${res.quantity} cổ phần ${res.businessName} thu về +${formatNumber(res.netProceeds)} Xu DOPI!`);
 		} catch (err) {
 			soundEngine.playError();
 			pushToast("error", err instanceof Error ? err.message : "Không thể bán cổ phần P2P.");
@@ -53272,12 +54221,15 @@ function App() {
 					}),
 					activeTab === "business" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BusinessView, {
 						user: userData,
-						nowMs,
+						nowMs: userData.enterprise?.activeCampaignId && (userData.enterprise?.activeCampaignUntil || 0) > nowMs ? nowMs : Math.floor(nowMs / 15e3) * 15e3,
 						onUpgradeEmployee: handleUpgradeEmployee,
 						onBuyVehicle: handleBuyVehicle,
 						onDepositFund: handleDepositCorporateFund,
 						onWithdrawFund: handleWithdrawCorporateFund,
+						onConvertCoinsToFund: handleConvertCoinsToFund,
 						onUpgradeDepartment: handleUpgradeEnterpriseDept,
+						onHireOrUpgradeSpecialist: handleHireOrUpgradeSpecialist,
+						onHeadhuntSpecialist: handleHeadhuntSpecialist,
 						onLaunchCampaign: handleLaunchEnterpriseCampaign,
 						onFulfillWholesaleContract: handleFulfillWholesaleContract,
 						onPayMonthlySalary: handlePayMonthlySalary,

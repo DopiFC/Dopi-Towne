@@ -5,7 +5,9 @@ import {
   calculateEmployeeUpgradeCost,
   calculateGrowthDurationMs,
   calculateMarketTax,
+  calculatePlotCoinCost,
   calculatePlotCost,
+  calculateStorageUpgradeCoinCost,
   calculateStorageUpgradeCost,
   calculateVipLevel,
   calculateWealthScore,
@@ -55,28 +57,30 @@ test('VIP perks and auto-sprinkler apply growth speed reduction accurately', () 
   assert.equal(calculateGrowthDurationMs('wheat', 0, true), 25_500);
 });
 
-test('Exponential expansion cost follows base * 1.45^level for plots and storage', () => {
-  assert.equal(calculatePlotCost(6), 180);
-  assert.equal(calculatePlotCost(7), Math.round(180 * 1.45));
-  assert.equal(calculatePlotCost(8), Math.round(180 * Math.pow(1.45, 2)));
+test('Exponential expansion cost combines lighter Gold and Xu DOPI for plots and storage', () => {
+  assert.equal(calculatePlotCost(6), 120);
+  assert.equal(calculatePlotCost(7), Math.round(120 * 1.38));
+  assert.equal(calculatePlotCoinCost(6), 12);
+  assert.ok(calculatePlotCoinCost(8) > 12);
 
-  assert.equal(calculateStorageUpgradeCost(50), 240);
-  assert.equal(calculateStorageUpgradeCost(70), Math.round(240 * 1.45));
-  assert.equal(calculateStorageUpgradeCost(90), Math.round(240 * Math.pow(1.45, 2)));
+  assert.equal(calculateStorageUpgradeCost(50), 160);
+  assert.equal(calculateStorageUpgradeCost(70), Math.round(160 * 1.38));
+  assert.equal(calculateStorageUpgradeCoinCost(50), 15);
+  assert.ok(calculateStorageUpgradeCoinCost(90) > 15);
 });
 
-test('Employee upgrade cost scales at 1.8^level and requires DOPI Coins from Lv 4+', () => {
+test('Employee upgrade cost scales at 1.65^level and requires DOPI Coins at every level', () => {
   const lv0 = calculateEmployeeUpgradeCost('diligent_farmer', 0);
-  assert.equal(lv0.gold, 2500);
-  assert.equal(lv0.coins, 0);
+  assert.equal(lv0.gold, 900);
+  assert.equal(lv0.coins, 15);
 
   const lv1 = calculateEmployeeUpgradeCost('diligent_farmer', 1);
-  assert.equal(lv1.gold, Math.round(2500 * 1.8));
-  assert.equal(lv1.coins, 0);
+  assert.equal(lv1.gold, Math.round(900 * 1.65));
+  assert.ok(lv1.coins > 15);
 
   const lv3 = calculateEmployeeUpgradeCost('diligent_farmer', 3);
-  assert.equal(lv3.gold, Math.round(2500 * Math.pow(1.8, 3)));
-  assert.ok(lv3.coins > 0);
+  assert.equal(lv3.gold, Math.round(900 * Math.pow(1.65, 3)));
+  assert.ok(lv3.coins > lv1.coins);
 });
 
 test('Wealth score increases with employees, vehicles, and treasures', () => {
@@ -165,7 +169,7 @@ test('EXP rollover handles multi-level upgrades cleanly up to Level 999 and Ente
   );
   assert.ok(payroll.grossSalary > payroll.netSalary);
   assert.equal(payroll.discountPct, 6);
-  assert.equal(calculateDepartmentUpgradeCost(1), 3200);
+  assert.equal(calculateDepartmentUpgradeCost(1), 2000);
 
   const stockVal = calculateInventoryValuation({
     wheat: 10,
@@ -227,20 +231,24 @@ test('normalizeUserData safely upgrades legacy user docs and Rush Order builds v
 
 test('Enterprise Special-Skill Specialists recruitment costs, operating cost reduction, and production speed bonuses', async () => {
   const {
+    calculateDepartmentUpgradeCoinCost,
     calculateDepartmentUpgradeCost,
     calculateMonthlyPayroll,
     calculateSpecialistHireOrUpgradeCost,
     createInitialEnterpriseState,
   } = await import('./economy');
 
-  // 1. Specialist recruitment cost & Headhunt discount
+  // 1. Specialist recruitment cost & Headhunt discount (Gold + Xu DOPI)
   const hireLv0 = calculateSpecialistHireOrUpgradeCost('lean_engineer', 0, 0);
-  assert.equal(hireLv0.rawCost, 1600);
-  assert.equal(hireLv0.finalCost, 1600);
+  assert.equal(hireLv0.rawCost, 1100);
+  assert.equal(hireLv0.finalCost, 1100);
+  assert.equal(hireLv0.coinCost, 25);
 
   const hireWithDiscount = calculateSpecialistHireOrUpgradeCost('lean_engineer', 0, 20);
-  assert.equal(hireWithDiscount.finalCost, 1280);
-  assert.equal(hireWithDiscount.discountSaved, 320);
+  assert.equal(hireWithDiscount.finalCost, 880);
+  assert.equal(hireWithDiscount.discountSaved, 220);
+  assert.ok(hireWithDiscount.coinCost < 25);
+  assert.ok(calculateDepartmentUpgradeCoinCost(1, 0) >= 18);
 
   // 2. Specialist skills boost production speed, reduce operating costs, and discount dept upgrades
   const ent = createInitialEnterpriseState(1_760_000_000_000);
@@ -278,7 +286,7 @@ test('Enterprise Special-Skill Specialists recruitment costs, operating cost red
   // 3. CFO reduces department upgrade cost by 20%
   assert.equal(
     calculateDepartmentUpgradeCost(1, bonuses.deptUpgradeDiscountPct),
-    2560
+    1600
   );
 
   // 4. Cost Auditor reduces monthly payroll overhead by an additional 10%

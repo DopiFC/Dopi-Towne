@@ -899,8 +899,8 @@ export const InvestmentView: React.FC<InvestmentViewProps> = memo(({
                 <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="rounded-2xl bg-[#FAFDF8] border border-slate-100 p-3">
                     <div className="text-[11px] text-slate-500">Định giá tự động</div>
-                    <div className="font-mono-num font-bold text-base text-slate-900 mt-0.5">
-                      {formatNumber(myIpoPreview.sharePrice)}V
+                    <div className="font-mono-num font-bold text-base text-violet-700 mt-0.5">
+                      {formatNumber(myIpoPreview.sharePrice)} Xu
                     </div>
                   </div>
                   <div className="rounded-2xl bg-[#FAFDF8] border border-slate-100 p-3">
@@ -1047,7 +1047,7 @@ export const InvestmentView: React.FC<InvestmentViewProps> = memo(({
                 const canBuy =
                   !isMine &&
                   comp.availableShares >= qty &&
-                  user.gold >= trade.totalCost;
+                  user.dopiCoins >= trade.totalCost;
 
                 return (
                   <article
@@ -1141,8 +1141,8 @@ export const InvestmentView: React.FC<InvestmentViewProps> = memo(({
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
                         <div>
                           <span className="text-slate-500">Giá cổ phần: </span>
-                          <strong className="font-mono-num text-base text-slate-900">
-                            {formatNumber(comp.sharePrice)} Vàng
+                          <strong className="font-mono-num text-base text-violet-700">
+                            {formatNumber(comp.sharePrice)} Xu DOPI
                           </strong>
                         </div>
                         <div className="font-mono-num text-slate-600">
@@ -1205,13 +1205,13 @@ export const InvestmentView: React.FC<InvestmentViewProps> = memo(({
                               }
                             }}
                             className="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
-                            title={`Gồm ${formatNumber(trade.gross)}V vốn + ${formatNumber(trade.feeAmount)}V phí sàn (${trade.feePct}%)`}
+                            title={`Gồm ${formatNumber(trade.gross)} Xu vốn + ${formatNumber(trade.feeAmount)} Xu phí sàn (${trade.feePct}%)`}
                           >
                             {busyP2PUid === comp.ownerUid
                               ? 'Đang giao dịch...'
                               : comp.availableShares === 0
                                 ? 'Hết cổ phần'
-                                : `Mua (${formatNumber(trade.totalCost)}V)`}
+                                : `Mua (${formatNumber(trade.totalCost)} Xu)`}
                           </button>
                           {ownedByMe > 0 && (
                             <button
@@ -1253,13 +1253,13 @@ export const InvestmentView: React.FC<InvestmentViewProps> = memo(({
             <div className="lg:col-span-7 bg-white rounded-3xl border border-[#DCE7D3] p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="space-y-1">
                 <div className="text-xs text-slate-500">Tổng giá trị danh mục</div>
-                <div className="font-mono-num font-bold text-xl text-slate-900">
-                  {formatNumber(portfolioSummary.goldValue)}{' '}
-                  <span className="text-xs text-amber-700">Vàng</span>
+                <div className="font-mono-num font-bold text-xl text-violet-700">
+                  {formatNumber(portfolioSummary.coinValue)}{' '}
+                  <span className="text-xs text-violet-600">Xu DOPI</span>
                 </div>
-                {portfolioSummary.coinValue > 0 && (
-                  <div className="font-mono-num font-bold text-sm text-violet-700">
-                    + {formatNumber(portfolioSummary.coinValue)} Xu DOPI
+                {portfolioSummary.goldValue > 0 && (
+                  <div className="font-mono-num font-bold text-sm text-amber-700">
+                    + {formatNumber(portfolioSummary.goldValue)} Vàng
                   </div>
                 )}
                 <div className="text-[11px] text-slate-500">
@@ -1271,29 +1271,24 @@ export const InvestmentView: React.FC<InvestmentViewProps> = memo(({
                 <div className="text-xs text-slate-500">Lãi / Lỗ tạm tính (PnL)</div>
                 <div
                   className={`font-mono-num font-bold text-xl ${
-                    portfolioSummary.goldPnl >= 0
+                    portfolioSummary.coinPnl >= 0
                       ? 'text-emerald-700'
                       : 'text-rose-600'
                   }`}
                 >
-                  {portfolioSummary.goldPnl >= 0 ? '+' : ''}
-                  {formatNumber(portfolioSummary.goldPnl)}V
+                  {portfolioSummary.coinPnl >= 0 ? '+' : ''}
+                  {formatNumber(portfolioSummary.coinPnl)} Xu
                 </div>
                 <div
                   className={`font-mono-num text-xs font-semibold ${
-                    portfolioSummary.goldPnl >= 0
+                    portfolioSummary.coinPnl >= 0
                       ? 'text-emerald-700'
                       : 'text-rose-600'
                   }`}
                 >
-                  {portfolioSummary.goldPnlPct >= 0 ? '+' : ''}
-                  {portfolioSummary.goldPnlPct.toFixed(2)}%
-                  {portfolioSummary.coinCost > 0 && (
-                    <span className="ml-2 text-violet-700">
-                      · LUXD: {portfolioSummary.coinPnl >= 0 ? '+' : ''}
-                      {formatNumber(portfolioSummary.coinPnl)} Xu
-                    </span>
-                  )}
+                  {portfolioSummary.coinCost > 0
+                    ? `${portfolioSummary.coinPnl >= 0 ? '+' : ''}${((portfolioSummary.coinPnl / portfolioSummary.coinCost) * 100).toFixed(2)}%`
+                    : '0.00%'}
                 </div>
               </div>
 
@@ -1307,10 +1302,10 @@ export const InvestmentView: React.FC<InvestmentViewProps> = memo(({
                   }`}
                 >
                   {investments.realizedProfit >= 0 ? '+' : ''}
-                  {formatNumber(investments.realizedProfit)}V
+                  {formatNumber(investments.realizedProfit)} Xu
                 </div>
                 <div className="text-[11px] text-slate-500 font-mono-num">
-                  Tổng vốn đã rót: {formatNumber(investments.totalInvested)}
+                  Tổng vốn đã rót: {formatNumber(investments.totalInvested)} Xu
                 </div>
               </div>
             </div>
@@ -1550,10 +1545,10 @@ export const InvestmentView: React.FC<InvestmentViewProps> = memo(({
                               {formatNumber(h.shares)}
                             </td>
                             <td className="py-3.5 px-3 text-right font-mono-num text-slate-600">
-                              {formatNumber(Math.round(h.avgBuyPrice))}V
+                              {formatNumber(Math.round(h.avgBuyPrice))} Xu
                             </td>
                             <td className="py-3.5 px-3 text-right font-mono-num font-semibold text-slate-900">
-                              {formatNumber(livePrice)}V
+                              {formatNumber(livePrice)} Xu
                             </td>
                             <td
                               className={`py-3.5 px-3 text-right font-mono-num font-bold ${
@@ -1561,7 +1556,7 @@ export const InvestmentView: React.FC<InvestmentViewProps> = memo(({
                               }`}
                             >
                               {pnl >= 0 ? '+' : ''}
-                              {formatNumber(pnl)}V ({pnlPct >= 0 ? '+' : ''}
+                              {formatNumber(pnl)} Xu ({pnlPct >= 0 ? '+' : ''}
                               {pnlPct.toFixed(1)}%)
                             </td>
                             <td className="py-3.5 px-3 text-xs whitespace-nowrap">

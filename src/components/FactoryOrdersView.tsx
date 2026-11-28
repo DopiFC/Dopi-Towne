@@ -153,7 +153,8 @@ export const FactoryOrdersView: React.FC<FactoryOrdersViewProps> = ({
                         disabled={
                           busyId === factoryDef.id ||
                           user.level < factoryDef.unlockLevel ||
-                          user.gold < factoryDef.unlockCostGold
+                          user.gold < factoryDef.unlockCostGold ||
+                          user.dopiCoins < (factoryDef.unlockCostCoins || 0)
                         }
                         onClick={async () => {
                           setBusyId(factoryDef.id);
@@ -169,7 +170,10 @@ export const FactoryOrdersView: React.FC<FactoryOrdersViewProps> = ({
                         <span>
                           Mở khóa · Lv.{factoryDef.unlockLevel} ·{' '}
                           <span className="font-mono-num">
-                            {formatNumber(factoryDef.unlockCostGold)} V
+                            {formatNumber(factoryDef.unlockCostGold)}V
+                            {factoryDef.unlockCostCoins
+                              ? ` + ${formatNumber(factoryDef.unlockCostCoins)} Xu`
+                              : ''}
                           </span>
                         </span>
                       </button>

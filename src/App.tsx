@@ -10,6 +10,7 @@ import {
   ACHIEVEMENTS,
   BOOSTERS,
   CHECKIN_REWARDS,
+  COIN_TO_CORPORATE_FUND_RATE,
   CROPS,
   EMPLOYEES,
   ENTERPRISE_CAMPAIGNS,
@@ -18,6 +19,7 @@ import {
   FACTORIES,
   FRIEND_HELP_REWARD_GOLD,
   FRIEND_WATER_REDUCTION_RATIO,
+  HEADHUNT_COST_COINS,
   HEADHUNT_COST_GOLD,
   ITEM_CATALOG,
   MAX_FRIEND_HELPS_PER_DAY,
@@ -32,13 +34,16 @@ import {
 } from './game/constants';
 import {
   applyExpAndLevelUp,
+  calculateDepartmentUpgradeCoinCost,
   calculateDepartmentUpgradeCost,
   calculateEmployeeUpgradeCost,
   calculateGrowthDurationMs,
   calculateMarketTax,
   calculateMonthlyPayroll,
+  calculatePlotCoinCost,
   calculatePlotCost,
   calculateSpecialistHireOrUpgradeCost,
+  calculateStorageUpgradeCoinCost,
   calculateStorageUpgradeCost,
   calculateVipLevel,
   calculateWealthScore,
@@ -227,10 +232,7 @@ export default function App() {
   const pushToast = useCallback(
     (type: ToastMessage['type'], message: string) => {
       const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      setToasts((prev) => [...prev.slice(-1), { id, type, message }]);
-      window.setTimeout(() => {
-        setToasts((prev) => prev.filter((t) => t.id !== id));
-      }, 3200);
+      setToasts((prev) => [...prev.slice(-3), { id, type, message }]);
     },
     []
   );
@@ -915,10 +917,16 @@ export default function App() {
           throw new Error('Bạn đã mở tối đa 30 ô đất.');
         }
         const cost = calculatePlotCost(userData.farmPlots.length);
-        if (userData.gold < cost) throw new Error(`Cần ${formatNumber(cost)} Vàng.`);
+        const coinCost = calculatePlotCoinCost(userData.farmPlots.length);
+        if (userData.gold < cost || userData.dopiCoins < coinCost) {
+          throw new Error(
+            `Cần ${formatNumber(cost)} Vàng và ${formatNumber(coinCost)} Xu DOPI.`
+          );
+        }
         await commitUserUpdate((prev) => ({
           ...prev,
           gold: prev.gold - cost,
+          dopiCoins: prev.dopiCoins - coinCost,
           farmPlots: [
             ...prev.farmPlots,
             {
@@ -932,13 +940,16 @@ export default function App() {
           ],
         }));
         soundEngine.playCoin();
-        pushToast('success', `Đã mở thêm ô đất #${userData.farmPlots.length + 1}!`);
+        pushToast(
+          'success',
+          `Đã mở thêm ô đất #${userData.farmPlots.length + 1} (-${formatNumber(cost)}V & -${formatNumber(coinCost)} Xu)!`
+        );
       } else {
         const res = await txBuyNewPlot(userData.uid);
         soundEngine.playCoin();
         pushToast(
           'success',
-          `Đã mua ô đất #${res.totalPlots} với giá ${formatNumber(res.cost)} Vàng!`
+          `Đã mua ô đất #${res.totalPlots} (-${formatNumber(res.cost)} Vàng & -${formatNumber(res.coinCost)} Xu DOPI)!`
         );
       }
     } catch (err) {
@@ -953,16 +964,20 @@ export default function App() {
     const def = FACTORIES.find((f) => f.id === factoryId);
     if (!def) return;
     try {
+      const coinCost = def.unlockCostCoins || 0;
       if (isSandboxMode) {
         if (userData.level < def.unlockLevel) {
           throw new Error(`Cần đạt Level ${def.unlockLevel}.`);
         }
-        if (userData.gold < def.unlockCostGold) {
-          throw new Error(`Cần ${formatNumber(def.unlockCostGold)} Vàng.`);
+        if (userData.gold < def.unlockCostGold || userData.dopiCoins < coinCost) {
+          throw new Error(
+            `Cần ${formatNumber(def.unlockCostGold)} Vàng và ${formatNumber(coinCost)} Xu DOPI.`
+          );
         }
         await commitUserUpdate((prev) => ({
           ...prev,
           gold: prev.gold - def.unlockCostGold,
+          dopiCoins: prev.dopiCoins - coinCost,
           factories: prev.factories.map((f) =>
             f.id === factoryId ? { ...f, unlocked: true } : f
           ),
@@ -971,7 +986,10 @@ export default function App() {
         await txUnlockFactory(userData.uid, factoryId);
       }
       soundEngine.playFanfare();
-      pushToast('success', `Đã xây dựng thành công ${def.emoji} ${def.name}!`);
+      pushToast(
+        'success',
+        `Đã xây dựng thành công ${def.emoji} ${def.name} (-${formatNumber(def.unlockCostGold)}V & -${formatNumber(coinCost)} Xu)!`
+      );
     } catch (err) {
       soundEngine.playError();
       pushToast('error', err instanceof Error ? err.message : 'Không thể mở khóa xưởng.');
@@ -1356,23 +1374,29 @@ export default function App() {
     try {
       if (isSandboxMode) {
         const cost = calculateStorageUpgradeCost(userData.storageCapacity);
-        if (userData.gold < cost) throw new Error(`Cần ${formatNumber(cost)} Vàng.`);
+        const coinCost = calculateStorageUpgradeCoinCost(userData.storageCapacity);
+        if (userData.gold < cost || userData.dopiCoins < coinCost) {
+          throw new Error(
+            `Cần ${formatNumber(cost)} Vàng và ${formatNumber(coinCost)} Xu DOPI.`
+          );
+        }
         await commitUserUpdate((prev) => ({
           ...prev,
           gold: prev.gold - cost,
+          dopiCoins: prev.dopiCoins - coinCost,
           storageCapacity: prev.storageCapacity + STORAGE_UPGRADE_STEP,
         }));
         soundEngine.playCoin();
         pushToast(
           'success',
-          `Đã nâng cấp sức chứa kho lên ${userData.storageCapacity + STORAGE_UPGRADE_STEP}!`
+          `Đã nâng cấp sức chứa kho lên ${userData.storageCapacity + STORAGE_UPGRADE_STEP} (-${formatNumber(cost)}V & -${formatNumber(coinCost)} Xu)!`
         );
       } else {
         const res = await txExpandStorage(userData.uid);
         soundEngine.playCoin();
         pushToast(
           'success',
-          `Mở rộng kho thành công lên ${res.newCapacity} ô (-${formatNumber(res.cost)} Vàng)!`
+          `Mở rộng kho thành công lên ${res.newCapacity} ô (-${formatNumber(res.cost)}V & -${formatNumber(res.coinCost)} Xu DOPI)!`
         );
       }
     } catch (err) {
@@ -1803,6 +1827,47 @@ export default function App() {
     );
   };
 
+  const handleConvertCoinsToFund = async (coinsAmount: number) => {
+    if (!userData) return;
+    const safeCoins = Math.max(1, Math.floor(coinsAmount));
+    if (userData.dopiCoins < safeCoins) {
+      soundEngine.playError();
+      pushToast('error', `Bạn không đủ ${formatNumber(safeCoins)} Xu DOPI.`);
+      return;
+    }
+
+    const addedFundGold = safeCoins * COIN_TO_CORPORATE_FUND_RATE;
+    const now = Date.now();
+
+    await commitUserUpdate((prev) => {
+      const ent = prev.enterprise ?? createInitialEnterpriseState(now);
+      const nextFund = ent.corporateFund + addedFundGold;
+      const entry: EnterpriseLedgerEntry = {
+        id: `led_coin_${now}`,
+        type: 'deposit',
+        title: `Đổi ${safeCoins} Xu DOPI bổ sung Quỹ Doanh Nghiệp`,
+        amountGold: addedFundGold,
+        isPositive: true,
+        createdAt: now,
+      };
+      return {
+        ...prev,
+        dopiCoins: prev.dopiCoins - safeCoins,
+        enterprise: {
+          ...ent,
+          corporateFund: nextFund,
+          ledger: [entry, ...ent.ledger].slice(0, 15),
+        },
+      };
+    });
+
+    soundEngine.playCoin();
+    pushToast(
+      'success',
+      `💎 Đã đổi ${formatNumber(safeCoins)} Xu DOPI nhận +${formatNumber(addedFundGold)} Vàng vào Quỹ Doanh Nghiệp!`
+    );
+  };
+
   const handleUpgradeEnterpriseDept = async (
     dept: 'rd' | 'marketing' | 'operations'
   ) => {
@@ -1822,11 +1887,15 @@ export default function App() {
       currentLv,
       bonuses.deptUpgradeDiscountPct
     );
-    if (entCurrent.corporateFund < cost) {
+    const coinCost = calculateDepartmentUpgradeCoinCost(
+      currentLv,
+      bonuses.deptUpgradeDiscountPct
+    );
+    if (entCurrent.corporateFund < cost || userData.dopiCoins < coinCost) {
       soundEngine.playError();
       pushToast(
         'error',
-        `Quỹ Doanh Nghiệp cần ít nhất ${formatNumber(cost)} Vàng để nâng cấp phòng ban này.`
+        `Cần ${formatNumber(cost)} Vàng Quỹ Doanh Nghiệp và ${formatNumber(coinCost)} Xu DOPI để nâng cấp phòng ban này.`
       );
       return;
     }
@@ -1846,7 +1915,7 @@ export default function App() {
       const entry: EnterpriseLedgerEntry = {
         id: `led_${now}`,
         type: 'dept_upgrade',
-        title: `Nâng cấp ${deptLabel} lên Lv.${currentLv + 1}`,
+        title: `Nâng cấp ${deptLabel} lên Lv.${currentLv + 1} (-${coinCost} Xu DOPI)`,
         amountGold: cost,
         isPositive: false,
         createdAt: now,
@@ -1855,6 +1924,7 @@ export default function App() {
         ...prev,
         level: expRes.level,
         exp: expRes.exp,
+        dopiCoins: prev.dopiCoins - coinCost,
         enterprise: {
           ...ent,
           corporateFund: nextFund,
@@ -1871,7 +1941,7 @@ export default function App() {
     soundEngine.playFanfare();
     pushToast(
       'success',
-      `🏢 Đã nâng cấp ${deptLabel} lên Lv.${currentLv + 1} (+1.500 Tài Phú, +150 EXP)!`
+      `🏢 Đã nâng cấp ${deptLabel} lên Lv.${currentLv + 1} (-${formatNumber(cost)}V Quỹ & -${formatNumber(coinCost)} Xu, +2.200 Tài Phú)!`
     );
   };
 
@@ -1893,11 +1963,14 @@ export default function App() {
       entCurrent.headhuntDiscountPct || 0
     );
 
-    if (entCurrent.corporateFund < costInfo.finalCost) {
+    if (
+      entCurrent.corporateFund < costInfo.finalCost ||
+      userData.dopiCoins < costInfo.coinCost
+    ) {
       soundEngine.playError();
       pushToast(
         'error',
-        `Quỹ Doanh Nghiệp cần ${formatNumber(costInfo.finalCost)} Vàng để ${
+        `Cần ${formatNumber(costInfo.finalCost)} Vàng Quỹ Doanh Nghiệp và ${formatNumber(costInfo.coinCost)} Xu DOPI để ${
           currentLv === 0 ? 'tuyển dụng' : 'đào tạo'
         } ${def.name}.`
       );
@@ -1913,8 +1986,8 @@ export default function App() {
       const nextFund = Math.max(0, ent.corporateFund - costInfo.finalCost);
       const actionTitle =
         currentLv === 0
-          ? `Tuyển dụng Chuyên gia ${def.name} (Kỹ năng: ${def.skillName})`
-          : `Đào tạo ${def.name} lên Lv.${currentLv + 1} (${def.skillName})`;
+          ? `Tuyển dụng Chuyên gia ${def.name} (-${costInfo.coinCost} Xu DOPI)`
+          : `Đào tạo ${def.name} lên Lv.${currentLv + 1} (-${costInfo.coinCost} Xu DOPI)`;
       const entry: EnterpriseLedgerEntry = {
         id: `led_spec_${now}`,
         type: 'hire_specialist',
@@ -1927,6 +2000,7 @@ export default function App() {
         ...prev,
         level: expRes.level,
         exp: expRes.exp,
+        dopiCoins: prev.dopiCoins - costInfo.coinCost,
         enterprise: {
           ...ent,
           corporateFund: nextFund,
@@ -1946,9 +2020,9 @@ export default function App() {
       'success',
       `${def.emoji} ${
         currentLv === 0 ? 'Đã tuyển dụng' : 'Đã đào tạo'
-      } ${def.name} Lv.${currentLv + 1} [Kỹ năng "${def.skillName}" kích hoạt, +${formatNumber(
+      } ${def.name} Lv.${currentLv + 1} (-${formatNumber(costInfo.finalCost)}V Quỹ & -${formatNumber(costInfo.coinCost)} Xu, +${formatNumber(
         def.wealthPerLevel
-      )} Tài Phú, +${expGain} EXP]!`
+      )} Tài Phú)!`
     );
   };
 
@@ -1956,11 +2030,14 @@ export default function App() {
     if (!userData) return;
     const now = Date.now();
     const entCurrent = userData.enterprise ?? createInitialEnterpriseState(now);
-    if (entCurrent.corporateFund < HEADHUNT_COST_GOLD) {
+    if (
+      entCurrent.corporateFund < HEADHUNT_COST_GOLD ||
+      userData.dopiCoins < HEADHUNT_COST_COINS
+    ) {
       soundEngine.playError();
       pushToast(
         'error',
-        `Quỹ Doanh Nghiệp cần ${formatNumber(HEADHUNT_COST_GOLD)} Vàng để Săn Đầu Người.`
+        `Cần ${formatNumber(HEADHUNT_COST_GOLD)} Vàng Quỹ Doanh Nghiệp và ${HEADHUNT_COST_COINS} Xu DOPI để Săn Đầu Người.`
       );
       return;
     }
@@ -1975,7 +2052,7 @@ export default function App() {
       const entry: EnterpriseLedgerEntry = {
         id: `led_hh_${now}`,
         type: 'headhunt',
-        title: `Chiến dịch Săn Đầu Người (Đàm phán giảm -${bestDiscount}% phí tuyển Chuyên gia)`,
+        title: `Chiến dịch Săn Đầu Người (-${HEADHUNT_COST_COINS} Xu DOPI, giảm -${bestDiscount}% phí tuyển Chuyên gia)`,
         amountGold: HEADHUNT_COST_GOLD,
         isPositive: false,
         createdAt: now,
@@ -1984,6 +2061,7 @@ export default function App() {
         ...prev,
         level: expRes.level,
         exp: expRes.exp,
+        dopiCoins: prev.dopiCoins - HEADHUNT_COST_COINS,
         enterprise: {
           ...ent,
           corporateFund: nextFund,
@@ -1998,7 +2076,7 @@ export default function App() {
     soundEngine.playCoin();
     pushToast(
       'success',
-      `🔍 Đã tìm được hồ sơ Chuyên gia xuất sắc: Giảm ngay -${bestDiscount}% chi phí Quỹ cho lượt Tuyển dụng / Đào tạo tiếp theo (+4% Tinh thần)!`
+      `🔍 Đã tìm được hồ sơ Chuyên gia xuất sắc: Giảm ngay -${bestDiscount}% chi phí cho lượt Tuyển dụng / Đào tạo tiếp theo (+4% Tinh thần)!`
     );
   };
 
@@ -2013,11 +2091,14 @@ export default function App() {
       500,
       Math.round(camp.costGold * (1 - bonuses.campaignCostReductionPct / 100))
     );
-    if (entCurrent.corporateFund < effectiveCost) {
+    if (
+      entCurrent.corporateFund < effectiveCost ||
+      userData.dopiCoins < camp.costCoins
+    ) {
       soundEngine.playError();
       pushToast(
         'error',
-        `Quỹ Doanh Nghiệp cần ${formatNumber(effectiveCost)} Vàng để triển khai chiến dịch này.`
+        `Cần ${formatNumber(effectiveCost)} Vàng Quỹ Doanh Nghiệp và ${formatNumber(camp.costCoins)} Xu DOPI để triển khai chiến dịch này.`
       );
       return;
     }
@@ -2030,7 +2111,7 @@ export default function App() {
       const entry: EnterpriseLedgerEntry = {
         id: `led_${now}`,
         type: 'campaign',
-        title: `Triển khai ${camp.name} (${camp.durationHours}h)`,
+        title: `Triển khai ${camp.name} (-${camp.costCoins} Xu DOPI, ${camp.durationHours}h)`,
         amountGold: effectiveCost,
         isPositive: false,
         createdAt: now,
@@ -2039,6 +2120,7 @@ export default function App() {
         ...prev,
         level: expRes.level,
         exp: expRes.exp,
+        dopiCoins: prev.dopiCoins - camp.costCoins,
         enterprise: {
           ...ent,
           corporateFund: nextFund,
@@ -2054,7 +2136,7 @@ export default function App() {
     soundEngine.playFanfare();
     pushToast(
       'success',
-      `📣 Đã kích hoạt "${camp.name}": +${camp.orderBonusPct}% Đơn NPC / +${camp.wholesaleBonusPct}% B2B trong ${camp.durationHours} giờ!`
+      `📣 Đã kích hoạt "${camp.name}" (-${formatNumber(effectiveCost)}V Quỹ & -${formatNumber(camp.costCoins)} Xu): +${camp.orderBonusPct}% Đơn NPC / +${camp.wholesaleBonusPct}% B2B!`
     );
   };
 
@@ -2487,7 +2569,7 @@ export default function App() {
         investments: {
           ...prevInv,
           npcHoldings: nextNpcHoldings,
-          realizedProfit: prevInv.realizedProfit + (isCoin ? 0 : profit),
+          realizedProfit: prevInv.realizedProfit + profit,
         },
       };
     });
@@ -2553,8 +2635,8 @@ export default function App() {
         const now = Date.now();
         const eff = getEffectiveP2PCompanyState(target, now);
         const trade = calculateBuyTrade(eff.sharePrice, safeQty, userData.vipLevel);
-        if (userData.gold < trade.totalCost) {
-          throw new Error(`Không đủ Vàng (cần ${formatNumber(trade.totalCost)}V).`);
+        if (userData.dopiCoins < trade.totalCost) {
+          throw new Error(`Không đủ Xu DOPI (cần ${formatNumber(trade.totalCost)} Xu).`);
         }
 
         setP2pCompanies((prev) =>
@@ -2572,7 +2654,7 @@ export default function App() {
           const nextShares = prevShares + safeQty;
           return {
             ...prev,
-            gold: prev.gold - trade.totalCost,
+            dopiCoins: prev.dopiCoins - trade.totalCost,
             investments: {
               ...inv,
               p2pHoldings: {
@@ -2594,7 +2676,7 @@ export default function App() {
         soundEngine.playOrder();
         pushToast(
           'success',
-          `Đã đầu tư mua ${safeQty} cổ phần ${target.businessName} (-${formatNumber(trade.totalCost)}V gồm phí ${trade.feePct}%).`
+          `Đã đầu tư mua ${safeQty} cổ phần ${target.businessName} (-${formatNumber(trade.totalCost)} Xu DOPI gồm phí ${trade.feePct}%).`
         );
         return;
       }
@@ -2603,7 +2685,7 @@ export default function App() {
       soundEngine.playOrder();
       pushToast(
         'success',
-        `Đã mua ${res.quantity} cổ phần ${res.businessName} (-${formatNumber(res.totalCost)}V gồm phí sàn).`
+        `Đã mua ${res.quantity} cổ phần ${res.businessName} (-${formatNumber(res.totalCost)} Xu DOPI gồm phí sàn).`
       );
     } catch (err) {
       soundEngine.playError();
@@ -2656,7 +2738,7 @@ export default function App() {
           else nextMap[ownerUid] = { ...holding, shares: holding.shares - safeQty };
           return {
             ...prev,
-            gold: prev.gold + trade.netProceeds,
+            dopiCoins: prev.dopiCoins + trade.netProceeds,
             investments: {
               ...prevInv,
               p2pHoldings: nextMap,
@@ -2667,7 +2749,7 @@ export default function App() {
         soundEngine.playCoin();
         pushToast(
           'success',
-          `Đã bán ${safeQty} cổ phần ${holding.businessName} thu về +${formatNumber(trade.netProceeds)} Vàng!`
+          `Đã bán ${safeQty} cổ phần ${holding.businessName} thu về +${formatNumber(trade.netProceeds)} Xu DOPI!`
         );
         return;
       }
@@ -2676,7 +2758,7 @@ export default function App() {
       soundEngine.playCoin();
       pushToast(
         'success',
-        `Đã bán ${res.quantity} cổ phần ${res.businessName} thu về +${formatNumber(res.netProceeds)} Vàng!`
+        `Đã bán ${res.quantity} cổ phần ${res.businessName} thu về +${formatNumber(res.netProceeds)} Xu DOPI!`
       );
     } catch (err) {
       soundEngine.playError();
@@ -3565,6 +3647,7 @@ export default function App() {
             onBuyVehicle={handleBuyVehicle}
             onDepositFund={handleDepositCorporateFund}
             onWithdrawFund={handleWithdrawCorporateFund}
+            onConvertCoinsToFund={handleConvertCoinsToFund}
             onUpgradeDepartment={handleUpgradeEnterpriseDept}
             onHireOrUpgradeSpecialist={handleHireOrUpgradeSpecialist}
             onHeadhuntSpecialist={handleHeadhuntSpecialist}
