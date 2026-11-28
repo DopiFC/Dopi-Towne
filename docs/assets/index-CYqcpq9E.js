@@ -42577,6 +42577,659 @@ var VipAvatarFrame = ({ avatarEmoji, vipLevel, size = "md" }) => {
 		})]
 	});
 };
+// src/components/FarmScenery.tsx
+/**
+* Pure GPU-accelerated Hay Day style scenic sky, drifting clouds, rolling hills,
+* red barn, grain silo, and spinning wooden windmill.
+* Wrapped in React.memo() with zero dynamic props so it NEVER re-renders on the
+* 1-second game loop timer.
+*/
+var FarmScenery = import_react.memo(({ variant = "hud" }) => {
+	if (variant === "auth") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		"aria-hidden": "true",
+		className: "pointer-events-none fixed inset-0 overflow-hidden select-none z-0",
+		style: { background: "linear-gradient(180deg, #6ec6f5 0%, #bfe9ff 52%, #e8f8ff 78%, #8fd669 78%, #6dbd45 100%)" },
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute top-6 right-10 sm:top-10 sm:right-20 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-[#fff7ae] to-[#facc15] shadow-[0_0_45px_rgba(250,204,21,0.65)]" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "absolute top-8 left-[6%] w-36 sm:w-48 opacity-95 animate-cloud-drift-slow",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+					viewBox: "0 0 200 70",
+					fill: "none",
+					xmlns: "http://www.w3.org/2000/svg",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "70",
+							cy: "44",
+							rx: "52",
+							ry: "18",
+							fill: "#FFFFFF"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "105",
+							cy: "34",
+							rx: "38",
+							ry: "22",
+							fill: "#FFFFFF"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "142",
+							cy: "45",
+							rx: "36",
+							ry: "16",
+							fill: "#FFFFFF"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "48",
+							cy: "40",
+							rx: "28",
+							ry: "16",
+							fill: "#FFFFFF"
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "absolute top-16 left-[48%] w-32 sm:w-44 opacity-85 animate-cloud-drift-medium",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+					viewBox: "0 0 180 64",
+					fill: "none",
+					xmlns: "http://www.w3.org/2000/svg",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "64",
+							cy: "40",
+							rx: "44",
+							ry: "15",
+							fill: "#FFFFFF"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "96",
+							cy: "30",
+							rx: "32",
+							ry: "19",
+							fill: "#FFFFFF"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "128",
+							cy: "41",
+							rx: "30",
+							ry: "14",
+							fill: "#FFFFFF"
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "absolute top-28 left-[22%] w-28 sm:w-36 opacity-75 animate-cloud-drift-SlowAlt hidden sm:block",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+					viewBox: "0 0 160 56",
+					fill: "none",
+					xmlns: "http://www.w3.org/2000/svg",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "58",
+							cy: "36",
+							rx: "38",
+							ry: "13",
+							fill: "#FFFFFF"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "88",
+							cy: "28",
+							rx: "28",
+							ry: "16",
+							fill: "#FFFFFF"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "116",
+							cy: "37",
+							rx: "26",
+							ry: "12",
+							fill: "#FFFFFF"
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "absolute inset-x-0 bottom-0 h-56 sm:h-72",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+						viewBox: "0 0 1440 320",
+						fill: "none",
+						xmlns: "http://www.w3.org/2000/svg",
+						preserveAspectRatio: "none",
+						className: "w-full h-full",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M0 175C220 110 460 125 720 168C980 210 1210 118 1440 145V320H0V175Z",
+								fill: "#88d45e"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M0 215C310 155 620 180 940 210C1160 230 1320 185 1440 195V320H0V215Z",
+								fill: "#68b83e"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								d: "M0 258C420 228 880 242 1440 250V320H0V258Z",
+								fill: "#529e2b"
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "absolute left-3 sm:left-12 bottom-12 sm:bottom-16 w-44 sm:w-64",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+							viewBox: "0 0 260 170",
+							fill: "none",
+							xmlns: "http://www.w3.org/2000/svg",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+									x: "18",
+									y: "46",
+									width: "36",
+									height: "96",
+									rx: "4",
+									fill: "#fde68a",
+									stroke: "#78350f",
+									strokeWidth: "3"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M16 48C16 30 56 30 56 48H16Z",
+									fill: "#dc2626",
+									stroke: "#7f1d1d",
+									strokeWidth: "3"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+									x1: "18",
+									y1: "72",
+									x2: "54",
+									y2: "72",
+									stroke: "#b45309",
+									strokeWidth: "2.5"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+									x1: "18",
+									y1: "98",
+									x2: "54",
+									y2: "98",
+									stroke: "#b45309",
+									strokeWidth: "2.5"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+									x1: "18",
+									y1: "122",
+									x2: "54",
+									y2: "122",
+									stroke: "#b45309",
+									strokeWidth: "2.5"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M52 74L114 34L176 74V142H52V74Z",
+									fill: "#dc2626",
+									stroke: "#591c0b",
+									strokeWidth: "3.5"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M44 77L80 46L114 30L148 46L184 77",
+									stroke: "#fff7e6",
+									strokeWidth: "5",
+									strokeLinecap: "round",
+									strokeLinejoin: "round"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M44 77L80 46L114 30L148 46L184 77",
+									stroke: "#591c0b",
+									strokeWidth: "2.5",
+									strokeLinecap: "round",
+									strokeLinejoin: "round"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+									x: "101",
+									y: "54",
+									width: "26",
+									height: "22",
+									rx: "3",
+									fill: "#fef3c7",
+									stroke: "#591c0b",
+									strokeWidth: "2.5"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M101 54L127 76M127 54L101 76",
+									stroke: "#78350f",
+									strokeWidth: "2"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+									x: "88",
+									y: "92",
+									width: "52",
+									height: "50",
+									rx: "3",
+									fill: "#991b1b",
+									stroke: "#fff7e6",
+									strokeWidth: "3"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+									x1: "114",
+									y1: "92",
+									x2: "114",
+									y2: "142",
+									stroke: "#fff7e6",
+									strokeWidth: "2.5"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M88 92L114 142M114 92L88 142M114 92L140 142M140 92L114 142",
+									stroke: "#fff7e6",
+									strokeWidth: "2"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+									x: "184",
+									y: "114",
+									width: "7",
+									height: "28",
+									rx: "2",
+									fill: "#b87a43",
+									stroke: "#593211",
+									strokeWidth: "2"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+									x: "210",
+									y: "114",
+									width: "7",
+									height: "28",
+									rx: "2",
+									fill: "#b87a43",
+									stroke: "#593211",
+									strokeWidth: "2"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+									x: "236",
+									y: "114",
+									width: "7",
+									height: "28",
+									rx: "2",
+									fill: "#b87a43",
+									stroke: "#593211",
+									strokeWidth: "2"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+									x: "180",
+									y: "120",
+									width: "66",
+									height: "5",
+									rx: "2",
+									fill: "#d69e66",
+									stroke: "#593211",
+									strokeWidth: "1.5"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+									x: "180",
+									y: "131",
+									width: "66",
+									height: "5",
+									rx: "2",
+									fill: "#d69e66",
+									stroke: "#593211",
+									strokeWidth: "1.5"
+								})
+							]
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "absolute right-4 sm:right-16 bottom-12 sm:bottom-16 w-36 h-48 sm:w-44 sm:h-56",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+							viewBox: "0 0 140 190",
+							fill: "none",
+							xmlns: "http://www.w3.org/2000/svg",
+							className: "w-full h-full",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M48 64L92 64L104 176H36L48 64Z",
+									fill: "#b87a43",
+									stroke: "#593211",
+									strokeWidth: "3.5"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									d: "M42 66C42 44 98 44 98 66H42Z",
+									fill: "#991b1b",
+									stroke: "#451a03",
+									strokeWidth: "3"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+									x1: "45",
+									y1: "95",
+									x2: "95",
+									y2: "95",
+									stroke: "#593211",
+									strokeWidth: "2.5"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+									x1: "41",
+									y1: "128",
+									x2: "99",
+									y2: "128",
+									stroke: "#593211",
+									strokeWidth: "2.5"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+									x: "59",
+									y: "142",
+									width: "22",
+									height: "34",
+									rx: "11",
+									fill: "#593211",
+									stroke: "#fde68a",
+									strokeWidth: "2"
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "absolute top-[11%] left-1/2 -translate-x-1/2 w-32 h-32 sm:w-36 sm:h-36 animate-windmill-spin",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+								viewBox: "0 0 140 140",
+								fill: "none",
+								xmlns: "http://www.w3.org/2000/svg",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+										x1: "70",
+										y1: "6",
+										x2: "70",
+										y2: "134",
+										stroke: "#593211",
+										strokeWidth: "4",
+										strokeLinecap: "round"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+										x1: "6",
+										y1: "70",
+										x2: "134",
+										y2: "70",
+										stroke: "#593211",
+										strokeWidth: "4",
+										strokeLinecap: "round"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+										x: "72",
+										y: "10",
+										width: "16",
+										height: "44",
+										rx: "3",
+										fill: "#fff7e6",
+										stroke: "#925826",
+										strokeWidth: "2.5"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+										x: "52",
+										y: "86",
+										width: "16",
+										height: "44",
+										rx: "3",
+										fill: "#fff7e6",
+										stroke: "#925826",
+										strokeWidth: "2.5"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+										x: "86",
+										y: "72",
+										width: "44",
+										height: "16",
+										rx: "3",
+										fill: "#fff7e6",
+										stroke: "#925826",
+										strokeWidth: "2.5"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+										x: "10",
+										y: "52",
+										width: "44",
+										height: "16",
+										rx: "3",
+										fill: "#fff7e6",
+										stroke: "#925826",
+										strokeWidth: "2.5"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+										cx: "70",
+										cy: "70",
+										r: "8",
+										fill: "#fbbf24",
+										stroke: "#451a03",
+										strokeWidth: "3"
+									})
+								]
+							})
+						})]
+					})
+				]
+			})
+		]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		"aria-hidden": "true",
+		className: "pointer-events-none relative w-full h-16 sm:h-20 overflow-hidden select-none border-b-2 border-[#7ac143]",
+		style: { background: "linear-gradient(180deg, #74c9f7 0%, #bce7ff 62%, #dff4ff 100%)" },
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute top-2 right-8 sm:right-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-b from-[#fff7ae] to-[#facc15] shadow-[0_0_24px_rgba(250,204,21,0.55)]" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "absolute top-2 left-[10%] w-24 sm:w-32 opacity-90 animate-cloud-drift-slow",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+					viewBox: "0 0 180 64",
+					fill: "none",
+					xmlns: "http://www.w3.org/2000/svg",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "64",
+							cy: "40",
+							rx: "44",
+							ry: "15",
+							fill: "#FFFFFF"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "96",
+							cy: "30",
+							rx: "32",
+							ry: "19",
+							fill: "#FFFFFF"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "128",
+							cy: "41",
+							rx: "30",
+							ry: "14",
+							fill: "#FFFFFF"
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "absolute top-3 left-[55%] w-20 sm:w-28 opacity-85 animate-cloud-drift-medium",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+					viewBox: "0 0 160 56",
+					fill: "none",
+					xmlns: "http://www.w3.org/2000/svg",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "58",
+							cy: "36",
+							rx: "38",
+							ry: "13",
+							fill: "#FFFFFF"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "88",
+							cy: "28",
+							rx: "28",
+							ry: "16",
+							fill: "#FFFFFF"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+							cx: "116",
+							cy: "37",
+							rx: "26",
+							ry: "12",
+							fill: "#FFFFFF"
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+				viewBox: "0 0 1440 90",
+				fill: "none",
+				xmlns: "http://www.w3.org/2000/svg",
+				preserveAspectRatio: "none",
+				className: "absolute inset-x-0 bottom-0 w-full h-10 sm:h-12",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					d: "M0 45C240 12 520 22 820 50C1080 72 1290 25 1440 36V90H0V45Z",
+					fill: "#88d45e"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					d: "M0 64C360 36 740 48 1120 68C1280 76 1380 58 1440 62V90H0V64Z",
+					fill: "#68b83e"
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "hidden sm:block absolute left-8 bottom-1 w-20 h-14",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+					viewBox: "0 0 140 100",
+					fill: "none",
+					xmlns: "http://www.w3.org/2000/svg",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+							x: "14",
+							y: "34",
+							width: "20",
+							height: "58",
+							rx: "3",
+							fill: "#fde68a",
+							stroke: "#78350f",
+							strokeWidth: "2.5"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M13 36C13 24 35 24 35 36H13Z",
+							fill: "#dc2626",
+							stroke: "#7f1d1d",
+							strokeWidth: "2.5"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M36 48L76 22L116 48V92H36V48Z",
+							fill: "#dc2626",
+							stroke: "#591c0b",
+							strokeWidth: "3"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M31 50L76 20L121 50",
+							stroke: "#fff7e6",
+							strokeWidth: "3.5",
+							strokeLinecap: "round"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+							x: "62",
+							y: "60",
+							width: "28",
+							height: "32",
+							rx: "2",
+							fill: "#991b1b",
+							stroke: "#fff7e6",
+							strokeWidth: "2"
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "absolute right-24 sm:right-40 bottom-1 w-14 h-16",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+					viewBox: "0 0 80 100",
+					fill: "none",
+					xmlns: "http://www.w3.org/2000/svg",
+					className: "w-full h-full",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M28 36H52L58 96H22L28 36Z",
+						fill: "#b87a43",
+						stroke: "#593211",
+						strokeWidth: "2.5"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M25 38C25 25 55 25 55 38H25Z",
+						fill: "#991b1b",
+						stroke: "#451a03",
+						strokeWidth: "2.5"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "absolute top-0 left-1/2 -translate-x-1/2 w-12 h-12 animate-windmill-spin",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+						viewBox: "0 0 100 100",
+						fill: "none",
+						xmlns: "http://www.w3.org/2000/svg",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+								x1: "50",
+								y1: "6",
+								x2: "50",
+								y2: "94",
+								stroke: "#593211",
+								strokeWidth: "3.5",
+								strokeLinecap: "round"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+								x1: "6",
+								y1: "50",
+								x2: "94",
+								y2: "50",
+								stroke: "#593211",
+								strokeWidth: "3.5",
+								strokeLinecap: "round"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+								x: "52",
+								y: "10",
+								width: "11",
+								height: "28",
+								rx: "2",
+								fill: "#fff7e6",
+								stroke: "#925826",
+								strokeWidth: "2"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+								x: "37",
+								y: "62",
+								width: "11",
+								height: "28",
+								rx: "2",
+								fill: "#fff7e6",
+								stroke: "#925826",
+								strokeWidth: "2"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+								x: "62",
+								y: "52",
+								width: "28",
+								height: "11",
+								rx: "2",
+								fill: "#fff7e6",
+								stroke: "#925826",
+								strokeWidth: "2"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+								x: "10",
+								y: "37",
+								width: "28",
+								height: "11",
+								rx: "2",
+								fill: "#fff7e6",
+								stroke: "#925826",
+								strokeWidth: "2"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+								cx: "50",
+								cy: "50",
+								r: "5.5",
+								fill: "#fbbf24",
+								stroke: "#451a03",
+								strokeWidth: "2.5"
+							})
+						]
+					})
+				})]
+			})
+		]
+	});
+});
+FarmScenery.displayName = "FarmScenery";
 // src/components/AuthScreen.tsx
 function translateAuthError(codeOrMessage) {
 	if (codeOrMessage.includes("auth/invalid-credential") || codeOrMessage.includes("auth/wrong-password")) return "Email hoặc mật khẩu chưa chính xác.";
@@ -42648,425 +43301,543 @@ var AuthScreen = ({ unverifiedUser, onRefreshVerification, onToast }) => {
 			setLoading(false);
 		}
 	};
-	if (unverifiedUser) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "min-h-screen bg-[#F6F9F2] flex items-center justify-center p-6",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "max-w-md w-full bg-white rounded-3xl border border-[#DCE8D4] shadow-sm p-8 space-y-5 text-center",
+	if (unverifiedUser) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "relative min-h-[100dvh] overflow-x-hidden flex items-center justify-center p-4 sm:p-6",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FarmScenery, { variant: "auth" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "relative z-10 max-w-md w-full wood-panel rounded-3xl p-3.5 sm:p-4",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "mx-auto w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "w-7 h-7" })
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-[#4a280b] border border-[#e5b582]/80"
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-					className: "text-2xl font-extrabold text-slate-900",
-					children: "Xác minh Email để bắt đầu"
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-[#4a280b] border border-[#e5b582]/80"
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-sm text-slate-600 leading-relaxed",
-					children: [
-						"Chúng tôi đã gửi liên kết xác nhận đến",
-						" ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
-							className: "text-slate-900",
-							children: unverifiedUser.email
-						}),
-						". Xác minh email giúp bảo vệ tài sản Vàng & Xu DOPI của bạn an toàn tuyệt đối."
-					]
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute bottom-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-[#4a280b] border border-[#e5b582]/80"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute bottom-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-[#4a280b] border border-[#e5b582]/80"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-col gap-2.5 pt-2",
+					className: "parchment-card rounded-2xl p-6 sm:p-7 space-y-5 text-center",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							disabled: loading,
-							onClick: async () => {
-								setLoading(true);
-								await onRefreshVerification();
-								setLoading(false);
-							},
-							className: "w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-60 cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4" }), "Tôi đã xác minh — Vào game ngay"]
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "mx-auto w-14 h-14 rounded-2xl bg-gradient-to-b from-[#fcd34d] to-[#d97706] border-2 border-[#593211] shadow-[0_3px_0_#45250a] flex items-center justify-center text-[#4a280b]",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "w-7 h-7" })
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							disabled: loading,
-							onClick: handleResendVerification,
-							className: "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition-colors cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: "w-4 h-4" }), "Gửi lại email xác minh"]
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+							className: "text-xl sm:text-2xl font-extrabold text-[#4a280b]",
+							children: "Xác minh Email để bắt đầu"
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => auth && signOut(auth),
-							className: "text-xs text-slate-500 hover:text-slate-800 pt-1 cursor-pointer",
-							children: "Đăng xuất và dùng tài khoản khác"
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "text-sm text-[#7a5028] leading-relaxed",
+							children: [
+								"Chúng tôi đã gửi liên kết xác nhận đến",
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+									className: "text-[#4a280b]",
+									children: unverifiedUser.email
+								}),
+								". Xác minh email giúp bảo vệ tài sản Vàng & Xu DOPI của bạn an toàn tuyệt đối."
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col gap-2.5 pt-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									disabled: loading,
+									onClick: async () => {
+										setLoading(true);
+										await onRefreshVerification();
+										setLoading(false);
+									},
+									className: "w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl btn-farm-green text-sm font-extrabold disabled:opacity-60 cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-4 h-4" }), "Tôi đã xác minh — Vào game ngay"]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									disabled: loading,
+									onClick: handleResendVerification,
+									className: "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl btn-farm-wood text-sm font-bold cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: "w-4 h-4" }), "Gửi lại email xác minh"]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => auth && signOut(auth),
+									className: "text-xs font-bold text-[#7a5028] hover:text-[#4a280b] pt-1 cursor-pointer underline",
+									children: "Đăng xuất và dùng tài khoản khác"
+								})
+							]
 						})
 					]
 				})
 			]
-		})
+		})]
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "min-h-screen bg-[#F6F9F2] flex items-center justify-center p-4 sm:p-8",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl border border-[#DCE8D4] shadow-sm overflow-hidden",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "lg:col-span-7 bg-[#EBF5E3] p-8 sm:p-10 flex flex-col justify-between gap-8 relative",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-3.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandCrest, { size: 54 }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-								className: "text-3xl sm:text-4xl font-extrabold text-emerald-950 tracking-tight leading-none",
-								children: "DOPI TOWNE"
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "relative min-h-[100dvh] overflow-x-hidden flex items-center justify-center p-3 sm:p-6 lg:p-8",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FarmScenery, { variant: "auth" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "relative z-10 max-w-5xl w-full wood-panel rounded-3xl p-3 sm:p-5",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 rounded-full bg-[#4a280b] border border-[#e5b582]/85 shadow-[inset_0_1px_0_rgba(255,240,214,0.5)]"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 rounded-full bg-[#4a280b] border border-[#e5b582]/85 shadow-[inset_0_1px_0_rgba(255,240,214,0.5)]"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute bottom-2.5 left-2.5 w-3 h-3 rounded-full bg-[#4a280b] border border-[#e5b582]/85 shadow-[inset_0_1px_0_rgba(255,240,214,0.5)]"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute bottom-2.5 right-2.5 w-3 h-3 rounded-full bg-[#4a280b] border border-[#e5b582]/85 shadow-[inset_0_1px_0_rgba(255,240,214,0.5)]"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "mb-3 sm:mb-4 px-3 py-2.5 rounded-2xl bg-gradient-to-b from-[#8c5222] to-[#5c300f] border-2 border-[#45250a] shadow-[inset_0_1.5px_0_rgba(255,226,184,0.35),0_3px_0_#3b1e08] flex flex-wrap items-center justify-between gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2.5 min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandCrest, {
+							size: 38,
+							className: "shrink-0"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "font-display font-black text-base sm:text-xl text-[#fff7e6] tracking-wide drop-shadow-[0_2px_0_#3b1e08] truncate",
+								children: "DOPI TOWNE — Nông Trại & Kinh Doanh Thị Trấn"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] sm:text-xs font-semibold text-[#fde68a] truncate",
+								children: "Nông trại thời gian thực · Chế biến nhà máy · Chợ P2P & Sàn chứng khoán"
+							})]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#45250a]/70 border border-[#cfa066]/50 text-xs font-extrabold text-[#fde68a]",
+						children: "🌾 Phiên bản Nông Trại 3D"
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "lg:col-span-7 parchment-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#7d471a] text-[#fff7e6] text-[11px] font-extrabold uppercase tracking-wider",
+										children: "🏡 Thị Trấn Nông Nghiệp & Tài Chính"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+										className: "text-xl sm:text-2xl font-extrabold text-[#4a280b] leading-snug",
+										children: "Xây dựng đế chế Nông Trại & Tập Đoàn DOPI của riêng bạn"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs sm:text-sm text-[#7a5028] leading-relaxed",
+										children: "Gieo trồng nông sản trên luống đất 3D màu mỡ, vận hành dây chuyền nhà máy, giao thương tự do trên Chợ P2P và đầu tư cổ phiếu doanh nghiệp."
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "hidden sm:block rounded-2xl bg-gradient-to-b from-[#bae6fd] to-[#dcfce7] border-2 border-[#b57b42] p-2.5 shadow-[inset_0_2px_6px_rgba(69,37,10,0.18)]",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+									viewBox: "0 0 560 185",
+									fill: "none",
+									xmlns: "http://www.w3.org/2000/svg",
+									className: "w-full h-auto rounded-xl",
+									"aria-hidden": "true",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+											width: "560",
+											height: "185",
+											rx: "10",
+											fill: "#93c5fd"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+											width: "560",
+											height: "130",
+											rx: "10",
+											fill: "url(#skyGrad)"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+											id: "skyGrad",
+											x1: "0",
+											y1: "0",
+											x2: "0",
+											y2: "130",
+											gradientUnits: "userSpaceOnUse",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#60a5fa" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+												offset: "1",
+												stopColor: "#e0f2fe"
+											})]
+										}) }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "492",
+											cy: "38",
+											r: "22",
+											fill: "#fde047"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+											cx: "115",
+											cy: "38",
+											rx: "34",
+											ry: "11",
+											fill: "#FFFFFF",
+											opacity: "0.95"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+											cx: "136",
+											cy: "33",
+											rx: "22",
+											ry: "10",
+											fill: "#FFFFFF"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+											cx: "325",
+											cy: "32",
+											rx: "28",
+											ry: "10",
+											fill: "#FFFFFF",
+											opacity: "0.9"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											d: "M0 128C110 88 220 96 340 124C430 144 495 110 560 116V185H0V128Z",
+											fill: "#84cc16"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											d: "M0 146C140 118 300 124 560 140V185H0V146Z",
+											fill: "#65a30d"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+											x: "44",
+											y: "68",
+											width: "24",
+											height: "62",
+											rx: "4",
+											fill: "#fde68a",
+											stroke: "#78350f",
+											strokeWidth: "2.5"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											d: "M43 70C43 56 69 56 69 70H43Z",
+											fill: "#dc2626",
+											stroke: "#7f1d1d",
+											strokeWidth: "2.5"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											d: "M66 84L112 52L158 84V134H66V84Z",
+											fill: "#dc2626",
+											stroke: "#591c0b",
+											strokeWidth: "3"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											d: "M58 86L112 48L166 86",
+											stroke: "#fff7e6",
+											strokeWidth: "4",
+											strokeLinecap: "round"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+											x: "98",
+											y: "98",
+											width: "28",
+											height: "36",
+											rx: "2",
+											fill: "#991b1b",
+											stroke: "#fff7e6",
+											strokeWidth: "2.5"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											d: "M98 98L126 134M126 98L98 134",
+											stroke: "#fff7e6",
+											strokeWidth: "1.8"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+											x: "200",
+											y: "132",
+											width: "96",
+											height: "36",
+											rx: "8",
+											fill: "#8c5222",
+											stroke: "#4d280b",
+											strokeWidth: "2.5"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+											x: "310",
+											y: "132",
+											width: "96",
+											height: "36",
+											rx: "8",
+											fill: "#8c5222",
+											stroke: "#4d280b",
+											strokeWidth: "2.5"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+											x: "420",
+											y: "132",
+											width: "96",
+											height: "36",
+											rx: "8",
+											fill: "#8c5222",
+											stroke: "#4d280b",
+											strokeWidth: "2.5"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "226",
+											cy: "144",
+											r: "8",
+											fill: "#facc15"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "248",
+											cy: "146",
+											r: "8",
+											fill: "#facc15"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "270",
+											cy: "143",
+											r: "8",
+											fill: "#facc15"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "336",
+											cy: "145",
+											r: "8",
+											fill: "#ef4444"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "358",
+											cy: "143",
+											r: "8",
+											fill: "#ef4444"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "380",
+											cy: "145",
+											r: "8",
+											fill: "#ef4444"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "446",
+											cy: "145",
+											r: "8",
+											fill: "#22c55e"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "468",
+											cy: "143",
+											r: "8",
+											fill: "#16a34a"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "490",
+											cy: "145",
+											r: "8",
+											fill: "#22c55e"
+										})
+									]
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "rounded-xl bg-[#f5e3c3]/80 border border-[#cfa066] p-2.5 flex items-start gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "w-7 h-7 rounded-lg bg-gradient-to-b from-[#4ade80] to-[#16a34a] border border-[#14532d] text-white flex items-center justify-center shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sprout, { className: "w-4 h-4" })
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "font-extrabold text-[#4a280b]",
+												children: "Nông trại thực"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[#7a5028] text-[11px] leading-tight mt-0.5",
+												children: "Cây tự chín chuẩn timestamp kể cả khi thoát game."
+											})]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "rounded-xl bg-[#f5e3c3]/80 border border-[#cfa066] p-2.5 flex items-start gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "w-7 h-7 rounded-lg bg-gradient-to-b from-[#fbbf24] to-[#d97706] border border-[#78350f] text-[#4a280b] flex items-center justify-center shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingUp, { className: "w-4 h-4" })
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "font-extrabold text-[#4a280b]",
+												children: "Chợ P2P & Đầu Tư"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[#7a5028] text-[11px] leading-tight mt-0.5",
+												children: "Buôn bán nông sản, đầu tư 6 mã cổ phiếu & IPO."
+											})]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "rounded-xl bg-[#f5e3c3]/80 border border-[#cfa066] p-2.5 flex items-start gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "w-7 h-7 rounded-lg bg-gradient-to-b from-[#60a5fa] to-[#2563eb] border border-[#1e3a8a] text-white flex items-center justify-center shrink-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-4 h-4" })
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "font-extrabold text-[#4a280b]",
+												children: "Kết bạn & VIP 20"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[#7a5028] text-[11px] leading-tight mt-0.5",
+												children: "Chat trực tuyến, tưới cây giúp bạn & đua Top."
+											})]
+										})]
+									})
+								]
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "lg:col-span-5 parchment-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between space-y-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-2 gap-2 p-1.5 rounded-xl bg-[#e9cfa8] border-2 border-[#b57b42]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setMode("login"),
+									className: `py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer transition-all ${mode === "login" ? "btn-farm-green" : "text-[#593211] hover:bg-[#fff8eb]/60"}`,
+									children: "Đăng nhập"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setMode("register"),
+									className: `py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold cursor-pointer transition-all ${mode === "register" ? "btn-farm-amber" : "text-[#593211] hover:bg-[#fff8eb]/60"}`,
+									children: "Đăng ký mới"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "text-lg sm:text-xl font-extrabold text-[#4a280b]",
+								children: mode === "login" ? "Chào mừng Chủ Trang Trại trở lại!" : "Khởi tạo Trang Trại & Doanh Nghiệp"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-sm text-emerald-800/80 font-medium mt-1",
-								children: "Nông Trại Chế Biến & Kinh Doanh Thị Trấn"
-							})] })]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-base text-slate-700 leading-relaxed max-w-lg text-balance",
-							children: "Gieo trồng nông sản theo thời gian thực, vận hành lò bánh & xưởng cà phê, chốt đơn khách thị trấn và giao thương tự do trên Chợ P2P cùng bạn bè."
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "rounded-2xl bg-white/75 border border-[#D4E6C8] p-4",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-							viewBox: "0 0 560 190",
-							fill: "none",
-							xmlns: "http://www.w3.org/2000/svg",
-							className: "w-full h-auto rounded-xl",
-							"aria-hidden": "true",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-									width: "560",
-									height: "190",
-									rx: "12",
-									fill: "#E0F2FE"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "485",
-									cy: "42",
-									r: "24",
-									fill: "#FDE047"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
-									cx: "110",
-									cy: "42",
-									rx: "34",
-									ry: "12",
-									fill: "#FFFFFF",
-									opacity: "0.9"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
-									cx: "132",
-									cy: "37",
-									rx: "22",
-									ry: "10",
-									fill: "#FFFFFF",
-									opacity: "0.95"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
-									cx: "320",
-									cy: "34",
-									rx: "28",
-									ry: "10",
-									fill: "#FFFFFF",
-									opacity: "0.85"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M0 135C110 92 220 98 340 128C430 148 495 112 560 120V190H0V135Z",
-									fill: "#86EFAC"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M0 150C140 120 300 128 560 144V190H0V150Z",
-									fill: "#4ADE80"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-									x: "74",
-									y: "88",
-									width: "66",
-									height: "48",
-									rx: "3",
-									fill: "#EA580C",
-									stroke: "#7C2D12",
-									strokeWidth: "2.5"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M64 92L107 60L150 92",
-									stroke: "#9A3412",
-									strokeWidth: "5",
-									strokeLinecap: "round",
-									strokeLinejoin: "round"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-									x: "96",
-									y: "106",
-									width: "22",
-									height: "30",
-									rx: "2",
-									fill: "#FEF3C7",
-									stroke: "#7C2D12",
-									strokeWidth: "2"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									d: "M96 106L118 136M118 106L96 136",
-									stroke: "#9A3412",
-									strokeWidth: "1.5"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-									x: "148",
-									y: "76",
-									width: "26",
-									height: "60",
-									rx: "12",
-									fill: "#FDE68A",
-									stroke: "#B45309",
-									strokeWidth: "2"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-									x: "220",
-									y: "138",
-									width: "74",
-									height: "32",
-									rx: "8",
-									fill: "#B48358",
-									stroke: "#78502D",
-									strokeWidth: "2"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-									x: "308",
-									y: "138",
-									width: "74",
-									height: "32",
-									rx: "8",
-									fill: "#B48358",
-									stroke: "#78502D",
-									strokeWidth: "2"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-									x: "396",
-									y: "138",
-									width: "74",
-									height: "32",
-									rx: "8",
-									fill: "#B48358",
-									stroke: "#78502D",
-									strokeWidth: "2"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "242",
-									cy: "146",
-									r: "8",
-									fill: "#FACC15"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "262",
-									cy: "148",
-									r: "8",
-									fill: "#FACC15"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "278",
-									cy: "145",
-									r: "7",
-									fill: "#FACC15"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "330",
-									cy: "148",
-									r: "7",
-									fill: "#EF4444"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "352",
-									cy: "146",
-									r: "7",
-									fill: "#EF4444"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "422",
-									cy: "148",
-									r: "7",
-									fill: "#16A34A"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
-									cx: "445",
-									cy: "146",
-									r: "8",
-									fill: "#15803D"
-								})
-							]
-						})
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-700",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-start gap-2.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sprout, { className: "w-4 h-4 text-emerald-700 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "font-semibold text-slate-900",
-									children: "Nông trại thời gian thực"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-slate-600 mt-0.5",
-									children: "Tính chín chuẩn timestamp ngay cả khi thoát trang."
-								})] })]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-start gap-2.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "w-4 h-4 text-amber-700 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "font-semibold text-slate-900",
-									children: "Chợ P2P & VIP 1–10"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-slate-600 mt-0.5",
-									children: "Giao dịch an toàn bằng Firestore Transaction."
-								})] })]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-start gap-2.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-4 h-4 text-sky-700 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "font-semibold text-slate-900",
-									children: "Kết bạn & Tưới cây"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-slate-600 mt-0.5",
-									children: "Ghé thăm nông trại bạn bè, nhận thưởng mỗi ngày."
-								})] })]
-							})
-						]
-					})
-				]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "lg:col-span-5 p-8 sm:p-10 flex flex-col justify-center space-y-6",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						className: "text-2xl font-bold text-slate-900",
-						children: mode === "login" ? "Đăng nhập nông trại" : "Tạo tài khoản mới"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-sm text-slate-500 mt-1",
-						children: "Dữ liệu tài sản & tiến độ được đồng bộ trực tiếp trên Cloud Firestore."
-					})] }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						disabled: loading,
-						onClick: handleGoogleLogin,
-						className: "w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-800 text-sm font-semibold hover:bg-slate-50 active:scale-[0.99] transition-all disabled:opacity-60 cursor-pointer shadow-xs",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-							className: "w-5 h-5",
-							viewBox: "0 0 24 24",
-							"aria-hidden": "true",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									fill: "#4285F4",
-									d: "M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									fill: "#34A853",
-									d: "M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									fill: "#FBBC05",
-									d: "M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-									fill: "#EA4335",
-									d: "M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
-								})
-							]
-						}), "Tiếp tục bằng Google"]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-3 text-xs text-slate-400",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-px flex-1 bg-slate-200" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "hoặc dùng Email & Mật khẩu" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-px flex-1 bg-slate-200" })
-						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-						onSubmit: handleEmailSubmit,
-						className: "space-y-4",
-						children: [
-							mode === "register" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-1.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-									htmlFor: "auth-display-name",
-									className: "block text-xs font-semibold text-slate-700",
-									children: "Tên chủ trang trại"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "relative",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										id: "auth-display-name",
-										type: "text",
-										maxLength: 32,
-										value: displayName,
-										onChange: (e) => setDisplayName(e.target.value),
-										placeholder: "Ví dụ: Minh Khang",
-										className: "w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FAFDF8] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500"
-									})]
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-1.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-									htmlFor: "auth-email",
-									className: "block text-xs font-semibold text-slate-700",
-									children: "Email tài khoản"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "relative",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										id: "auth-email",
-										type: "email",
-										required: true,
-										value: email,
-										onChange: (e) => setEmail(e.target.value),
-										placeholder: "tenban@gmail.com",
-										className: "w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FAFDF8] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500"
-									})]
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-1.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-									htmlFor: "auth-password",
-									className: "block text-xs font-semibold text-slate-700",
-									children: "Mật khẩu"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "relative",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										id: "auth-password",
-										type: "password",
-										required: true,
-										minLength: 6,
-										value: password,
-										onChange: (e) => setPassword(e.target.value),
-										placeholder: "Tối thiểu 6 ký tự",
-										className: "w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FAFDF8] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500"
-									})]
-								})]
-							}),
+								className: "text-xs text-[#7a5028] mt-0.5",
+								children: "Đồng bộ tài sản thời gian thực qua Cloud Firestore an toàn."
+							})] }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "submit",
+								type: "button",
 								disabled: loading,
-								className: "w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 active:scale-[0.99] transition-all disabled:opacity-60 cursor-pointer",
-								children: [mode === "login" ? "Vào DOPI TOWNE" : "Đăng ký & Nhận nông trại", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-4 h-4" })]
+								onClick: handleGoogleLogin,
+								className: "w-full flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl btn-farm-wood text-sm font-extrabold disabled:opacity-60 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+									className: "w-5 h-5 shrink-0",
+									viewBox: "0 0 24 24",
+									"aria-hidden": "true",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											fill: "#4285F4",
+											d: "M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											fill: "#34A853",
+											d: "M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											fill: "#FBBC05",
+											d: "M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+											fill: "#EA4335",
+											d: "M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+										})
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tiếp tục bằng Google" })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2.5 text-[11px] font-bold text-[#925826]",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-0.5 flex-1 bg-[#dec096]" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "hoặc dùng Email & Mật khẩu" }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-0.5 flex-1 bg-[#dec096]" })
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+								onSubmit: handleEmailSubmit,
+								className: "space-y-3",
+								children: [
+									mode === "register" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											htmlFor: "auth-display-name",
+											className: "block text-xs font-extrabold text-[#4a280b]",
+											children: "Tên chủ trang trại / Doanh nghiệp"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "relative",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "w-4 h-4 text-[#925826] absolute left-3.5 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												id: "auth-display-name",
+												type: "text",
+												maxLength: 32,
+												value: displayName,
+												onChange: (e) => setDisplayName(e.target.value),
+												placeholder: "Ví dụ: Nông Trại Nắng Mai",
+												className: "w-full pl-10 pr-3.5 py-2.5 rounded-xl border-2 border-[#c98f50] bg-[#fffdf8] text-sm font-semibold text-[#4a280b] placeholder:text-[#b08556] focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-[#8c5222]"
+											})]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											htmlFor: "auth-email",
+											className: "block text-xs font-extrabold text-[#4a280b]",
+											children: "Email tài khoản"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "relative",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "w-4 h-4 text-[#925826] absolute left-3.5 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												id: "auth-email",
+												type: "email",
+												required: true,
+												value: email,
+												onChange: (e) => setEmail(e.target.value),
+												placeholder: "tenban@gmail.com",
+												className: "w-full pl-10 pr-3.5 py-2.5 rounded-xl border-2 border-[#c98f50] bg-[#fffdf8] text-sm font-semibold text-[#4a280b] placeholder:text-[#b08556] focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-[#8c5222]"
+											})]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											htmlFor: "auth-password",
+											className: "block text-xs font-extrabold text-[#4a280b]",
+											children: "Mật khẩu"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "relative",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-4 h-4 text-[#925826] absolute left-3.5 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												id: "auth-password",
+												type: "password",
+												required: true,
+												minLength: 6,
+												value: password,
+												onChange: (e) => setPassword(e.target.value),
+												placeholder: "Tối thiểu 6 ký tự",
+												className: "w-full pl-10 pr-3.5 py-2.5 rounded-xl border-2 border-[#c98f50] bg-[#fffdf8] text-sm font-semibold text-[#4a280b] placeholder:text-[#b08556] focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-[#8c5222]"
+											})]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "submit",
+										disabled: loading,
+										className: "w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl btn-farm-green text-sm font-extrabold disabled:opacity-60 cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: mode === "login" ? "Vào DOPI TOWNE" : "Đăng ký & Nhận nông trại" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-4 h-4" })]
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2 text-[11px] font-semibold text-[#7a5028] pt-2 border-t border-[#dec096]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-4 h-4 text-emerald-700 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Bảo mật tài khoản bằng Firebase Auth · Không lo mất dữ liệu." })]
 							})
 						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between text-xs text-slate-600 pt-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: mode === "login" ? "Chưa có trang trại?" : "Đã có tài khoản?" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => setMode(mode === "login" ? "register" : "login"),
-							className: "font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer",
-							children: mode === "login" ? "Đăng ký tài khoản" : "Chuyển sang đăng nhập"
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 text-[11px] text-slate-500 pt-2 border-t border-slate-100",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-4 h-4 text-emerald-600 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Yêu cầu đăng nhập để bảo vệ dữ liệu. Không hỗ trợ chơi ẩn danh." })]
-					})
-				]
-			})]
-		})
+					})]
+				})
+			]
+		})]
 	});
 };
 // src/components/BusinessView.tsx
@@ -45588,31 +46359,33 @@ var FarmPlotCard = import_react.memo(({ plot, nowMs, isInspected, onSelect }) =>
 		type: "button",
 		onClick: () => onSelect(plot),
 		"aria-label": !crop ? `Ô đất ${plot.id + 1}: Trống, bấm để gieo hạt` : isReady ? `Ô đất ${plot.id + 1}: ${crop.name} đã chín, bấm để thu hoạch` : `Ô đất ${plot.id + 1}: ${crop.name} đang lớn, còn ${formatTimeRemaining(remainingMs)}`,
-		className: `relative rounded-2xl p-3.5 text-left transition-all cursor-pointer flex flex-col justify-between min-h-[142px] border-2 ${!crop ? "bg-[#D6B48C] border-[#B99265] hover:bg-[#CFA87A] text-amber-950" : isReady ? "bg-[#FFFDF0] border-emerald-500 shadow-sm hover:-translate-y-0.5" : isInspected ? "bg-[#C49A6C] border-sky-500 ring-2 ring-sky-400/35 text-white" : "bg-[#C49A6C] border-[#9B7248] hover:border-[#7E5A35] text-white"}`,
+		className: `touch-manipulation relative rounded-2xl p-3.5 text-left transition-transform duration-100 cursor-pointer flex flex-col justify-between min-h-[146px] select-none active:translate-y-[2px] ${!crop ? "plot-soil-empty text-[#fff7e6] hover:brightness-105" : isReady ? "plot-soil-ready text-[#fff7e6] hover:brightness-105" : isInspected ? "plot-soil-growing ring-3 ring-[#38bdf8] text-white" : "plot-soil-growing text-[#fff7e6] hover:brightness-105"}`,
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center justify-between gap-1 text-[11px] font-mono-num",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: !crop ? "text-amber-900/70" : isReady ? "text-slate-500" : "text-amber-100/80",
+					className: "px-1.5 py-0.5 rounded-md bg-[#45250a]/80 border border-[#cfa066]/55 text-[#fde68a] font-extrabold leading-none",
 					children: ["#", plot.id + 1]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-1",
 					children: [
 						plot.yieldBoosted && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "px-1 py-0.5 rounded bg-black/35 text-xs leading-none",
 							title: "Nước tưới dinh dưỡng (+25% sản lượng)",
 							children: "💧"
 						}),
 						plot.mutationBoosted && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "px-1 py-0.5 rounded bg-black/35 text-xs leading-none",
 							title: "Thuốc đột biến vàng (20% x3 Vàng)",
 							children: "🧬"
 						}),
 						plot.wateredBy && !isReady && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "inline-flex items-center text-sky-100",
+							className: "inline-flex items-center px-1 py-0.5 rounded bg-sky-900/70 text-sky-200",
 							title: "Bạn bè đã tưới nước",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Droplets, { className: "w-3.5 h-3.5 text-sky-200" })
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Droplets, { className: "w-3.5 h-3.5 text-sky-300" })
 						}),
 						isReady && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "font-sans font-bold text-emerald-700",
+							className: "px-2 py-0.5 rounded-full bg-gradient-to-b from-[#fde047] to-[#eab308] border border-[#713f12] font-sans font-extrabold text-[11px] text-[#451a03] shadow-xs leading-none",
 							children: "Thu hoạch!"
 						})
 					]
@@ -45621,38 +46394,38 @@ var FarmPlotCard = import_react.memo(({ plot, nowMs, isInspected, onSelect }) =>
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "my-2 flex flex-col items-center justify-center",
 				children: !crop ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-col items-center text-amber-950/70",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sprout, { className: "w-6 h-6 mb-1" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-xs font-semibold",
+					className: "flex flex-col items-center text-[#fde68a] drop-shadow-[0_1px_1px_rgba(0,0,0,0.65)]",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sprout, { className: "w-6 h-6 mb-1 text-[#a3e635]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "text-xs font-extrabold",
 						children: "Bấm gieo hạt"
 					})]
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: `text-4xl leading-none select-none ${isReady ? "animate-float-gentle" : ""}`,
+					className: `text-4xl leading-none select-none drop-shadow-[0_3px_3px_rgba(0,0,0,0.45)] ${isReady ? "animate-float-gentle" : ""}`,
 					role: "img",
 					"aria-hidden": "true",
 					children: stageEmoji
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: `text-xs font-bold mt-1.5 truncate max-w-full ${isReady ? "text-slate-900" : "text-amber-50"}`,
+					className: `text-xs font-extrabold mt-1.5 px-2 py-0.5 rounded-md truncate max-w-full ${isReady ? "bg-[#451a03]/85 text-[#fef08a] border border-[#facc15]/60" : "bg-black/35 text-[#fff7e6]"}`,
 					children: crop.name
 				})] })
 			}),
 			crop ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "space-y-1",
+				className: "space-y-1 bg-black/40 rounded-xl px-2 py-1.5 border border-white/15",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "w-full h-1.5 rounded-full bg-black/20 overflow-hidden",
+					className: "w-full h-1.5 rounded-full bg-black/50 overflow-hidden",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: `h-full rounded-full transition-all duration-300 ${isReady ? "bg-emerald-500" : "bg-amber-300"}`,
+						className: `h-full rounded-full transition-all duration-300 ${isReady ? "bg-gradient-to-r from-[#4ade80] to-[#22c55e]" : "bg-gradient-to-r from-[#fcd34d] to-[#f59e0b]"}`,
 						style: { width: `${progressPct}%` }
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `flex items-center justify-between text-[11px] font-mono-num ${isReady ? "text-emerald-700 font-semibold" : "text-amber-50"}`,
+					className: `flex items-center justify-between text-[11px] font-mono-num font-bold ${isReady ? "text-[#86efac]" : "text-[#fef3c7]"}`,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 						className: "inline-flex items-center gap-1",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Timer, { className: "w-3 h-3" }), formatTimeRemaining(remainingMs)]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [progressPct, "%"] })]
 				})]
 			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "text-[11px] text-center text-amber-950/60",
+				className: "text-[11px] font-bold text-center text-[#fdedc8]/90 bg-black/25 rounded-lg py-0.5",
 				children: "Đất màu mỡ sẵn sàng"
 			})
 		]
@@ -45702,122 +46475,131 @@ var FarmView = ({ user, nowMs, onPlantPlot, onHarvestPlot, onHarvestAll, onUseBo
 		onPlantPlot,
 		selectedCropId
 	]);
+	const handleUnlockNextPlot = async () => {
+		if (buyingPlot || !canBuyMorePlots || user.gold < nextPlotCost || user.dopiCoins < nextPlotCoinCost) return;
+		setBuyingPlot(true);
+		try {
+			await onBuyPlot();
+		} finally {
+			setBuyingPlot(false);
+		}
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-6",
+		className: "space-y-5",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "bg-white rounded-2xl border border-[#DCE7D3] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-					className: "text-xl sm:text-2xl font-bold text-slate-900",
-					children: "Cánh Đồng Nông Trại"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 mt-1",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-							"Đất canh tác:",
-							" ",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", {
-								className: "font-mono-num text-slate-800",
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "wood-panel rounded-2xl p-2.5 sm:p-3",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "parchment-card rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+						className: "text-xl sm:text-2xl font-extrabold text-[#4a280b]",
+						children: "Cánh Đồng Nông Trại"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#7a5028] mt-1 font-medium",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								"Đất canh tác:",
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", {
+									className: "font-mono-num text-[#4a280b]",
+									children: [
+										user.farmPlots.length,
+										"/",
+										30
+									]
+								})
+							] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								children: "·"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								"VIP ",
+								user.vipLevel,
+								":",
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", {
+									className: "text-emerald-700",
+									children: [
+										"-",
+										vipPerks.growthReductionPct,
+										"% thời gian chín"
+									]
+								})
+							] }),
+							autoSprinklerActive && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								children: "·"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-sky-700 font-bold font-mono-num",
 								children: [
-									user.farmPlots.length,
-									"/",
-									30
+									"🚿 Tưới tự động (-15%):",
+									" ",
+									formatTimeRemaining(user.autoWaterUntil - nowMs)
 								]
-							})
-						] }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							"aria-hidden": "true",
-							children: "·"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-							"VIP ",
-							user.vipLevel,
-							":",
-							" ",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", {
-								className: "text-emerald-700",
+							})] }),
+							bonuses.autoHarvestEnabled && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								children: "·"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-emerald-700 font-bold",
+								children: "🧑‍🌾 Tự thu hoạch: Bật"
+							})] }),
+							bonuses.extraYieldChancePct > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								children: "·"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-amber-700 font-bold font-mono-num",
 								children: [
-									"-",
-									vipPerks.growthReductionPct,
-									"% thời gian chín"
+									"👩‍🔬 +",
+									bonuses.extraYieldChancePct,
+									"% thu đôi"
 								]
-							})
-						] }),
-						autoSprinklerActive && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							"aria-hidden": "true",
-							children: "·"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: "text-sky-700 font-semibold font-mono-num",
-							children: ["🚿 Tưới tự động (-15%): ", formatTimeRemaining(user.autoWaterUntil - nowMs)]
-						})] }),
-						bonuses.autoHarvestEnabled && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							"aria-hidden": "true",
-							children: "·"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-emerald-700 font-semibold",
-							children: "🧑‍🌾 Tự thu hoạch: Bật"
-						})] }),
-						bonuses.extraYieldChancePct > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							"aria-hidden": "true",
-							children: "·"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: "text-amber-700 font-semibold font-mono-num",
-							children: [
-								"👩‍🔬 +",
-								bonuses.extraYieldChancePct,
-								"% thu đôi"
-							]
-						})] })
-					]
-				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center gap-2.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						disabled: !vipPerks.harvestAllUnlocked || readyPlotsCount === 0,
-						onClick: onHarvestAll,
-						title: vipPerks.harvestAllUnlocked ? "Thu hoạch toàn bộ ô đất đã chín" : "Mở khóa từ VIP 4 trở lên",
-						className: `inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${vipPerks.harvestAllUnlocked && readyPlotsCount > 0 ? "bg-emerald-600 text-white hover:bg-emerald-700" : "bg-slate-100 text-slate-400 cursor-not-allowed"}`,
-						children: [vipPerks.harvestAllUnlocked ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Thu hoạch tất cả", vipPerks.harvestAllUnlocked ? readyPlotsCount > 0 ? ` (${readyPlotsCount})` : "" : " (VIP 4)"] })]
-					}), canBuyMorePlots && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						disabled: buyingPlot || user.gold < nextPlotCost || user.dopiCoins < nextPlotCoinCost,
-						onClick: async () => {
-							setBuyingPlot(true);
-							try {
-								await onBuyPlot();
-							} finally {
-								setBuyingPlot(false);
-							}
-						},
-						className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 text-white text-sm font-semibold hover:bg-amber-600 transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-							"Mở ô đất #",
-							user.farmPlots.length + 1,
-							" ·",
-							" ",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "font-mono-num",
-								children: [
-									formatNumber(nextPlotCost),
-									"V + ",
-									formatNumber(nextPlotCoinCost),
-									" Xu"
-								]
-							})
-						] })]
+							})] })
+						]
+					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center gap-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							disabled: !vipPerks.harvestAllUnlocked || readyPlotsCount === 0,
+							onClick: onHarvestAll,
+							title: vipPerks.harvestAllUnlocked ? "Thu hoạch toàn bộ ô đất đã chín" : "Mở khóa từ VIP 4 trở lên",
+							className: `inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer ${vipPerks.harvestAllUnlocked && readyPlotsCount > 0 ? "btn-farm-green" : "btn-farm-wood opacity-55 cursor-not-allowed"}`,
+							children: [vipPerks.harvestAllUnlocked ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Thu hoạch tất cả", vipPerks.harvestAllUnlocked ? readyPlotsCount > 0 ? ` (${readyPlotsCount})` : "" : " (VIP 4)"] })]
+						}), canBuyMorePlots && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							disabled: buyingPlot || user.gold < nextPlotCost || user.dopiCoins < nextPlotCoinCost,
+							onClick: handleUnlockNextPlot,
+							className: "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-farm-amber text-xs sm:text-sm font-extrabold disabled:opacity-50 whitespace-nowrap cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								"Mở ô đất #",
+								user.farmPlots.length + 1,
+								" ·",
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "font-mono-num",
+									children: [
+										formatNumber(nextPlotCost),
+										"V + ",
+										formatNumber(nextPlotCoinCost),
+										" Xu"
+									]
+								})
+							] })]
+						})]
 					})]
-				})]
+				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 				"aria-label": "Chọn hạt giống để gieo",
 				className: "space-y-2.5",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-slate-600 px-1",
+					className: "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs px-1",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "font-semibold text-slate-800",
-						children: "1. Chọn hạt giống muốn gieo — sau đó bấm vào ô đất trống"
+						className: "font-extrabold text-[#4a280b] bg-[#f5e3c3] border border-[#cfa066] px-2.5 py-1 rounded-lg",
+						children: "🌱 1. Chọn hạt giống muốn gieo — sau đó bấm vào ô đất trống"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "text-slate-500",
+						className: "font-semibold text-[#7a5028]",
 						children: "Giá hạt giống trừ trực tiếp bằng Vàng · Hạt quý mở khóa tới Lv.25"
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -45831,33 +46613,33 @@ var FarmView = ({ user, nowMs, onPlantPlot, onHarvestPlot, onHarvestAll, onUseBo
 							type: "button",
 							disabled: locked,
 							onClick: () => setSelectedCropId(crop.id),
-							className: `text-left p-3 rounded-2xl border transition-all cursor-pointer ${locked ? "bg-slate-50 border-slate-200 opacity-60 cursor-not-allowed" : selected ? "bg-[#EAF7E1] border-emerald-600 ring-2 ring-emerald-500/25 shadow-xs" : "bg-white border-[#DCE7D3] hover:border-emerald-400"}`,
+							className: `touch-manipulation text-left p-3 rounded-2xl transition-all cursor-pointer select-none ${locked ? "bg-[#efe4d2] border-2 border-[#c9b18e] opacity-60 cursor-not-allowed" : selected ? "bg-gradient-to-b from-[#ecfdf5] to-[#bbf7d0] border-2 border-[#16a34a] ring-3 ring-[#22c55e]/35 shadow-[0_4px_0_#15803d]" : "parchment-card hover:brightness-[1.02] active:translate-y-[2px]"}`,
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-2xl leading-none",
+										className: "text-2xl leading-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]",
 										role: "img",
 										"aria-hidden": "true",
 										children: crop.emoji
 									}), locked ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500",
+										className: "inline-flex items-center gap-1 text-[11px] font-extrabold text-[#7a5028] bg-[#e2cdb0] px-1.5 py-0.5 rounded-md",
 										children: [
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-3 h-3" }),
 											"Lv.",
 											crop.unlockLevel
 										]
 									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "font-mono-num text-xs font-bold text-amber-700",
+										className: "font-mono-num text-xs font-extrabold text-[#92400e] bg-[#fef3c7] border border-[#f59e0b]/50 px-1.5 py-0.5 rounded-md",
 										children: [formatNumber(crop.seedPrice), " V"]
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "font-semibold text-sm text-slate-900 mt-2 truncate",
+									className: "font-extrabold text-sm text-[#4a280b] mt-2 truncate",
 									children: crop.name
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between text-[11px] text-slate-500 mt-1 font-mono-num",
+									className: "flex items-center justify-between text-[11px] text-[#7a5028] mt-1 font-mono-num font-bold",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatTimeRemaining(effectiveMs) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: "text-emerald-700",
 										children: [
@@ -45873,26 +46655,66 @@ var FarmView = ({ user, nowMs, onPlantPlot, onHarvestPlot, onHarvestAll, onUseBo
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-3xl bg-[#E3F2D6] border border-[#C8E2B4] p-4 sm:p-6 space-y-5",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4",
-					children: user.farmPlots.map((plot) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FarmPlotCard, {
+				className: "rounded-3xl farm-field-fence p-4 sm:p-6 space-y-5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4",
+					children: [user.farmPlots.map((plot) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FarmPlotCard, {
 						plot,
 						nowMs,
 						isInspected: inspectPlotId === plot.id,
 						onSelect: handlePlotClick
-					}, plot.id))
+					}, plot.id)), canBuyMorePlots && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "plot-soil-locked rounded-2xl p-3.5 flex flex-col justify-between min-h-[146px] text-[#fff7e6] select-none",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between text-[11px] font-mono-num",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "px-1.5 py-0.5 rounded-md bg-[#45250a]/75 border border-[#cfa066]/45 text-[#fde68a] font-extrabold leading-none",
+									children: ["#", user.farmPlots.length + 1]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#45250a]/75 text-[#fde68a] text-[10px] font-extrabold",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-3 h-3" }), "Đất hoang"]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "my-1.5 flex flex-col items-center justify-center text-center",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-2xl leading-none mb-1",
+									"aria-hidden": "true",
+									children: "🪵"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "text-xs font-extrabold text-[#fff7e6] drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]",
+									children: ["Mở rộng ô đất #", user.farmPlots.length + 1]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: buyingPlot || user.gold < nextPlotCost || user.dopiCoins < nextPlotCoinCost,
+								onClick: handleUnlockNextPlot,
+								className: "w-full py-1.5 px-2 rounded-xl btn-farm-amber text-[11px] font-extrabold font-mono-num flex items-center justify-center gap-1 disabled:opacity-55 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "truncate",
+									children: [
+										formatNumber(nextPlotCost),
+										"V + ",
+										formatNumber(nextPlotCoinCost),
+										" Xu"
+									]
+								})]
+							})
+						]
+					})]
 				}), inspectedPlot && inspectedPlot.cropId && inspectedPlot.readyAt && inspectedPlot.readyAt > nowMs && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "bg-white rounded-2xl border border-[#DCE7D3] p-4 space-y-3",
+					className: "parchment-card rounded-2xl p-4 space-y-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-wrap items-center justify-between gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-xl",
+								className: "w-10 h-10 rounded-xl bg-[#f5e3c3] border-2 border-[#b57b42] flex items-center justify-center text-xl",
 								children: CROPS.find((c) => c.id === inspectedPlot.cropId)?.emoji
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-sm font-bold text-slate-900",
+								className: "text-sm font-extrabold text-[#4a280b]",
 								children: [
 									"Chăm sóc & Bón phân · Ô đất #",
 									inspectedPlot.id + 1,
@@ -45901,13 +46723,17 @@ var FarmView = ({ user, nowMs, onPlantPlot, onHarvestPlot, onHarvestAll, onUseBo
 									")"
 								]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-xs text-slate-500 font-mono-num",
-								children: ["Còn lại: ", formatTimeRemaining(inspectedPlot.readyAt - nowMs)]
+								className: "text-xs text-[#7a5028] font-mono-num font-bold",
+								children: [
+									"Còn lại:",
+									" ",
+									formatTimeRemaining(inspectedPlot.readyAt - nowMs)
+								]
 							})] })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: () => setInspectPlotId(null),
-							className: "px-3 py-1.5 rounded-xl text-xs font-medium text-slate-500 hover:bg-slate-100 cursor-pointer",
+							className: "px-3 py-1.5 rounded-xl btn-farm-wood text-xs font-extrabold cursor-pointer",
 							children: "Đóng"
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -45922,8 +46748,8 @@ var FarmView = ({ user, nowMs, onPlantPlot, onHarvestPlot, onHarvestAll, onUseBo
 									await onUseBooster(inspectedPlot.id, booster.id);
 									if (booster.speedReductionPercent >= 100) setInspectPlotId(null);
 								},
-								className: "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs font-semibold hover:bg-emerald-100 transition-colors disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Zap, { className: "w-3.5 h-3.5 text-emerald-700" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								className: "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl btn-farm-green text-xs font-extrabold disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Zap, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 									booster.emoji,
 									" ",
 									booster.name,
@@ -46875,12 +47701,12 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 		setMenuOpen(false);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-		className: "bg-white border-b border-[#DCE7D3] shadow-[0_1px_2px_rgba(20,50,20,0.04)] sticky top-0 z-30",
+		className: "sticky top-0 z-40 border-b-[3px] border-[#45250a] shadow-[0_4px_0_#45250a,0_10px_20px_rgba(45,22,5,0.28)] dopi-wood-toast",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "max-w-7xl mx-auto px-4 sm:px-6",
+				className: "max-w-7xl mx-auto px-3 sm:px-6",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "py-2.5 flex flex-wrap items-center justify-between gap-3",
+					className: "py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-3",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-2 sm:gap-2.5 min-w-0",
@@ -46890,21 +47716,18 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 									onClick: handleToggleMenu,
 									"aria-expanded": menuOpen,
 									"aria-label": "Mở menu điều hướng",
-									className: "touch-manipulation relative inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 rounded-xl border-2 border-[#593211] text-[#fff7e6] text-xs sm:text-sm font-extrabold dopi-wood-menu-btn hover:brightness-105 active:translate-y-[2px] transition-all duration-100 cursor-pointer shrink-0 select-none",
+									className: "touch-manipulation relative inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-xl border-2 border-[#45250a] text-[#4a280b] text-xs sm:text-sm font-extrabold btn-farm-amber cursor-pointer shrink-0 select-none",
 									children: [
-										menuOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4 shrink-0 text-[#fde68a]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Menu, { className: "w-4 h-4 shrink-0 text-[#fde68a]" }),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]",
-											children: "Menu"
-										}),
+										menuOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4 shrink-0 text-[#4a280b]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Menu, { className: "w-4 h-4 shrink-0 text-[#4a280b]" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Menu" }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "inline-flex items-center gap-1 pl-1.5 sm:pl-2 ml-0.5 border-l border-[#d69e66]/55 text-xs font-bold text-[#fef3c7]",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ActiveIcon, { className: "w-3.5 h-3.5 shrink-0 text-[#fde68a]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "max-w-[92px] sm:max-w-[125px] truncate drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]",
+											className: "inline-flex items-center gap-1 pl-1.5 sm:pl-2 ml-0.5 border-l border-[#78350f]/35 text-xs font-extrabold text-[#592508]",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ActiveIcon, { className: "w-3.5 h-3.5 shrink-0 text-[#78350f]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "max-w-[78px] sm:max-w-[120px] truncate",
 												children: activeTabDef.label
 											})]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: `w-3.5 h-3.5 text-[#fde68a] transition-transform duration-150 ${menuOpen ? "rotate-180" : ""}` }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: `w-3.5 h-3.5 text-[#592508] transition-transform duration-150 ${menuOpen ? "rotate-180" : ""}` }),
 										totalMenuBadges > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "font-mono-num text-[11px] font-extrabold px-1.5 py-0.5 rounded-full bg-gradient-to-b from-[#f87171] to-[#dc2626] border border-[#7f1d1d] text-white leading-none shadow-[0_1px_2px_rgba(0,0,0,0.35)]",
 											children: totalMenuBadges
@@ -46923,9 +47746,9 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-1.5",
+										className: "flex items-center gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "font-display font-bold text-sm sm:text-base text-slate-900 truncate max-w-[130px] sm:max-w-[185px]",
+											className: "font-display font-extrabold text-sm sm:text-base text-[#fff7e6] drop-shadow-[0_1.5px_0_#3b1e08] truncate max-w-[115px] sm:max-w-[180px]",
 											children: user.businessName
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
@@ -46935,27 +47758,27 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 												setEditingProfile(true);
 											},
 											"aria-label": "Đổi tên doanh nghiệp và ảnh đại diện",
-											className: "p-1 text-slate-400 hover:text-emerald-700 rounded-md hover:bg-emerald-50 transition-colors cursor-pointer",
+											className: "p-1 text-[#fde68a] hover:text-white rounded-md hover:bg-[#593211]/60 transition-colors cursor-pointer",
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "w-3.5 h-3.5" })
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-2 text-xs text-slate-500 mt-0.5",
+										className: "flex items-center gap-1.5 sm:gap-2 text-xs mt-0.5",
 										children: [
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "font-semibold text-emerald-700 font-mono-num",
+												className: "font-extrabold text-[#fde68a] font-mono-num drop-shadow-[0_1px_0_#3b1e08]",
 												title: `Cấp độ tối đa: Lv.999 · VIP tối đa: VIP 20`,
 												children: ["Lv.", user.level]
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: "w-16 sm:w-24 h-1.5 bg-slate-100 rounded-full overflow-hidden",
+												className: "w-14 sm:w-24 h-2 bg-[#45250a] border border-[#cfa066]/60 rounded-full overflow-hidden shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]",
 												title: user.level >= 999 ? `Đã đạt cấp tối đa Lv.999` : `EXP: ${formatNumber(user.exp)} / ${formatNumber(expNeeded)} (${expPct}%)`,
 												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-													className: "h-full bg-emerald-500 rounded-full transition-all duration-300",
+													className: "h-full bg-gradient-to-r from-[#4ade80] to-[#16a34a] rounded-full transition-all duration-300",
 													style: { width: `${expPct}%` }
 												})
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "hidden 2xl:inline font-mono-num text-[11px]",
+												className: "hidden 2xl:inline font-mono-num text-[11px] font-bold text-[#fff7e6]",
 												children: user.level >= 999 ? "MAX LV.999" : `${formatNumber(user.exp)}/${formatNumber(expNeeded)} EXP`
 											})
 										]
@@ -46964,33 +47787,33 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 							]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-3 sm:gap-5 text-sm order-3 lg:order-2 w-full lg:w-auto justify-between lg:justify-center border-t lg:border-t-0 border-slate-100 pt-2 lg:pt-0",
+							className: "flex items-center gap-2 sm:gap-2.5 text-sm order-3 lg:order-2 w-full lg:w-auto overflow-x-auto dopi-wood-scrollbar border-t lg:border-t-0 border-[#593211]/70 pt-1.5 lg:pt-0 pb-0.5 lg:pb-0",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-2",
+									className: "parchment-card rounded-xl px-2.5 py-1 flex items-center gap-2 shrink-0",
 									title: "Vàng (Tiền tệ cơ bản)",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "w-7 h-7 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Coins, { className: "w-4 h-4" })
+										className: "w-6 h-6 rounded-lg bg-gradient-to-b from-[#fcd34d] to-[#d97706] border border-[#78350f] flex items-center justify-center text-[#4a280b] shrink-0 shadow-xs",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Coins, { className: "w-3.5 h-3.5" })
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-[11px] text-slate-500 leading-none",
+										className: "text-[10px] font-bold text-[#7a5028] leading-none",
 										children: "Vàng"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "font-mono-num font-bold text-slate-900 leading-tight",
+										className: "font-mono-num font-extrabold text-xs sm:text-sm text-[#4a280b] leading-tight",
 										children: formatNumber(user.gold)
 									})] })]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-2",
+									className: "parchment-card rounded-xl px-2.5 py-1 flex items-center gap-2 shrink-0",
 									title: "Xu DOPI (Tiền tệ cao cấp)",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "w-7 h-7 rounded-lg bg-violet-50 border border-violet-200 flex items-center justify-center text-violet-700 shrink-0 font-bold text-xs",
+										className: "w-6 h-6 rounded-lg bg-gradient-to-b from-[#c4b5fd] to-[#7c3aed] border border-[#4c1d95] flex items-center justify-center text-white shrink-0 font-bold text-xs shadow-xs",
 										children: "💎"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-[11px] text-slate-500 leading-none",
+										className: "text-[10px] font-bold text-[#7a5028] leading-none",
 										children: "Xu DOPI"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "font-mono-num font-bold text-violet-700 leading-tight",
+										className: "font-mono-num font-extrabold text-xs sm:text-sm text-[#6d28d9] leading-tight",
 										children: formatNumber(user.dopiCoins)
 									})] })]
 								}),
@@ -46998,15 +47821,15 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 									type: "button",
 									onClick: () => handlePickTab("business"),
 									title: "Quỹ Vận Hành Doanh Nghiệp (Nhấn để quản lý Quỹ & Lương)",
-									className: "hidden sm:flex items-center gap-2 text-left hover:opacity-85 transition-opacity cursor-pointer",
+									className: "touch-manipulation parchment-card rounded-xl px-2.5 py-1 flex items-center gap-2 text-left hover:brightness-105 transition-all cursor-pointer shrink-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Building2, { className: "w-4 h-4" })
+										className: "w-6 h-6 rounded-lg bg-gradient-to-b from-[#7dd3fc] to-[#0284c7] border border-[#075985] flex items-center justify-center text-white shrink-0 shadow-xs",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Building2, { className: "w-3.5 h-3.5" })
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-[11px] text-slate-500 leading-none",
+										className: "text-[10px] font-bold text-[#7a5028] leading-none",
 										children: "Quỹ DN"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "font-mono-num font-bold text-sky-800 leading-tight",
+										className: "font-mono-num font-extrabold text-xs sm:text-sm text-[#0369a1] leading-tight",
 										children: formatNumber(corporateFund)
 									})] })]
 								}),
@@ -47014,15 +47837,15 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 									type: "button",
 									onClick: () => handlePickTab("shop"),
 									title: "Sức chứa kho nông sản (Nhấn để mở Kho & Bán nhanh)",
-									className: "flex items-center gap-2 text-left hover:opacity-85 transition-opacity cursor-pointer",
+									className: "touch-manipulation parchment-card rounded-xl px-2.5 py-1 flex items-center gap-2 text-left hover:brightness-105 transition-all cursor-pointer shrink-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: `w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${storageFull ? "bg-rose-50 border-rose-200 text-rose-600" : "bg-emerald-50 border-emerald-200 text-emerald-700"}`,
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Package, { className: "w-4 h-4" })
+										className: `w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 shadow-xs ${storageFull ? "bg-gradient-to-b from-[#f87171] to-[#dc2626] border-[#7f1d1d] text-white" : "bg-gradient-to-b from-[#4ade80] to-[#16a34a] border-[#14532d] text-white"}`,
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Package, { className: "w-3.5 h-3.5" })
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-[11px] text-slate-500 leading-none",
+										className: "text-[10px] font-bold text-[#7a5028] leading-none",
 										children: "Kho"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: `font-mono-num font-bold leading-tight ${storageFull ? "text-rose-600" : "text-slate-900"}`,
+										className: `font-mono-num font-extrabold text-xs sm:text-sm leading-tight ${storageFull ? "text-rose-600" : "text-[#4a280b]"}`,
 										children: [
 											usedStorage,
 											"/",
@@ -47040,7 +47863,7 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 									onClick: onToggleBgm,
 									"aria-label": bgmEnabled ? "Tắt nhạc nền" : "Bật nhạc nền",
 									title: bgmEnabled ? "Nhạc nền: Đang bật" : "Nhạc nền: Đang tắt",
-									className: `p-2 rounded-xl border transition-colors cursor-pointer ${bgmEnabled ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100" : "border-slate-200 text-slate-400 hover:bg-slate-100"}`,
+									className: `p-2 rounded-xl cursor-pointer ${bgmEnabled ? "btn-farm-green" : "btn-farm-wood opacity-75"}`,
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Music, { className: "w-4 h-4" })
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -47048,19 +47871,19 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 									onClick: onToggleSfx,
 									"aria-label": sfxEnabled ? "Tắt hiệu ứng âm thanh" : "Bật hiệu ứng âm thanh",
 									title: sfxEnabled ? "Âm thanh SFX: Đang bật" : "Âm thanh SFX: Đang tắt",
-									className: `p-2 rounded-xl border transition-colors cursor-pointer ${sfxEnabled ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100" : "border-slate-200 text-slate-400 hover:bg-slate-100"}`,
+									className: `p-2 rounded-xl cursor-pointer ${sfxEnabled ? "btn-farm-green" : "btn-farm-wood opacity-75"}`,
 									children: sfxEnabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "w-4 h-4" })
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: onOpenRedeemModal,
-									className: "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-violet-600 text-white text-xs sm:text-sm font-semibold hover:bg-violet-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+									className: "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl btn-farm-purple text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 cursor-pointer",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Gift, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Nạp Xu" })]
 								}),
 								isAdmin && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: onOpenAdminPanel,
-									className: "relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-semibold hover:bg-amber-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+									className: "relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl btn-farm-amber text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 cursor-pointer",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shield, { className: "w-4 h-4" }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -47068,7 +47891,7 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 											children: "Admin"
 										}),
 										pendingTopupCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "font-mono-num text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-rose-600 text-white leading-none",
+											className: "font-mono-num text-[11px] font-extrabold px-1.5 py-0.5 rounded-full bg-rose-600 text-white leading-none",
 											children: pendingTopupCount
 										})
 									]
@@ -47078,7 +47901,7 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 									onClick: onSignOut,
 									"aria-label": "Đăng xuất tài khoản",
 									title: "Đăng xuất",
-									className: "p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer",
+									className: "p-2 rounded-xl btn-farm-wood cursor-pointer",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "w-4 h-4" })
 								})
 							]
@@ -54234,7 +55057,7 @@ function App() {
 	const claimableEventsCount = (userData.lastCheckInDate !== todayKey ? 1 : 0) + (userData.hasFirstTopup && !userData.firstTopupClaimed ? 1 : 0) + MONTHLY_TOPUP_MILESTONES.filter((m) => currentMonthCoins >= m.threshold && !(userData.monthlyTopupClaimed ?? []).includes(m.threshold)).length;
 	const pendingTopupCount = allTopupRequests.filter((r) => r.status === "pending").length;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "min-h-screen bg-[#F6F9F2] flex flex-col",
+		className: "min-h-screen bg-[#eef7e6] flex flex-col",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HudHeader, {
 				user: userData,
@@ -54273,8 +55096,9 @@ function App() {
 				},
 				onSignOut: handleSignOut
 			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FarmScenery, { variant: "hud" }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-				className: "flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6",
+				className: "dopi-farm-theme flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5",
 				children: [
 					activeTab === "farm" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FarmView, {
 						user: userData,

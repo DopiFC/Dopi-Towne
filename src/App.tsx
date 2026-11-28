@@ -157,6 +157,7 @@ import { ShopStorageView } from './components/ShopStorageView';
 import { ToastStack } from './components/ToastStack';
 import { GuideView } from './components/GuideView';
 import { DonateView } from './components/DonateView';
+import { FarmScenery } from './components/FarmScenery';
 
 function getSearchParams() {
   if (typeof window === 'undefined') return new URLSearchParams();
@@ -3512,7 +3513,7 @@ export default function App() {
   ).length;
 
   return (
-    <div className="min-h-screen bg-[#F6F9F2] flex flex-col">
+    <div className="min-h-screen bg-[#eef7e6] flex flex-col">
       <HudHeader
         user={userData}
         activeTab={activeTab}
@@ -3548,7 +3549,9 @@ export default function App() {
         onSignOut={handleSignOut}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+      <FarmScenery variant="hud" />
+
+      <main className="dopi-farm-theme flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
         {activeTab === 'farm' && (
           <FarmView
             user={userData}

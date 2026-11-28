@@ -261,10 +261,10 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
   };
 
   return (
-    <header className="bg-white border-b border-[#DCE7D3] shadow-[0_1px_2px_rgba(20,50,20,0.04)] sticky top-0 z-30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Single Unified Top HUD Strip */}
-        <div className="py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <header className="sticky top-0 z-40 border-b-[3px] border-[#45250a] shadow-[0_4px_0_#45250a,0_10px_20px_rgba(45,22,5,0.28)] dopi-wood-toast">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6">
+        {/* Single Unified Top HUD Strip (2 clean rows on mobile, 1 row on desktop) */}
+        <div className="py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           {/* Left: 3D Wooden Menu Button + Brand + Business Identity */}
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <button
@@ -272,22 +272,22 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
               onClick={handleToggleMenu}
               aria-expanded={menuOpen}
               aria-label="Mở menu điều hướng"
-              className="touch-manipulation relative inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 rounded-xl border-2 border-[#593211] text-[#fff7e6] text-xs sm:text-sm font-extrabold dopi-wood-menu-btn hover:brightness-105 active:translate-y-[2px] transition-all duration-100 cursor-pointer shrink-0 select-none"
+              className="touch-manipulation relative inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-xl border-2 border-[#45250a] text-[#4a280b] text-xs sm:text-sm font-extrabold btn-farm-amber cursor-pointer shrink-0 select-none"
             >
               {menuOpen ? (
-                <X className="w-4 h-4 shrink-0 text-[#fde68a]" />
+                <X className="w-4 h-4 shrink-0 text-[#4a280b]" />
               ) : (
-                <Menu className="w-4 h-4 shrink-0 text-[#fde68a]" />
+                <Menu className="w-4 h-4 shrink-0 text-[#4a280b]" />
               )}
-              <span className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]">Menu</span>
-              <span className="inline-flex items-center gap-1 pl-1.5 sm:pl-2 ml-0.5 border-l border-[#d69e66]/55 text-xs font-bold text-[#fef3c7]">
-                <ActiveIcon className="w-3.5 h-3.5 shrink-0 text-[#fde68a]" />
-                <span className="max-w-[92px] sm:max-w-[125px] truncate drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]">
+              <span>Menu</span>
+              <span className="inline-flex items-center gap-1 pl-1.5 sm:pl-2 ml-0.5 border-l border-[#78350f]/35 text-xs font-extrabold text-[#592508]">
+                <ActiveIcon className="w-3.5 h-3.5 shrink-0 text-[#78350f]" />
+                <span className="max-w-[78px] sm:max-w-[120px] truncate">
                   {activeTabDef.label}
                 </span>
               </span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-[#fde68a] transition-transform duration-150 ${
+                className={`w-3.5 h-3.5 text-[#592508] transition-transform duration-150 ${
                   menuOpen ? 'rotate-180' : ''
                 }`}
               />
@@ -305,8 +305,8 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
               size="md"
             />
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="font-display font-bold text-sm sm:text-base text-slate-900 truncate max-w-[130px] sm:max-w-[185px]">
+              <div className="flex items-center gap-1">
+                <span className="font-display font-extrabold text-sm sm:text-base text-[#fff7e6] drop-shadow-[0_1.5px_0_#3b1e08] truncate max-w-[115px] sm:max-w-[180px]">
                   {user.businessName}
                 </span>
                 <button
@@ -317,20 +317,20 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
                     setEditingProfile(true);
                   }}
                   aria-label="Đổi tên doanh nghiệp và ảnh đại diện"
-                  className="p-1 text-slate-400 hover:text-emerald-700 rounded-md hover:bg-emerald-50 transition-colors cursor-pointer"
+                  className="p-1 text-[#fde68a] hover:text-white rounded-md hover:bg-[#593211]/60 transition-colors cursor-pointer"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <div className="flex items-center gap-2 text-xs text-slate-500 mt-0.5">
+              <div className="flex items-center gap-1.5 sm:gap-2 text-xs mt-0.5">
                 <span
-                  className="font-semibold text-emerald-700 font-mono-num"
+                  className="font-extrabold text-[#fde68a] font-mono-num drop-shadow-[0_1px_0_#3b1e08]"
                   title={`Cấp độ tối đa: Lv.${MAX_PLAYER_LEVEL} · VIP tối đa: VIP ${MAX_VIP_LEVEL}`}
                 >
                   Lv.{user.level}
                 </span>
                 <div
-                  className="w-16 sm:w-24 h-1.5 bg-slate-100 rounded-full overflow-hidden"
+                  className="w-14 sm:w-24 h-2 bg-[#45250a] border border-[#cfa066]/60 rounded-full overflow-hidden shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]"
                   title={
                     user.level >= MAX_PLAYER_LEVEL
                       ? `Đã đạt cấp tối đa Lv.${MAX_PLAYER_LEVEL}`
@@ -338,11 +338,11 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
                   }
                 >
                   <div
-                    className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+                    className="h-full bg-gradient-to-r from-[#4ade80] to-[#16a34a] rounded-full transition-all duration-300"
                     style={{ width: `${expPct}%` }}
                   />
                 </div>
-                <span className="hidden 2xl:inline font-mono-num text-[11px]">
+                <span className="hidden 2xl:inline font-mono-num text-[11px] font-bold text-[#fff7e6]">
                   {user.level >= MAX_PLAYER_LEVEL
                     ? 'MAX LV.999'
                     : `${formatNumber(user.exp)}/${formatNumber(expNeeded)} EXP`}
@@ -351,27 +351,33 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
             </div>
           </div>
 
-          {/* Center: Live Resource Readouts */}
-          <div className="flex items-center gap-3 sm:gap-5 text-sm order-3 lg:order-2 w-full lg:w-auto justify-between lg:justify-center border-t lg:border-t-0 border-slate-100 pt-2 lg:pt-0">
-            <div className="flex items-center gap-2" title="Vàng (Tiền tệ cơ bản)">
-              <span className="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0">
-                <Coins className="w-4 h-4" />
+          {/* Center: Recessed Parchment Resource Cards (Row 2 on mobile with smooth horizontal scroll) */}
+          <div className="flex items-center gap-2 sm:gap-2.5 text-sm order-3 lg:order-2 w-full lg:w-auto overflow-x-auto dopi-wood-scrollbar border-t lg:border-t-0 border-[#593211]/70 pt-1.5 lg:pt-0 pb-0.5 lg:pb-0">
+            <div
+              className="parchment-card rounded-xl px-2.5 py-1 flex items-center gap-2 shrink-0"
+              title="Vàng (Tiền tệ cơ bản)"
+            >
+              <span className="w-6 h-6 rounded-lg bg-gradient-to-b from-[#fcd34d] to-[#d97706] border border-[#78350f] flex items-center justify-center text-[#4a280b] shrink-0 shadow-xs">
+                <Coins className="w-3.5 h-3.5" />
               </span>
               <div>
-                <div className="text-[11px] text-slate-500 leading-none">Vàng</div>
-                <div className="font-mono-num font-bold text-slate-900 leading-tight">
+                <div className="text-[10px] font-bold text-[#7a5028] leading-none">Vàng</div>
+                <div className="font-mono-num font-extrabold text-xs sm:text-sm text-[#4a280b] leading-tight">
                   {formatNumber(user.gold)}
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-2" title="Xu DOPI (Tiền tệ cao cấp)">
-              <span className="w-7 h-7 rounded-lg bg-violet-50 border border-violet-200 flex items-center justify-center text-violet-700 shrink-0 font-bold text-xs">
+            <div
+              className="parchment-card rounded-xl px-2.5 py-1 flex items-center gap-2 shrink-0"
+              title="Xu DOPI (Tiền tệ cao cấp)"
+            >
+              <span className="w-6 h-6 rounded-lg bg-gradient-to-b from-[#c4b5fd] to-[#7c3aed] border border-[#4c1d95] flex items-center justify-center text-white shrink-0 font-bold text-xs shadow-xs">
                 💎
               </span>
               <div>
-                <div className="text-[11px] text-slate-500 leading-none">Xu DOPI</div>
-                <div className="font-mono-num font-bold text-violet-700 leading-tight">
+                <div className="text-[10px] font-bold text-[#7a5028] leading-none">Xu DOPI</div>
+                <div className="font-mono-num font-extrabold text-xs sm:text-sm text-[#6d28d9] leading-tight">
                   {formatNumber(user.dopiCoins)}
                 </div>
               </div>
@@ -381,14 +387,14 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
               type="button"
               onClick={() => handlePickTab('business')}
               title="Quỹ Vận Hành Doanh Nghiệp (Nhấn để quản lý Quỹ & Lương)"
-              className="hidden sm:flex items-center gap-2 text-left hover:opacity-85 transition-opacity cursor-pointer"
+              className="touch-manipulation parchment-card rounded-xl px-2.5 py-1 flex items-center gap-2 text-left hover:brightness-105 transition-all cursor-pointer shrink-0"
             >
-              <span className="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0">
-                <Building2 className="w-4 h-4" />
+              <span className="w-6 h-6 rounded-lg bg-gradient-to-b from-[#7dd3fc] to-[#0284c7] border border-[#075985] flex items-center justify-center text-white shrink-0 shadow-xs">
+                <Building2 className="w-3.5 h-3.5" />
               </span>
               <div>
-                <div className="text-[11px] text-slate-500 leading-none">Quỹ DN</div>
-                <div className="font-mono-num font-bold text-sky-800 leading-tight">
+                <div className="text-[10px] font-bold text-[#7a5028] leading-none">Quỹ DN</div>
+                <div className="font-mono-num font-extrabold text-xs sm:text-sm text-[#0369a1] leading-tight">
                   {formatNumber(corporateFund)}
                 </div>
               </div>
@@ -398,22 +404,22 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
               type="button"
               onClick={() => handlePickTab('shop')}
               title="Sức chứa kho nông sản (Nhấn để mở Kho & Bán nhanh)"
-              className="flex items-center gap-2 text-left hover:opacity-85 transition-opacity cursor-pointer"
+              className="touch-manipulation parchment-card rounded-xl px-2.5 py-1 flex items-center gap-2 text-left hover:brightness-105 transition-all cursor-pointer shrink-0"
             >
               <span
-                className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${
+                className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 shadow-xs ${
                   storageFull
-                    ? 'bg-rose-50 border-rose-200 text-rose-600'
-                    : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                    ? 'bg-gradient-to-b from-[#f87171] to-[#dc2626] border-[#7f1d1d] text-white'
+                    : 'bg-gradient-to-b from-[#4ade80] to-[#16a34a] border-[#14532d] text-white'
                 }`}
               >
-                <Package className="w-4 h-4" />
+                <Package className="w-3.5 h-3.5" />
               </span>
               <div>
-                <div className="text-[11px] text-slate-500 leading-none">Kho</div>
+                <div className="text-[10px] font-bold text-[#7a5028] leading-none">Kho</div>
                 <div
-                  className={`font-mono-num font-bold leading-tight ${
-                    storageFull ? 'text-rose-600' : 'text-slate-900'
+                  className={`font-mono-num font-extrabold text-xs sm:text-sm leading-tight ${
+                    storageFull ? 'text-rose-600' : 'text-[#4a280b]'
                   }`}
                 >
                   {usedStorage}/{user.storageCapacity}
@@ -422,17 +428,17 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
             </button>
           </div>
 
-          {/* Right: Audio Toggles & Action Buttons */}
+          {/* Right: 3D Audio Toggles & Action Buttons */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 lg:order-3">
             <button
               type="button"
               onClick={onToggleBgm}
               aria-label={bgmEnabled ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
               title={bgmEnabled ? 'Nhạc nền: Đang bật' : 'Nhạc nền: Đang tắt'}
-              className={`p-2 rounded-xl border transition-colors cursor-pointer ${
+              className={`p-2 rounded-xl cursor-pointer ${
                 bgmEnabled
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                  : 'border-slate-200 text-slate-400 hover:bg-slate-100'
+                  ? 'btn-farm-green'
+                  : 'btn-farm-wood opacity-75'
               }`}
             >
               <Music className="w-4 h-4" />
@@ -443,10 +449,10 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
               onClick={onToggleSfx}
               aria-label={sfxEnabled ? 'Tắt hiệu ứng âm thanh' : 'Bật hiệu ứng âm thanh'}
               title={sfxEnabled ? 'Âm thanh SFX: Đang bật' : 'Âm thanh SFX: Đang tắt'}
-              className={`p-2 rounded-xl border transition-colors cursor-pointer ${
+              className={`p-2 rounded-xl cursor-pointer ${
                 sfxEnabled
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                  : 'border-slate-200 text-slate-400 hover:bg-slate-100'
+                  ? 'btn-farm-green'
+                  : 'btn-farm-wood opacity-75'
               }`}
             >
               {sfxEnabled ? (
@@ -459,7 +465,7 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
             <button
               type="button"
               onClick={onOpenRedeemModal}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-violet-600 text-white text-xs sm:text-sm font-semibold hover:bg-violet-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl btn-farm-purple text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Gift className="w-4 h-4" />
               <span>Nạp Xu</span>
@@ -469,12 +475,12 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
               <button
                 type="button"
                 onClick={onOpenAdminPanel}
-                className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-semibold hover:bg-amber-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl btn-farm-amber text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Shield className="w-4 h-4" />
                 <span className="hidden sm:inline">Admin</span>
                 {pendingTopupCount > 0 && (
-                  <span className="font-mono-num text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-rose-600 text-white leading-none">
+                  <span className="font-mono-num text-[11px] font-extrabold px-1.5 py-0.5 rounded-full bg-rose-600 text-white leading-none">
                     {pendingTopupCount}
                   </span>
                 )}
@@ -486,7 +492,7 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
               onClick={onSignOut}
               aria-label="Đăng xuất tài khoản"
               title="Đăng xuất"
-              className="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+              className="p-2 rounded-xl btn-farm-wood cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
             </button>

@@ -9,8 +9,8 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #f6f9f2;
-    color: #1f2d1f;
+    background-color: #eef7e6;
+    color: #4a280b;
   }
 
   h1, h2, h3, .font-display {
@@ -23,21 +23,280 @@
   }
 }
 
-/* Custom subtle animations strictly on transform/opacity */
+/* ==================== 1. GPU-ONLY ANIMATIONS ==================== */
 @keyframes floatGentle {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-4px);
+    transform: translate3d(0, -5px, 0);
   }
 }
 
 .animate-float-gentle {
-  animation: floatGentle 3.2s ease-in-out infinite;
+  animation: floatGentle 2.8s ease-in-out infinite;
+  will-change: transform;
 }
 
-/* 3D Hay Day / Farm Wooden Sign Toast Styles & Keyframes */
+@keyframes spin-windmill {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-windmill-spin {
+  animation: spin-windmill 16s linear infinite;
+  will-change: transform;
+}
+
+@keyframes cloudDriftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(38px, 0, 0);
+  }
+}
+
+@keyframes cloudDriftMedium {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-32px, 0, 0);
+  }
+}
+
+.animate-cloud-drift-slow {
+  animation: cloudDriftSlow 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cloud-drift-medium {
+  animation: cloudDriftMedium 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cloud-drift-SlowAlt {
+  animation: cloudDriftSlow 28s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+/* ==================== 2. 3D WOOD & PARCHMENT DESIGN TOKENS ==================== */
+.wood-panel {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 232, 198, 0.045) 0px,
+      rgba(255, 232, 198, 0.045) 2px,
+      rgba(58, 30, 8, 0.085) 2px,
+      rgba(58, 30, 8, 0.085) 5px,
+      transparent 5px,
+      transparent 11px
+    ),
+    linear-gradient(180deg, #b87a43 0%, #925826 55%, #7d471a 100%);
+  border: 3px solid #593211;
+  box-shadow:
+    0 5px 0 #45250a,
+    0 12px 24px rgba(45, 22, 5, 0.26),
+    inset 0 2px 0 rgba(255, 226, 184, 0.45);
+}
+
+.parchment-card {
+  background-color: #fff8eb;
+  border: 2px solid #cfa066;
+  color: #4a280b;
+  box-shadow:
+    0 3px 0 rgba(166, 107, 50, 0.35),
+    inset 0 2px 4px rgba(125, 71, 26, 0.08);
+}
+
+/* Tactile 3D Farm Buttons */
+.btn-farm-green {
+  touch-manipulation: manipulation;
+  background-image: linear-gradient(180deg, #34d399 0%, #16a34a 60%, #059669 100%);
+  border: 2px solid #065f46;
+  color: #ffffff;
+  box-shadow:
+    0 4px 0 #064e3b,
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 90ms ease, filter 120ms ease, box-shadow 90ms ease;
+}
+.btn-farm-green:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+.btn-farm-green:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #064e3b,
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-farm-amber {
+  touch-manipulation: manipulation;
+  background-image: linear-gradient(180deg, #fcd34d 0%, #f59e0b 60%, #d97706 100%);
+  border: 2px solid #78350f;
+  color: #4a280b;
+  box-shadow:
+    0 4px 0 #592508,
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 90ms ease, filter 120ms ease, box-shadow 90ms ease;
+}
+.btn-farm-amber:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+.btn-farm-amber:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #592508,
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-farm-wood {
+  touch-manipulation: manipulation;
+  background-image: linear-gradient(180deg, #fffdf7 0%, #f5e3c3 100%);
+  border: 2px solid #b57b42;
+  color: #4a280b;
+  box-shadow:
+    0 4px 0 #a66b32,
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.75);
+  transition: transform 90ms ease, filter 120ms ease, box-shadow 90ms ease;
+}
+.btn-farm-wood:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+.btn-farm-wood:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #a66b32,
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-farm-purple {
+  touch-manipulation: manipulation;
+  background-image: linear-gradient(180deg, #a78bfa 0%, #7c3aed 60%, #6d28d9 100%);
+  border: 2px solid #3b0764;
+  color: #ffffff;
+  box-shadow:
+    0 4px 0 #2e1065,
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 90ms ease, filter 120ms ease, box-shadow 90ms ease;
+}
+.btn-farm-purple:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.btn-farm-purple:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #2e1065,
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ==================== 3. 3D PLOWED FARM SOIL PLOTS ==================== */
+.farm-field-fence {
+  background-color: #7cc54b;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(164, 232, 109, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(92, 168, 44, 0.35) 0%, transparent 50%);
+  border: 4px solid #6e3d16;
+  box-shadow:
+    0 6px 0 #45250a,
+    inset 0 0 0 3px #b87a43,
+    inset 0 4px 12px rgba(34, 82, 14, 0.35);
+}
+
+.plot-soil-empty {
+  background-image:
+    repeating-linear-gradient(
+      -12deg,
+      #8c5222 0px,
+      #8c5222 8px,
+      #734017 8px,
+      #734017 16px,
+      #5c300f 16px,
+      #5c300f 20px
+    );
+  border: 3px solid #4d280b;
+  box-shadow:
+    inset 0 4px 8px rgba(40, 18, 5, 0.45),
+    0 3px 0 #4d280b,
+    0 0 0 3px #62b334;
+}
+
+.plot-soil-growing {
+  background-image:
+    repeating-linear-gradient(
+      -12deg,
+      #6e3e19 0px,
+      #6e3e19 8px,
+      #593011 8px,
+      #593011 16px,
+      #47240b 16px,
+      #47240b 20px
+    );
+  border: 3px solid #3d1e07;
+  box-shadow:
+    inset 0 4px 9px rgba(25, 10, 2, 0.55),
+    0 3px 0 #3d1e07,
+    0 0 0 3px #57a62b;
+}
+
+.plot-soil-ready {
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(254, 240, 138, 0.38) 0%, transparent 68%),
+    repeating-linear-gradient(
+      -12deg,
+      #7c471e 0px,
+      #7c471e 8px,
+      #663814 8px,
+      #663814 16px,
+      #522b0d 16px,
+      #522b0d 20px
+    );
+  border: 3px solid #facc15;
+  box-shadow:
+    inset 0 3px 6px rgba(40, 18, 5, 0.38),
+    0 4px 0 #b45309,
+    0 0 0 3px #fef08a;
+}
+
+.plot-soil-locked {
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgba(90, 164, 43, 0.85) 0px,
+      rgba(90, 164, 43, 0.85) 10px,
+      rgba(78, 148, 34, 0.85) 10px,
+      rgba(78, 148, 34, 0.85) 20px
+    );
+  border: 2.5px dashed #4d280b;
+  box-shadow:
+    inset 0 2px 6px rgba(28, 68, 10, 0.35),
+    0 3px 0 #3f781c;
+}
+
+/* ==================== 4. GLOBAL 12-TAB PARCHMENT & WOOD THEME ==================== */
+.dopi-farm-theme .bg-white {
+  background-color: #fffaf0;
+}
+
+.dopi-farm-theme .bg-\[\#FAFDF8\],
+.dopi-farm-theme .bg-\[\#F4FAF0\],
+.dopi-farm-theme .bg-slate-50 {
+  background-color: #fdf4e3;
+}
+
+.dopi-farm-theme .border-\[\#DCE7D3\],
+.dopi-farm-theme .border-\[\#CDE0C1\],
+.dopi-farm-theme .border-slate-200,
+.dopi-farm-theme .border-slate-100 {
+  border-color: #d6a972;
+}
+
+/* ==================== 5. 3D WOODEN TOAST & MENU MODAL ==================== */
 .dopi-wood-toast {
   background-image:
     repeating-linear-gradient(
@@ -100,7 +359,6 @@
   animation: dopiToastProgress 3500ms linear forwards;
 }
 
-/* 3D Hay Day / Farm Wooden Menu Modal (Mẫu 01) */
 .dopi-wood-menu-btn {
   background-image:
     repeating-linear-gradient(
@@ -180,7 +438,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-float-gentle {
-    animation: none;
+  .animate-float-gentle,
+  .animate-windmill-spin,
+  .animate-cloud-drift-slow,
+  .animate-cloud-drift-medium,
+  .animate-cloud-drift-SlowAlt {
+    animation: none !important;
   }
 }
+
