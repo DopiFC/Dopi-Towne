@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Award,
   BookOpen,
@@ -8,6 +8,7 @@ import {
   Check,
   ChevronDown,
   Coins,
+  Compass,
   Factory,
   Gift,
   Heart,
@@ -18,6 +19,7 @@ import {
   Pencil,
   Shield,
   ShoppingBag,
+  Sparkles,
   Sprout,
   Store,
   TrendingUp,
@@ -34,6 +36,7 @@ import {
   getTotalInventoryCount,
 } from '../game/economy';
 import type { GameTab, UserGameData } from '../game/types';
+import { soundEngine } from '../utils/soundEngine';
 import { BrandCrest, VipAvatarFrame } from './BrandCrest';
 
 interface HudHeaderProps {
@@ -153,11 +156,12 @@ const ALL_TABS: NavTabItem[] = [
 const MENU_GROUPS: {
   id: NavTabItem['group'];
   title: string;
+  emoji: string;
 }[] = [
-  { id: 'production', title: 'Sản Xuất & Quản Trị' },
-  { id: 'finance', title: 'Thị Trường & Tài Chính' },
-  { id: 'community', title: 'Cộng Đồng & Sự Kiện' },
-  { id: 'support', title: 'Cẩm Nang & Ủng Hộ' },
+  { id: 'production', title: 'Sản Xuất & Quản Trị', emoji: '🌾' },
+  { id: 'finance', title: 'Thị Trường & Tài Chính', emoji: '📈' },
+  { id: 'community', title: 'Cộng Đồng & Sự Kiện', emoji: '🏆' },
+  { id: 'support', title: 'Cẩm Nang & Ủng Hộ', emoji: '📖' },
 ];
 
 export const HudHeader: React.FC<HudHeaderProps> = ({
@@ -183,6 +187,26 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
   const [draftName, setDraftName] = useState(user.businessName);
   const [draftAvatar, setDraftAvatar] = useState(user.profile.avatarEmoji);
   const [savingProfile, setSavingProfile] = useState(false);
+
+  // Body Scroll Lock & ESC key listener when 3D Wooden Menu is open
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        soundEngine.playClick();
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen]);
 
   const expNeeded = getExpRequiredForLevel(user.level);
   const expPct =
@@ -220,7 +244,18 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
     }
   };
 
+  const handleToggleMenu = () => {
+    soundEngine.playClick();
+    setMenuOpen((prev) => !prev);
+  };
+
+  const handleCloseMenu = () => {
+    soundEngine.playClick();
+    setMenuOpen(false);
+  };
+
   const handlePickTab = (tabId: GameTab) => {
+    soundEngine.playClick();
     onSelectTab(tabId);
     setMenuOpen(false);
   };
@@ -230,42 +265,34 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Single Unified Top HUD Strip */}
         <div className="py-2.5 flex flex-wrap items-center justify-between gap-3">
-          {/* Left: Hamburger Button + Active Section Pill + Brand + Business Identity */}
+          {/* Left: 3D Wooden Menu Button + Brand + Business Identity */}
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <button
               type="button"
-              onClick={() => setMenuOpen((prev) => !prev)}
+              onClick={handleToggleMenu}
               aria-expanded={menuOpen}
               aria-label="Mở menu điều hướng"
-              className={`relative inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0 ${
-                menuOpen
-                  ? 'bg-emerald-700 text-white border-emerald-700 shadow-xs'
-                  : 'bg-[#F4FAF0] text-emerald-950 border-[#CDE0C1] hover:bg-emerald-100/70'
-              }`}
+              className="touch-manipulation relative inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 rounded-xl border-2 border-[#593211] text-[#fff7e6] text-xs sm:text-sm font-extrabold dopi-wood-menu-btn hover:brightness-105 active:translate-y-[2px] transition-all duration-100 cursor-pointer shrink-0 select-none"
             >
               {menuOpen ? (
-                <X className="w-4 h-4 shrink-0" />
+                <X className="w-4 h-4 shrink-0 text-[#fde68a]" />
               ) : (
-                <Menu className="w-4 h-4 shrink-0" />
+                <Menu className="w-4 h-4 shrink-0 text-[#fde68a]" />
               )}
-              <span>Menu</span>
-              <span
-                className={`hidden sm:inline-flex items-center gap-1 pl-2 ml-0.5 border-l text-xs font-semibold ${
-                  menuOpen
-                    ? 'border-emerald-500 text-emerald-50'
-                    : 'border-emerald-300/80 text-emerald-800'
-                }`}
-              >
-                <ActiveIcon className="w-3.5 h-3.5 shrink-0" />
-                <span className="max-w-[115px] truncate">{activeTabDef.label}</span>
+              <span className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]">Menu</span>
+              <span className="inline-flex items-center gap-1 pl-1.5 sm:pl-2 ml-0.5 border-l border-[#d69e66]/55 text-xs font-bold text-[#fef3c7]">
+                <ActiveIcon className="w-3.5 h-3.5 shrink-0 text-[#fde68a]" />
+                <span className="max-w-[92px] sm:max-w-[125px] truncate drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]">
+                  {activeTabDef.label}
+                </span>
               </span>
               <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform ${
+                className={`w-3.5 h-3.5 text-[#fde68a] transition-transform duration-150 ${
                   menuOpen ? 'rotate-180' : ''
                 }`}
               />
               {totalMenuBadges > 0 && (
-                <span className="font-mono-num text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-rose-600 text-white leading-none">
+                <span className="font-mono-num text-[11px] font-extrabold px-1.5 py-0.5 rounded-full bg-gradient-to-b from-[#f87171] to-[#dc2626] border border-[#7f1d1d] text-white leading-none shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
                   {totalMenuBadges}
                 </span>
               )}
@@ -467,48 +494,114 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
         </div>
       </div>
 
-      {/* Hamburger Menu Categorized Drawer / Dropdown */}
+      {/* BẢNG GỖ NÔNG TRẠI 3D — MENU ĐIỀU HƯỚNG (MẪU 01) */}
       {menuOpen && (
-        <>
-          <div
-            className="fixed inset-0 z-40 bg-slate-900/35"
-            onClick={() => setMenuOpen(false)}
-          />
+        <div
+          className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4"
+          onClick={handleCloseMenu}
+        >
           <div
             role="dialog"
+            aria-modal="true"
             aria-label="Danh mục tính năng DOPI TOWNE"
-            className="relative z-50 bg-white border-t border-b border-[#DCE7D3] shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-hidden border-[3px] border-[#593211] rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 dopi-wood-menu-modal animate-dopi-menu-pop select-none"
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5 max-h-[82vh] overflow-y-auto">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-                <div>
-                  <h2 className="text-base font-bold text-slate-900">
-                    Danh Mục Hệ Thống DOPI TOWNE (12 Phân Khu)
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Cấp tối đa Lv.{MAX_PLAYER_LEVEL} · Đặc quyền VIP 1–{MAX_VIP_LEVEL} · Chọn phân khu bạn muốn điều hành
+            {/* 4 chiếc đinh tán đồng/gỗ nhỏ ở 4 góc bảng */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-2 left-2 w-2.5 h-2.5 rounded-full bg-[#4a280b] border border-[#e5b582]/80 shadow-[inset_0_1px_0_rgba(255,240,214,0.5)]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-[#4a280b] border border-[#e5b582]/80 shadow-[inset_0_1px_0_rgba(255,240,214,0.5)]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-2 left-2 w-2.5 h-2.5 rounded-full bg-[#4a280b] border border-[#e5b582]/80 shadow-[inset_0_1px_0_rgba(255,240,214,0.5)]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-2 right-2 w-2.5 h-2.5 rounded-full bg-[#4a280b] border border-[#e5b582]/80 shadow-[inset_0_1px_0_rgba(255,240,214,0.5)]"
+            />
+
+            {/* Phần đầu bảng cố định (Sticky Header) */}
+            <div className="shrink-0 flex items-center justify-between gap-2 px-1.5 sm:px-3 pb-2 sm:pb-3.5">
+              <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-b from-[#fcd34d] to-[#d97706] border-2 border-[#4a280b] shadow-[0_3px_0_#45250a,inset_0_1.5px_0_rgba(255,255,255,0.65)] flex items-center justify-center shrink-0 text-[#4a280b]">
+                  <Compass className="w-4 h-4 sm:w-6 sm:h-6" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h2 className="font-display font-black text-sm sm:text-xl tracking-wide text-[#fff7e6] drop-shadow-[0_2px_0_#45250a] truncate">
+                      DANH MỤC DOPI TOWNE
+                    </h2>
+                    <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#593211]/85 border border-[#c98f50]/60 text-[11px] font-bold text-[#fde68a]">
+                      <Sparkles className="w-3 h-3" />
+                      12 Phân Khu
+                    </span>
+                  </div>
+                  <p className="text-[11px] sm:text-xs font-semibold text-[#fdedc8] truncate drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]">
+                    Lv.{user.level}/{MAX_PLAYER_LEVEL} · VIP {user.vipLevel}/{MAX_VIP_LEVEL} · Đang mở:{' '}
+                    <span className="text-[#fde68a] font-extrabold underline decoration-[#fde68a]/60">
+                      {activeTabDef.label}
+                    </span>
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setMenuOpen(false)}
-                  aria-label="Đóng menu"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                  <span>Đóng</span>
-                </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playClick();
+                      setMenuOpen(false);
+                      onOpenAdminPanel();
+                    }}
+                    className="touch-manipulation relative inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl bg-gradient-to-b from-[#fbbf24] to-[#d97706] border-2 border-[#4a280b] text-[#4a280b] text-xs font-extrabold shadow-[0_3px_0_#45250a,inset_0_1px_0_rgba(255,255,255,0.55)] hover:brightness-105 active:translate-y-[2px] active:shadow-[0_1px_0_#45250a] cursor-pointer transition-all"
+                  >
+                    <Shield className="w-3.5 h-3.5 shrink-0" />
+                    <span className="hidden sm:inline">Admin Panel</span>
+                    {pendingTopupCount > 0 && (
+                      <span className="font-mono-num text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-rose-600 text-white leading-none">
+                        {pendingTopupCount}
+                      </span>
+                    )}
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleCloseMenu}
+                  aria-label="Đóng menu"
+                  className="touch-manipulation w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#f87171] to-[#dc2626] border-2 border-[#4a280b] text-white font-black text-lg leading-none shadow-[0_3px_0_#45250a,inset_0_1.5px_0_rgba(255,255,255,0.5)] hover:brightness-110 active:translate-y-[2px] active:shadow-[0_1px_0_#45250a] flex items-center justify-center cursor-pointer transition-all"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+
+            {/* Lòng bảng nội dung giấy da ấm có cuộn độc lập */}
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain dopi-wood-scrollbar bg-[#fdf4e3] border-2 border-[#c98f50] rounded-xl sm:rounded-2xl p-2 sm:p-4 shadow-[inset_0_2px_6px_rgba(125,71,26,0.16)]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-3 lg:gap-3.5">
                 {MENU_GROUPS.map((grp) => {
                   const items = ALL_TABS.filter((t) => t.group === grp.id);
                   return (
-                    <div key={grp.id} className="space-y-2.5">
-                      <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 px-1">
-                        {grp.title}
+                    <div
+                      key={grp.id}
+                      className="bg-[#f8e7c9]/65 border border-[#deb887]/80 rounded-xl p-2 sm:p-2.5 flex flex-col gap-2"
+                    >
+                      {/* Tiêu đề nhóm dạng nhãn gỗ/ruy-băng */}
+                      <div>
+                        <span className="bg-[#7d471a] text-[#fff7e6] text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5 shadow-sm">
+                          <span aria-hidden="true">{grp.emoji}</span>
+                          <span>{grp.title}</span>
+                        </span>
                       </div>
-                      <div className="space-y-1.5">
+
+                      {/* Danh sách nút gỗ 3D trong nhóm (2 cột trên điện thoại, 1 cột trên máy tính) */}
+                      <div className="grid grid-cols-2 lg:grid-cols-1 gap-2">
                         {items.map((item) => {
                           const Icon = item.icon;
                           const active = activeTab === item.id;
@@ -520,46 +613,54 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
                               role="tab"
                               aria-selected={active}
                               onClick={() => handlePickTab(item.id)}
-                              className={`w-full text-left p-2.5 rounded-xl border flex items-start justify-between gap-2.5 transition-colors cursor-pointer ${
+                              className={`touch-manipulation relative w-full px-2 py-2 sm:p-2.5 rounded-xl flex items-center gap-1.5 sm:gap-2.5 cursor-pointer transition-all duration-100 ${
                                 active
-                                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                                  : 'bg-[#FAFDF8] text-slate-800 border-slate-200/80 hover:bg-[#EDF5E7] hover:border-emerald-300'
+                                  ? 'bg-gradient-to-b from-[#34d399] to-[#059669] border-2 border-[#065f46] text-white shadow-[0_4px_0_#064e3b] hover:brightness-[1.03] active:translate-y-[3px] active:shadow-[0_1px_0_#064e3b]'
+                                  : 'bg-gradient-to-b from-[#fffdf7] to-[#f5e3c3] border-2 border-[#b57b42] text-[#4a280b] shadow-[0_4px_0_#a66b32] hover:brightness-[1.03] active:translate-y-[3px] active:shadow-[0_1px_0_#a66b32]'
                               }`}
                             >
-                              <div className="flex items-start gap-2.5 min-w-0">
-                                <span
-                                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
-                                    active
-                                      ? 'bg-white/20 text-white'
-                                      : 'bg-emerald-50 text-emerald-700'
+                              {/* Bên trái: Ô vuông bo góc 3D nhỏ chứa Icon */}
+                              <span
+                                className={`shrink-0 w-9 h-9 rounded-lg flex items-center justify-center ${
+                                  active
+                                    ? 'bg-[#047857]/75 border border-[#a7f3d0]/50 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]'
+                                    : 'bg-gradient-to-b from-[#f5d7a3] to-[#dfa663] border border-[#b57b42] text-[#593211] shadow-[0_2px_0_rgba(166,107,50,0.35),inset_0_1px_0_rgba(255,250,240,0.75)]'
+                                }`}
+                              >
+                                <Icon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+                              </span>
+
+                              {/* Bên phải: Tên phân khu & Mô tả ngắn */}
+                              <div className="min-w-0 flex-1 text-left">
+                                <div className="flex items-center justify-between gap-1">
+                                  <span className="font-bold text-sm truncate">
+                                    {item.label}
+                                  </span>
+                                  {badge > 0 ? (
+                                    <span
+                                      className={`font-mono-num text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shrink-0 leading-none ${
+                                        active
+                                          ? 'bg-white text-[#065f46] shadow-xs'
+                                          : 'bg-gradient-to-b from-[#f87171] to-[#dc2626] text-white border border-[#7f1d1d]'
+                                      }`}
+                                    >
+                                      {badge}
+                                    </span>
+                                  ) : active ? (
+                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#064e3b]/45 border border-[#a7f3d0]/50 text-[9px] font-extrabold text-[#ecfdf5] shrink-0 leading-none">
+                                      <span className="w-1.5 h-1.5 rounded-full bg-[#a7f3d0] shadow-[0_0_6px_#a7f3d0]" />
+                                      <span className="hidden sm:inline">Đang mở</span>
+                                    </span>
+                                  ) : null}
+                                </div>
+                                <div
+                                  className={`hidden sm:block text-[11px] leading-tight line-clamp-1 opacity-80 mt-0.5 ${
+                                    active ? 'text-emerald-50 font-medium' : 'text-[#6e3f16]'
                                   }`}
                                 >
-                                  <Icon className="w-4 h-4" />
-                                </span>
-                                <div className="min-w-0">
-                                  <div className="text-xs sm:text-sm font-bold truncate">
-                                    {item.label}
-                                  </div>
-                                  <div
-                                    className={`text-[11px] leading-snug line-clamp-1 ${
-                                      active ? 'text-emerald-50' : 'text-slate-500'
-                                    }`}
-                                  >
-                                    {item.description}
-                                  </div>
+                                  {item.description}
                                 </div>
                               </div>
-                              {badge > 0 && (
-                                <span
-                                  className={`font-mono-num text-xs font-bold px-1.5 py-0.5 rounded-md shrink-0 ${
-                                    active
-                                      ? 'bg-white text-emerald-700'
-                                      : 'bg-rose-600 text-white'
-                                  }`}
-                                >
-                                  {badge}
-                                </span>
-                              )}
                             </button>
                           );
                         })}
@@ -570,7 +671,7 @@ export const HudHeader: React.FC<HudHeaderProps> = ({
               </div>
             </div>
           </div>
-        </>
+        </div>
       )}
 
       {/* Inline Profile Edit Modal */}

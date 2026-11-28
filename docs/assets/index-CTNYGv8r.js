@@ -40664,6 +40664,21 @@ var Coffee = createLucideIcon("coffee", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Compass = createLucideIcon("compass", [["path", {
+	d: "m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z",
+	key: "9ktpf1"
+}], ["circle", {
+	cx: "12",
+	cy: "12",
+	r: "10",
+	key: "1mglay"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Copy = createLucideIcon("copy", [["rect", {
 	width: "14",
 	height: "14",
@@ -46779,19 +46794,23 @@ var ALL_TABS = [
 var MENU_GROUPS = [
 	{
 		id: "production",
-		title: "Sản Xuất & Quản Trị"
+		title: "Sản Xuất & Quản Trị",
+		emoji: "🌾"
 	},
 	{
 		id: "finance",
-		title: "Thị Trường & Tài Chính"
+		title: "Thị Trường & Tài Chính",
+		emoji: "📈"
 	},
 	{
 		id: "community",
-		title: "Cộng Đồng & Sự Kiện"
+		title: "Cộng Đồng & Sự Kiện",
+		emoji: "🏆"
 	},
 	{
 		id: "support",
-		title: "Cẩm Nang & Ủng Hộ"
+		title: "Cẩm Nang & Ủng Hộ",
+		emoji: "📖"
 	}
 ];
 var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQuestsCount, claimableEventsCount, pendingTopupCount, bgmEnabled, sfxEnabled, onToggleBgm, onToggleSfx, onSelectTab, onOpenRedeemModal, onOpenAdminPanel, onUpdateProfile, onSignOut }) => {
@@ -46800,6 +46819,22 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 	const [draftName, setDraftName] = (0, import_react.useState)(user.businessName);
 	const [draftAvatar, setDraftAvatar] = (0, import_react.useState)(user.profile.avatarEmoji);
 	const [savingProfile, setSavingProfile] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		if (!menuOpen) return;
+		const prevOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		const handleKeyDown = (e) => {
+			if (e.key === "Escape") {
+				soundEngine.playClick();
+				setMenuOpen(false);
+			}
+		};
+		window.addEventListener("keydown", handleKeyDown);
+		return () => {
+			document.body.style.overflow = prevOverflow;
+			window.removeEventListener("keydown", handleKeyDown);
+		};
+	}, [menuOpen]);
 	const expNeeded = getExpRequiredForLevel(user.level);
 	const expPct = user.level >= 999 ? 100 : Math.min(100, Math.round(user.exp / Math.max(1, expNeeded) * 100));
 	const usedStorage = getTotalInventoryCount(user.inventory);
@@ -46826,7 +46861,16 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 			setSavingProfile(false);
 		}
 	};
+	const handleToggleMenu = () => {
+		soundEngine.playClick();
+		setMenuOpen((prev) => !prev);
+	};
+	const handleCloseMenu = () => {
+		soundEngine.playClick();
+		setMenuOpen(false);
+	};
 	const handlePickTab = (tabId) => {
+		soundEngine.playClick();
 		onSelectTab(tabId);
 		setMenuOpen(false);
 	};
@@ -46843,23 +46887,26 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
-									onClick: () => setMenuOpen((prev) => !prev),
+									onClick: handleToggleMenu,
 									"aria-expanded": menuOpen,
 									"aria-label": "Mở menu điều hướng",
-									className: `relative inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0 ${menuOpen ? "bg-emerald-700 text-white border-emerald-700 shadow-xs" : "bg-[#F4FAF0] text-emerald-950 border-[#CDE0C1] hover:bg-emerald-100/70"}`,
+									className: "touch-manipulation relative inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 rounded-xl border-2 border-[#593211] text-[#fff7e6] text-xs sm:text-sm font-extrabold dopi-wood-menu-btn hover:brightness-105 active:translate-y-[2px] transition-all duration-100 cursor-pointer shrink-0 select-none",
 									children: [
-										menuOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4 shrink-0" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Menu, { className: "w-4 h-4 shrink-0" }),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Menu" }),
+										menuOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4 shrink-0 text-[#fde68a]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Menu, { className: "w-4 h-4 shrink-0 text-[#fde68a]" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]",
+											children: "Menu"
+										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: `hidden sm:inline-flex items-center gap-1 pl-2 ml-0.5 border-l text-xs font-semibold ${menuOpen ? "border-emerald-500 text-emerald-50" : "border-emerald-300/80 text-emerald-800"}`,
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ActiveIcon, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "max-w-[115px] truncate",
+											className: "inline-flex items-center gap-1 pl-1.5 sm:pl-2 ml-0.5 border-l border-[#d69e66]/55 text-xs font-bold text-[#fef3c7]",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ActiveIcon, { className: "w-3.5 h-3.5 shrink-0 text-[#fde68a]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "max-w-[92px] sm:max-w-[125px] truncate drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]",
 												children: activeTabDef.label
 											})]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: `w-3.5 h-3.5 transition-transform ${menuOpen ? "rotate-180" : ""}` }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: `w-3.5 h-3.5 text-[#fde68a] transition-transform duration-150 ${menuOpen ? "rotate-180" : ""}` }),
 										totalMenuBadges > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "font-mono-num text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-rose-600 text-white leading-none",
+											className: "font-mono-num text-[11px] font-extrabold px-1.5 py-0.5 rounded-full bg-gradient-to-b from-[#f87171] to-[#dc2626] border border-[#7f1d1d] text-white leading-none shadow-[0_1px_2px_rgba(0,0,0,0.35)]",
 											children: totalMenuBadges
 										})
 									]
@@ -47039,84 +47086,161 @@ var HudHeader = ({ user, activeTab, isAdmin, pendingFriendRequests, claimableQue
 					]
 				})
 			}),
-			menuOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed inset-0 z-40 bg-slate-900/35",
-				onClick: () => setMenuOpen(false)
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				role: "dialog",
-				"aria-label": "Danh mục tính năng DOPI TOWNE",
-				className: "relative z-50 bg-white border-t border-b border-[#DCE7D3] shadow-xl",
+			menuOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "fixed inset-0 z-[100] bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4",
+				onClick: handleCloseMenu,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5 max-h-[82vh] overflow-y-auto",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "text-base font-bold text-slate-900",
-							children: "Danh Mục Hệ Thống DOPI TOWNE (12 Phân Khu)"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							className: "text-xs text-slate-500",
-							children: [
-								"Cấp tối đa Lv.",
-								999,
-								" · Đặc quyền VIP 1–",
-								20,
-								" · Chọn phân khu bạn muốn điều hành"
-							]
-						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => setMenuOpen(false),
-							"aria-label": "Đóng menu",
-							className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Đóng" })]
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5",
-						children: MENU_GROUPS.map((grp) => {
-							const items = ALL_TABS.filter((t) => t.group === grp.id);
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-2.5",
+					role: "dialog",
+					"aria-modal": "true",
+					"aria-label": "Danh mục tính năng DOPI TOWNE",
+					onClick: (e) => e.stopPropagation(),
+					className: "relative w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-hidden border-[3px] border-[#593211] rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 dopi-wood-menu-modal animate-dopi-menu-pop select-none",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"aria-hidden": "true",
+							className: "pointer-events-none absolute top-2 left-2 w-2.5 h-2.5 rounded-full bg-[#4a280b] border border-[#e5b582]/80 shadow-[inset_0_1px_0_rgba(255,240,214,0.5)]"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"aria-hidden": "true",
+							className: "pointer-events-none absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-[#4a280b] border border-[#e5b582]/80 shadow-[inset_0_1px_0_rgba(255,240,214,0.5)]"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"aria-hidden": "true",
+							className: "pointer-events-none absolute bottom-2 left-2 w-2.5 h-2.5 rounded-full bg-[#4a280b] border border-[#e5b582]/80 shadow-[inset_0_1px_0_rgba(255,240,214,0.5)]"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"aria-hidden": "true",
+							className: "pointer-events-none absolute bottom-2 right-2 w-2.5 h-2.5 rounded-full bg-[#4a280b] border border-[#e5b582]/80 shadow-[inset_0_1px_0_rgba(255,240,214,0.5)]"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "shrink-0 flex items-center justify-between gap-2 px-1.5 sm:px-3 pb-2 sm:pb-3.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2 sm:gap-2.5 min-w-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "text-xs font-bold uppercase tracking-wider text-emerald-800 px-1",
-									children: grp.title
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "space-y-1.5",
-									children: items.map((item) => {
-										const Icon = item.icon;
-										const active = activeTab === item.id;
-										const badge = getBadgeCount(item.id);
-										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											role: "tab",
-											"aria-selected": active,
-											onClick: () => handlePickTab(item.id),
-											className: `w-full text-left p-2.5 rounded-xl border flex items-start justify-between gap-2.5 transition-colors cursor-pointer ${active ? "bg-emerald-600 text-white border-emerald-600 shadow-xs" : "bg-[#FAFDF8] text-slate-800 border-slate-200/80 hover:bg-[#EDF5E7] hover:border-emerald-300"}`,
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "flex items-start gap-2.5 min-w-0",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: `w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${active ? "bg-white/20 text-white" : "bg-emerald-50 text-emerald-700"}`,
-													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "w-4 h-4" })
-												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-													className: "min-w-0",
-													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-														className: "text-xs sm:text-sm font-bold truncate",
-														children: item.label
-													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-														className: `text-[11px] leading-snug line-clamp-1 ${active ? "text-emerald-50" : "text-slate-500"}`,
-														children: item.description
-													})]
-												})]
-											}), badge > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: `font-mono-num text-xs font-bold px-1.5 py-0.5 rounded-md shrink-0 ${active ? "bg-white text-emerald-700" : "bg-rose-600 text-white"}`,
-												children: badge
-											})]
-										}, item.id);
-									})
+									className: "w-8 h-8 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-b from-[#fcd34d] to-[#d97706] border-2 border-[#4a280b] shadow-[0_3px_0_#45250a,inset_0_1.5px_0_rgba(255,255,255,0.65)] flex items-center justify-center shrink-0 text-[#4a280b]",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Compass, { className: "w-4 h-4 sm:w-6 sm:h-6" })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2 flex-wrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+											className: "font-display font-black text-sm sm:text-xl tracking-wide text-[#fff7e6] drop-shadow-[0_2px_0_#45250a] truncate",
+											children: "DANH MỤC DOPI TOWNE"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#593211]/85 border border-[#c98f50]/60 text-[11px] font-bold text-[#fde68a]",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3 h-3" }), "12 Phân Khu"]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-[11px] sm:text-xs font-semibold text-[#fdedc8] truncate drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]",
+										children: [
+											"Lv.",
+											user.level,
+											"/",
+											999,
+											" · VIP ",
+											user.vipLevel,
+											"/",
+											20,
+											" · Đang mở:",
+											" ",
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[#fde68a] font-extrabold underline decoration-[#fde68a]/60",
+												children: activeTabDef.label
+											})
+										]
+									})]
 								})]
-							}, grp.id);
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1.5 sm:gap-2 shrink-0",
+								children: [isAdmin && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => {
+										soundEngine.playClick();
+										setMenuOpen(false);
+										onOpenAdminPanel();
+									},
+									className: "touch-manipulation relative inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl bg-gradient-to-b from-[#fbbf24] to-[#d97706] border-2 border-[#4a280b] text-[#4a280b] text-xs font-extrabold shadow-[0_3px_0_#45250a,inset_0_1px_0_rgba(255,255,255,0.55)] hover:brightness-105 active:translate-y-[2px] active:shadow-[0_1px_0_#45250a] cursor-pointer transition-all",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shield, { className: "w-3.5 h-3.5 shrink-0" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "hidden sm:inline",
+											children: "Admin Panel"
+										}),
+										pendingTopupCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-mono-num text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-rose-600 text-white leading-none",
+											children: pendingTopupCount
+										})
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: handleCloseMenu,
+									"aria-label": "Đóng menu",
+									className: "touch-manipulation w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-[#f87171] to-[#dc2626] border-2 border-[#4a280b] text-white font-black text-lg leading-none shadow-[0_3px_0_#45250a,inset_0_1.5px_0_rgba(255,255,255,0.5)] hover:brightness-110 active:translate-y-[2px] active:shadow-[0_1px_0_#45250a] flex items-center justify-center cursor-pointer transition-all",
+									children: "×"
+								})]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex-1 min-h-0 overflow-y-auto overscroll-contain dopi-wood-scrollbar bg-[#fdf4e3] border-2 border-[#c98f50] rounded-xl sm:rounded-2xl p-2 sm:p-4 shadow-[inset_0_2px_6px_rgba(125,71,26,0.16)]",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-3 lg:gap-3.5",
+								children: MENU_GROUPS.map((grp) => {
+									const items = ALL_TABS.filter((t) => t.group === grp.id);
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "bg-[#f8e7c9]/65 border border-[#deb887]/80 rounded-xl p-2 sm:p-2.5 flex flex-col gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "bg-[#7d471a] text-[#fff7e6] text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5 shadow-sm",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												"aria-hidden": "true",
+												children: grp.emoji
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: grp.title })]
+										}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "grid grid-cols-2 lg:grid-cols-1 gap-2",
+											children: items.map((item) => {
+												const Icon = item.icon;
+												const active = activeTab === item.id;
+												const badge = getBadgeCount(item.id);
+												return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+													type: "button",
+													role: "tab",
+													"aria-selected": active,
+													onClick: () => handlePickTab(item.id),
+													className: `touch-manipulation relative w-full px-2 py-2 sm:p-2.5 rounded-xl flex items-center gap-1.5 sm:gap-2.5 cursor-pointer transition-all duration-100 ${active ? "bg-gradient-to-b from-[#34d399] to-[#059669] border-2 border-[#065f46] text-white shadow-[0_4px_0_#064e3b] hover:brightness-[1.03] active:translate-y-[3px] active:shadow-[0_1px_0_#064e3b]" : "bg-gradient-to-b from-[#fffdf7] to-[#f5e3c3] border-2 border-[#b57b42] text-[#4a280b] shadow-[0_4px_0_#a66b32] hover:brightness-[1.03] active:translate-y-[3px] active:shadow-[0_1px_0_#a66b32]"}`,
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: `shrink-0 w-9 h-9 rounded-lg flex items-center justify-center ${active ? "bg-[#047857]/75 border border-[#a7f3d0]/50 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]" : "bg-gradient-to-b from-[#f5d7a3] to-[#dfa663] border border-[#b57b42] text-[#593211] shadow-[0_2px_0_rgba(166,107,50,0.35),inset_0_1px_0_rgba(255,250,240,0.75)]"}`,
+														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "w-4 h-4 sm:w-[18px] sm:h-[18px]" })
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+														className: "min-w-0 flex-1 text-left",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "flex items-center justify-between gap-1",
+															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																className: "font-bold text-sm truncate",
+																children: item.label
+															}), badge > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																className: `font-mono-num text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shrink-0 leading-none ${active ? "bg-white text-[#065f46] shadow-xs" : "bg-gradient-to-b from-[#f87171] to-[#dc2626] text-white border border-[#7f1d1d]"}`,
+																children: badge
+															}) : active ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+																className: "inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#064e3b]/45 border border-[#a7f3d0]/50 text-[9px] font-extrabold text-[#ecfdf5] shrink-0 leading-none",
+																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1.5 h-1.5 rounded-full bg-[#a7f3d0] shadow-[0_0_6px_#a7f3d0]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																	className: "hidden sm:inline",
+																	children: "Đang mở"
+																})]
+															}) : null]
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+															className: `hidden sm:block text-[11px] leading-tight line-clamp-1 opacity-80 mt-0.5 ${active ? "text-emerald-50 font-medium" : "text-[#6e3f16]"}`,
+															children: item.description
+														})]
+													})]
+												}, item.id);
+											})
+										})]
+									}, grp.id);
+								})
+							})
 						})
-					})]
+					]
 				})
-			})] }),
+			}),
 			editingProfile && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4",
 				role: "dialog",

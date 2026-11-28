@@ -100,6 +100,85 @@
   animation: dopiToastProgress 3500ms linear forwards;
 }
 
+/* 3D Hay Day / Farm Wooden Menu Modal (Mẫu 01) */
+.dopi-wood-menu-btn {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 232, 198, 0.04) 0px,
+      rgba(255, 232, 198, 0.04) 2px,
+      rgba(58, 30, 8, 0.08) 2px,
+      rgba(58, 30, 8, 0.08) 4px,
+      transparent 4px,
+      transparent 9px
+    ),
+    linear-gradient(180deg, #b87a43 0%, #925826 55%, #7d471a 100%);
+  box-shadow:
+    0 3px 0 #45250a,
+    0 5px 10px rgba(45, 22, 5, 0.22),
+    inset 0 1.5px 0 rgba(255, 226, 184, 0.5);
+}
+
+.dopi-wood-menu-btn:active {
+  box-shadow:
+    0 1px 0 #45250a,
+    0 2px 5px rgba(45, 22, 5, 0.18),
+    inset 0 1px 0 rgba(255, 226, 184, 0.35);
+}
+
+.dopi-wood-menu-modal {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 232, 198, 0.045) 0px,
+      rgba(255, 232, 198, 0.045) 2px,
+      rgba(58, 30, 8, 0.085) 2px,
+      rgba(58, 30, 8, 0.085) 5px,
+      transparent 5px,
+      transparent 11px
+    ),
+    linear-gradient(180deg, #b87a43 0%, #925826 55%, #7d471a 100%);
+  box-shadow:
+    0 7px 0 #45250a,
+    0 18px 35px rgba(35, 16, 4, 0.45),
+    inset 0 2px 0 rgba(255, 226, 184, 0.45);
+}
+
+@keyframes dopiMenuPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-dopi-menu-pop {
+  animation: dopiMenuPopIn 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dopi-wood-scrollbar::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.dopi-wood-scrollbar::-webkit-scrollbar-track {
+  background: rgba(181, 123, 66, 0.16);
+  border-radius: 9999px;
+}
+
+.dopi-wood-scrollbar::-webkit-scrollbar-thumb {
+  background: #a66b32;
+  border-radius: 9999px;
+  border: 1.5px solid #fdf4e3;
+}
+
+.dopi-wood-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #7d471a;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-gentle {
     animation: none;
